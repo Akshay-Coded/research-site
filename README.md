@@ -9,7 +9,20 @@ Next.js 16, TypeScript, Tailwind CSS 4, Keystatic for editing content, KaTeX for
 
 Run `npm run dev` and open **http://localhost:3000/keystatic**. Every piece of text, every project, timeline entry, note and photo is editable there; saving writes files in `content/` (photos go to `public/images/`), and the site picks the change up on refresh.
 
-The editor only exists in development. A production build (`npm run build`) serves no editor and no save endpoint (`lib/editor.ts`). To edit a deployed site from anywhere, push the project to GitHub and switch `storage` in `keystatic.config.ts` to `{ kind: "github", repo: "you/repo" }` (see the Keystatic docs), then allow the editor in production.
+The editor saves in one of two places (`lib/editor.ts`):
+
+- **`npm run dev`**: to files in `content/` on this computer. Commit and push them yourself.
+- **The live site** (`/keystatic` on Vercel): as commits to `Akshay-Coded/research-site`. Sign in with GitHub; only accounts with write access can save. Each save commits to `main`, and Vercel redeploys in a minute or two.
+
+The live editor stays off (404) until these environment variables are set in Vercel: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` and `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
+
+One-time setup of the GitHub App that issues them:
+
+1. Run `npm run dev:github` and open `http://127.0.0.1:3000/keystatic` (use 127.0.0.1, not localhost).
+2. Follow the setup page: it creates a GitHub App on the Akshay-Coded account and writes the four variables to `.env` (ignored by git).
+3. Install the app on the `research-site` repository when GitHub asks.
+4. Copy the four variables from `.env` into Vercel (Project → Settings → Environment Variables), then redeploy.
+5. In the GitHub App's settings (GitHub → Settings → Developer settings → GitHub Apps), add the callback URL `https://<your-site>.vercel.app/api/keystatic/github/oauth/callback`.
 
 You can also edit the files directly; they are plain JSON and Markdown.
 

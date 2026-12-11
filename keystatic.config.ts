@@ -19,7 +19,12 @@ const glyphOptions = [
 ] as const;
 
 export default config({
-  storage: { kind: "local" },
+  // Local files in `npm run dev`; commits to GitHub in production and in
+  // `npm run dev:github`. See lib/editor.ts.
+  storage:
+    process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE !== "github"
+      ? { kind: "local" }
+      : { kind: "github", repo: { owner: "Akshay-Coded", name: "research-site" } },
 
   ui: {
     brand: { name: "Site editor" },
