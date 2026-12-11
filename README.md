@@ -18,7 +18,7 @@ The live editor stays off (404) until these environment variables are set in Ver
 
 One-time setup of the GitHub App that issues them:
 
-1. Run `npm run dev:github` and open `http://127.0.0.1:3000/keystatic` (use 127.0.0.1, not localhost).
+1. Stop any running `npm run dev`, run `npm run dev:github`, and open `/keystatic` at the address it prints, with `127.0.0.1` in place of `localhost`.
 2. Follow the setup page: it creates a GitHub App on the Akshay-Coded account and writes the four variables to `.env` (ignored by git).
 3. Install the app on the `research-site` repository when GitHub asks.
 4. Copy the four variables from `.env` into Vercel (Project → Settings → Environment Variables), then redeploy.
