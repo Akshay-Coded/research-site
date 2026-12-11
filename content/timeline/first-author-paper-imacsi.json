@@ -1,0 +1,18 @@
+{
+  "title": "First-author paper at IMACSI",
+  "kind": "Milestone",
+  "start": "2025-01",
+  "end": "",
+  "org": "SCITEPRESS",
+  "location": "",
+  "description": [
+    "Published multimodal kidney stone detection with VGG16 and Inception V3 on CT and ultrasound images."
+  ],
+  "images": [],
+  "links": [
+    {
+      "label": "DOI",
+      "href": "https://doi.org/10.5220/0014178400004932"
+    }
+  ]
+}

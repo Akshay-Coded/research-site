@@ -1,0 +1,18 @@
+{
+  "title": "Litmus: molecular property prediction",
+  "kind": "Research",
+  "start": "2026-04",
+  "end": "2026-06",
+  "org": "Independent research",
+  "location": "Chennai, India",
+  "description": [
+    "Two graph neural networks on a shared GINE backbone for solubility and Tox21 toxicity, evaluated on unseen scaffolds. Found that AUC hides poor reliability on sparsely measured assays, where AUPRC does not."
+  ],
+  "images": [],
+  "links": [
+    {
+      "label": "Project",
+      "href": "/work/litmus"
+    }
+  ]
+}

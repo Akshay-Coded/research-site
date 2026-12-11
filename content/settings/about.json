@@ -1,0 +1,16 @@
+{
+  "photo": null,
+  "photoAlt": "Portrait of Akshay Rajinikanth",
+  "intro": "I am an engineer at PwC and an early-career researcher. My work days go into backend and AI systems for clients; my own projects go into a question I keep returning to: when can we trust a model of the natural world?",
+  "paragraphs": [
+    "I studied Computer Science and Engineering at VIT Vellore. Internships pulled me towards science early: predicting when to clean solar panels, and at IIT Madras's CNDE lab, building a Gaussian-process model of railway brake wear that returns an uncertainty with every prediction.",
+    "At PwC I own the backend and data layer of a B2B platform for chemical manufacturing. The work is FastAPI, schema migrations that must not lose live client data, and ERP sync jobs that recover from partial failures. I also help move AI features from proof of concept towards production on infrastructure that is often offline.",
+    "My independent research runs across three scales: a differentiable surrogate for a reaction-diffusion system, graph neural networks for molecular properties, and variational autoencoders for single-cell RNA-seq. Each one ends with a question about evaluation, because I care less about a headline score than about where a model quietly fails."
+  ],
+  "now": [
+    "Building the backend and AI layer of a client platform at PwC",
+    "Extending my scVAE ablation beyond PBMC 3k",
+    "Reading on uncertainty in scientific ML",
+    "Writing up each project as a note on this site"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "GrayDiff: differentiable surrogate for inverse design",
+  "kind": "Research",
+  "start": "2025-12",
+  "end": "2026-04",
+  "org": "Independent research",
+  "location": "Vellore, India",
+  "description": [
+    "Trained a 77K-parameter surrogate of a Gray–Scott reaction-diffusion solver, then ran it backwards to recover the feed and kill rates behind a pattern. Every recovered answer is re-checked against the true solver."
+  ],
+  "images": [],
+  "links": [
+    {
+      "label": "Project",
+      "href": "/work/graydiff"
+    }
+  ]
+}

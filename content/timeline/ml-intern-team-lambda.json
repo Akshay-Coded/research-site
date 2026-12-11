@@ -1,0 +1,18 @@
+{
+  "title": "Machine Learning Intern",
+  "kind": "Work",
+  "start": "2025-01",
+  "end": "2025-07",
+  "org": "Team Lambda (SELECT), VIT",
+  "location": "Vellore, India",
+  "description": [
+    "Designed a two-panel IoT experiment to isolate the effect of dust on solar output, and trained a model that predicts the best cleaning time with 92% accuracy, small enough for STM32 microcontrollers."
+  ],
+  "images": [],
+  "links": [
+    {
+      "label": "Project",
+      "href": "/work/solar-soiling-prediction"
+    }
+  ]
+}

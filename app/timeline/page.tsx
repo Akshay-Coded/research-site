@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import { PageHeader, PageShell } from "@/components/PageHeader";
+import TimelineList from "@/components/TimelineList";
+import { getSite, publicFileExists } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Timeline" };
+
+export default async function TimelinePage() {
+  const { timeline } = await getSite();
+  // Check each photo at build time, so missing ones render as placeholders.
+  const entries = timeline.map((e) => ({
+    ...e,
+    images: e.images.map((img) => ({ ...img, exists: publicFileExists(img.src) })),
+  }));
+
+  return (
+    <PageShell>
+      <PageHeader
+        eyebrow="Work, research and milestones"
+        title="Timeline"
+        intro="The path so far, newest first: where I have worked, what I have studied and the research I have started along the way."
+      />
+      <TimelineList entries={entries} />
+    </PageShell>
+  );
+}

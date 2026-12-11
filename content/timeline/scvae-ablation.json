@@ -1,0 +1,18 @@
+{
+  "title": "scVAE ablation on single-cell RNA-seq",
+  "kind": "Research",
+  "start": "2026-06",
+  "end": "2026-08",
+  "org": "Independent research",
+  "location": "Chennai, India",
+  "description": [
+    "Built a VAE from scratch and compared Gaussian, negative binomial and zero-inflated negative binomial likelihoods on PBMC 3k. Only ZINB kept distinct immune subpopulations apart."
+  ],
+  "images": [],
+  "links": [
+    {
+      "label": "Project",
+      "href": "/work/scvae-ablation"
+    }
+  ]
+}

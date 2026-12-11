@@ -1,0 +1,26 @@
+---
+title: "Running a surrogate backwards"
+date: "2026-04-26"
+summary: "A numerical solver can take you from parameters to a pattern, but not back. Notes from GrayDiff on training a differentiable surrogate of the Gray–Scott system and using it for inverse design."
+pull: "\\partial_t v = D_v \\nabla^2 v + u v^2 - (F + k)\\, v"
+pullCaption: "Eq. 1 Gray–Scott: feed F and kill k decide the pattern."
+---
+The Gray–Scott system has two chemicals, $u$ and $v$, that react and diffuse:
+
+$$
+\partial_t u = D_u \nabla^2 u - u v^2 + F (1 - u), \qquad \partial_t v = D_v \nabla^2 v + u v^2 - (F + k)\, v .
+$$
+
+Two numbers, the feed rate $F$ and the kill rate $k$, decide whether you get spots, stripes or mazes. Going forward is easy. Going backwards, from a pattern to the $F$ and $k$ that made it, is hard, because a standard solver gives you no gradients.
+
+## A surrogate that respects the physics
+
+GrayDiff is a 77K-parameter circular-convolutional network that steps the system forward, with $F$ and $k$ as extra input channels. Circular padding matches the periodic boundary. I replaced pixel-wise MSE with a loss on the FFT power spectrum, because a pattern shifted a few pixels is still the right pattern.
+
+Long rollouts drift. Bounded residual outputs and randomised warm-up during training made rollouts stable for 5–7 times longer.
+
+## Inverse design, with a gate
+
+With the network frozen, I backpropagate through a multi-step rollout to the inputs $F$ and $k$. Gradient descent then recovers the parameters behind a target pattern.
+
+A surrogate can be confidently wrong, so inverse design only runs if the surrogate passes a hard validation check. Every recovered answer is then re-run through the true solver. The model proposes and the solver decides.

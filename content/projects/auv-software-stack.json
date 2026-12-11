@@ -1,0 +1,30 @@
+{
+  "links": [],
+  "featured": false,
+  "figure": "none",
+  "highlights": [],
+  "figureCaption": "",
+  "title": "Software for an autonomous underwater vehicle",
+  "number": "P.03",
+  "kind": "Engineering",
+  "year": "2025",
+  "summary": "The ROS software stack for a student-built autonomous underwater vehicle: more than ten navigation, perception and control nodes across a Jetson and a Raspberry Pi, tested in simulation and then in the pool.",
+  "result": "30% lower communication latency between nodes",
+  "stack": "ROS 2, C++, Python, Jetson, Raspberry Pi, Stonefish",
+  "started": "June 2025",
+  "status": "Completed",
+  "caseStudy": {
+    "learned": "",
+    "next": "",
+    "role": "Senior Core Member (Software), Team VAUV, VIT Vellore",
+    "duration": "June to December 2025",
+    "problem": "An underwater vehicle has to sense, decide and act on small embedded computers, with no room for slow messaging between parts of the system. The team also lost work each year, because every new batch had to partly rebuild the software.",
+    "approach": [
+      "Built the ROS stack across more than ten navigation, perception and control nodes on Jetson and Raspberry Pi.",
+      "Restructured messaging between nodes to cut communication latency.",
+      "Developed and tested two vehicle iterations in Stonefish simulation before pool trials.",
+      "Moved the project from shared-drive archives into version-controlled repositories."
+    ],
+    "outcome": "Communication latency fell by 30%. Pool trials confirmed sensor and actuator coordination underwater, and version control ended the yearly handover failure."
+  }
+}

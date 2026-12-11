@@ -1,0 +1,126 @@
+{
+  "interests": [
+    {
+      "glyph": "compbio",
+      "name": "Computational biology",
+      "text": "Generative models for single-cell data and molecules, and choosing likelihoods and splits that respect how the data was actually measured."
+    },
+    {
+      "glyph": "sciml",
+      "name": "Scientific machine learning",
+      "text": "Differentiable surrogates for PDEs: fast enough to explore, and smooth enough to run backwards and recover the parameters behind a pattern."
+    },
+    {
+      "glyph": "reliable",
+      "name": "Reliable ML",
+      "text": "Uncertainty with every prediction, metrics that do not hide weak spots, and validation gates before a model is trusted."
+    }
+  ],
+  "learning": [
+    {
+      "topic": "Probabilistic single-cell models",
+      "detail": "scVI-style count likelihoods, Scanpy, AnnData",
+      "progress": 60
+    },
+    {
+      "topic": "Differentiable physics",
+      "detail": "Surrogates, rollout stability, inverse problems",
+      "progress": 55
+    },
+    {
+      "topic": "Graph neural networks",
+      "detail": "Pre-training strategies for molecular graphs",
+      "progress": 50
+    },
+    {
+      "topic": "Gaussian processes",
+      "detail": "Physics-informed priors and calibrated uncertainty",
+      "progress": 45
+    }
+  ],
+  "readingList": [
+    {
+      "area": "compbio",
+      "title": "Deep generative modeling for single-cell transcriptomics",
+      "authors": "Lopez, Regier, Cole, Jordan and Yosef",
+      "venue": "Nature Methods",
+      "year": "2018",
+      "why": "scVI. The modelling approach my scVAE ablation follows, and the reason I take count likelihoods seriously.",
+      "href": "https://doi.org/10.1038/s41592-018-0229-2"
+    },
+    {
+      "area": "compbio",
+      "title": "Strategies for pre-training graph neural networks",
+      "authors": "Hu et al.",
+      "venue": "ICLR",
+      "year": "2020",
+      "why": "Introduced the GINE layer that Litmus uses as its shared backbone.",
+      "href": "https://arxiv.org/abs/1905.12265"
+    },
+    {
+      "area": "sciml",
+      "title": "Physics-informed neural networks",
+      "authors": "Raissi, Perdikaris and Karniadakis",
+      "venue": "Journal of Computational Physics",
+      "year": "2019",
+      "why": "The idea behind two of my internship proposals: let known physics stand in for data you do not have.",
+      "href": "https://doi.org/10.1016/j.jcp.2018.10.045"
+    },
+    {
+      "area": "sciml",
+      "title": "Fourier neural operator for parametric partial differential equations",
+      "authors": "Li et al.",
+      "venue": "ICLR",
+      "year": "2021",
+      "why": "Shaped how I think about learning solution operators for PDEs rather than single solutions.",
+      "href": "https://arxiv.org/abs/2010.08895"
+    },
+    {
+      "area": "reliable",
+      "title": "Gaussian processes for machine learning",
+      "authors": "Rasmussen and Williams",
+      "venue": "MIT Press",
+      "year": "2006",
+      "why": "Where I learned to put physical knowledge into a prior and get honest uncertainty back.",
+      "href": "http://gaussianprocess.org/gpml/"
+    }
+  ],
+  "publications": [
+    {
+      "title": "VGG16 and Inception V3 multimodal kidney stone detection using CT and ultrasound imaging",
+      "authors": "A. Rajinikanth, M. Uma, Naveen Kumar, S. Venkatappan",
+      "venue": "Proc. IMACSI, SCITEPRESS",
+      "year": "2025",
+      "links": [
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.5220/0014178400004932"
+        }
+      ]
+    },
+    {
+      "title": "An overview of artificial intelligence-based automated diagnosis in pediatric dentistry",
+      "authors": "S. B. Rajinikanth, D. S. R. Rajkumar, A. Rajinikanth, P. A. Anandhapandian, J. B",
+      "venue": "Frontiers in Oral Health, vol. 5",
+      "year": "2024",
+      "links": [
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.3389/froh.2024.1482334"
+        }
+      ]
+    },
+    {
+      "title": "Perspective of artificial intelligence in disease diagnosis: a review of current and future endeavours in the medical field",
+      "authors": "V. R. Umapathy, S. B. Rajinikanth, R. D. Samuel Raj, et al., A. Rajinikanth",
+      "venue": "Cureus, vol. 15",
+      "year": "2023",
+      "links": [
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.7759/cureus.45684"
+        }
+      ]
+    }
+  ]
+}

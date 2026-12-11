@@ -1,0 +1,19 @@
+{
+  "title": "Represented Team VAUV at ROSCon India 2025",
+  "kind": "Milestone",
+  "start": "2026-01",
+  "end": "",
+  "org": "ROSCon India",
+  "location": "Pune, India",
+  "description": [
+    "Attended India's national ROS developer conference for the team, with sessions on ROS 2 middleware optimisation and hardware-accelerated perception."
+  ],
+  "images": [
+    {
+      "image": null,
+      "alt": "At ROSCon India 2025 in Pune",
+      "caption": "ROSCon India, Pune"
+    }
+  ],
+  "links": []
+}

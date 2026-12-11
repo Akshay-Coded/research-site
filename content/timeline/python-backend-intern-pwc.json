@@ -1,0 +1,14 @@
+{
+  "title": "Python Backend Intern",
+  "kind": "Work",
+  "start": "2026-02",
+  "end": "2026-08",
+  "org": "PwC India (Advisory)",
+  "location": "Chennai, India",
+  "description": [
+    "Built the platform backend from the first database schema onwards: FastAPI over MySQL, SQLAlchemy models, Alembic migrations and scheduled ERP sync.",
+    "Assessed which AI features could run air-gapped, benchmarking Mistral and Phi through Ollama and validating an offline Whisper speech-to-text pipeline. Prototyped delivery routing with OR-Tools and weather-informed forecasting for temperature-sensitive products."
+  ],
+  "images": [],
+  "links": []
+}

@@ -1,0 +1,30 @@
+{
+  "links": [],
+  "featured": false,
+  "figure": "none",
+  "highlights": [],
+  "figureCaption": "",
+  "title": "Brake wear prediction with uncertainty",
+  "number": "P.02",
+  "kind": "Internship",
+  "year": "2025",
+  "summary": "Railway brake-wear sensor data is noisy and mixed in type. I tested whether it held any predictable structure, then built a Gaussian-process proof of concept that uses wheel–rail contact physics as a prior and returns an uncertainty with every prediction.",
+  "result": "Endorsed by faculty and taken forward by the lab",
+  "stack": "Python, Gaussian processes, PCA, AWS",
+  "started": "May 2025",
+  "status": "Completed",
+  "caseStudy": {
+    "learned": "",
+    "next": "",
+    "role": "Project Intern, CNDE Lab, IIT Madras",
+    "duration": "May to August 2025",
+    "problem": "A maintenance team needs to know not just how worn a brake is likely to be, but how sure the model is. The sensor data was noisy and mixed continuous, ordinal and binary variables, so it was not clear it could support a predictive model at all.",
+    "approach": [
+      "Checked for exploitable structure with PCA, clustering and correlation measures chosen to suit each variable type.",
+      "Studied Gaussian-process and physics-informed methods, then built a proof of concept that encodes wheel–rail contact dynamics as priors.",
+      "Reviewed more than 40 papers on computer vision, LiDAR and deep learning for robotic inspection of railway tunnels in low light, which informed a multimodal perception proposal.",
+      "Redesigned the lab's AWS analytics pipeline: normalised the schema and moved older records to archival storage."
+    ],
+    "outcome": "The proof of concept returns an uncertainty with every wear prediction and was taken forward by the team. In simulated production workloads the pipeline redesign cut data redundancy by 80% and projected infrastructure costs by 40%."
+  }
+}

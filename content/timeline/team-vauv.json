@@ -1,0 +1,24 @@
+{
+  "title": "Senior Core Member (Software), Team VAUV",
+  "kind": "Education",
+  "start": "2025-06",
+  "end": "2025-12",
+  "org": "Team VAUV, VIT",
+  "location": "Vellore, India",
+  "description": [
+    "Built the ROS software stack for the team's autonomous underwater vehicle: more than ten nodes across Jetson and Raspberry Pi. Restructured messaging to cut latency by 30%, and validated two vehicle iterations in simulation and pool trials."
+  ],
+  "images": [
+    {
+      "image": null,
+      "alt": "Team VAUV's underwater vehicle during pool trials",
+      "caption": "Pool trials"
+    }
+  ],
+  "links": [
+    {
+      "label": "Project",
+      "href": "/work/auv-software-stack"
+    }
+  ]
+}

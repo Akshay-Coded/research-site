@@ -1,0 +1,19 @@
+{
+  "title": "Project Intern",
+  "kind": "Research",
+  "start": "2025-05",
+  "end": "2025-08",
+  "org": "IIT Madras, CNDE Lab",
+  "location": "Chennai, India",
+  "description": [
+    "Built a Gaussian-process proof of concept for railway brake wear, using wheel–rail contact physics as a prior so every prediction comes with an uncertainty. Faculty endorsed it and the team took it forward.",
+    "Also reviewed more than 40 papers on robotic tunnel inspection, and redesigned the lab's AWS analytics pipeline."
+  ],
+  "images": [],
+  "links": [
+    {
+      "label": "Project",
+      "href": "/work/brake-wear-uncertainty"
+    }
+  ]
+}

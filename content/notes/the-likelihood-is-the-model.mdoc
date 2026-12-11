@@ -1,0 +1,28 @@
+---
+title: "The likelihood is the model"
+date: "2026-08-30"
+summary: "In my scVAE ablation, changing nothing but the reconstruction likelihood decided whether immune cell types stayed apart. Notes on why single-cell counts need a zero-inflated negative binomial."
+pull: "p(x = 0) = \\pi + (1-\\pi)\\,\\mathrm{NB}(0 \\mid \\mu, \\theta)"
+pullCaption: "Eq. 1 A zero can come from dropout (π) or from the count model itself."
+---
+Single-cell RNA-seq gives a count for every gene in every cell, and most of those counts are zero. Some zeros are biological: the gene is off. Many are technical: the molecule was there, but the assay missed it. A model that cannot tell the two apart will learn the noise.
+
+## The ablation
+
+I wrote a variational autoencoder from scratch in PyTorch and gave it three ways to score a reconstruction: a Gaussian, a negative binomial (NB) and a zero-inflated negative binomial (ZINB). Everything else stayed fixed, so the likelihood was the only variable. The data was the 10x Genomics PBMC 3k benchmark.
+
+## Why ZINB
+
+The NB handles overdispersed counts with a mean $\mu$ and a dispersion $\theta$. ZINB adds a dropout probability $\pi$ on top:
+
+$$
+p(x \mid \mu, \theta, \pi) = \pi\,\mathbb{1}[x = 0] + (1 - \pi)\,\mathrm{NB}(x \mid \mu, \theta).
+$$
+
+A zero now has two explanations, and the model learns which is more likely for each gene and cell. This is the approach of scVI (Lopez et al., 2018), which my project follows.
+
+## What happened
+
+The Gaussian treated sparse counts as continuous values, and the latent space collapsed. ZINB separated dropout from biological signal and recovered distinct immune subpopulations that the Gaussian baseline merged.
+
+I judged this with the adjusted Rand index and silhouette score, not just UMAP plots. A UMAP can make almost anything look like clusters, so I wanted a number that could disagree with my eyes.

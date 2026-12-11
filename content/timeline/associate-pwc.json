@@ -1,0 +1,20 @@
+{
+  "title": "Associate",
+  "kind": "Work",
+  "start": "2026-08",
+  "end": "now",
+  "org": "PwC India (Advisory)",
+  "location": "Chennai, India",
+  "description": [
+    "I own the backend and data layer of a B2B platform for chemical manufacturing. I extend FastAPI services as new business entities come into scope, and version schema changes with Alembic so live client data survives every migration.",
+    "I maintain scheduled ERP sync jobs that reconcile conflicting records and recover from partial failures, and I help move AI features from proof of concept towards production, advising on what the client's on-premises infrastructure can realistically run."
+  ],
+  "images": [
+    {
+      "image": null,
+      "alt": "At the PwC office in Chennai",
+      "caption": "PwC, Chennai"
+    }
+  ],
+  "links": []
+}

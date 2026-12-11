@@ -1,0 +1,19 @@
+{
+  "title": "Graduated, B.Tech in Computer Science and Engineering",
+  "kind": "Education",
+  "start": "2026-09",
+  "end": "",
+  "org": "Vellore Institute of Technology",
+  "location": "Vellore, India",
+  "description": [
+    "Finished my degree with a CGPA of 8.73 out of 10, alongside a full-time role at PwC."
+  ],
+  "images": [
+    {
+      "image": null,
+      "alt": "Graduation day at VIT",
+      "caption": "Graduation"
+    }
+  ],
+  "links": []
+}

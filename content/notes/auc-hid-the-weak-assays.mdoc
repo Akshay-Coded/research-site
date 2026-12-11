@@ -1,0 +1,26 @@
+---
+title: "AUC hid the weak assays"
+date: "2026-06-28"
+summary: "On Tox21, AUC barely moved with how much data an assay had, while AUPRC tracked it closely. Notes from Litmus on masked losses, scaffold splits and choosing a metric that can show failure."
+pull: "\\mathcal{L} = \\sum_{i,j} m_{ij}\\, w_j\\, \\mathrm{BCE}(y_{ij}, \\hat y_{ij})"
+pullCaption: "Eq. 1 The mask m skips compound–assay pairs that were never tested."
+---
+Tox21 has twelve toxicity assays, but most compounds were never tested on most of them. A common shortcut fills the gaps with zeros, which quietly tells the model that untested means non-toxic.
+
+## Masking what was never measured
+
+Litmus uses a masked, per-assay weighted binary cross-entropy:
+
+$$
+\mathcal{L} = \sum_{i,j} m_{ij}\, w_j\, \mathrm{BCE}(y_{ij}, \hat y_{ij}),
+$$
+
+where $m_{ij} = 1$ only if compound $i$ was tested on assay $j$, and $w_j$ balances each assay. The same mask applies at evaluation, so the scores only count real measurements.
+
+## Testing on new scaffolds
+
+Random splits put near-copies of training molecules in the test set. I used Bemis–Murcko scaffold splits instead, so every test molecule has a core structure the model has not seen. On those splits the shared GINE backbone reached a solubility $R^2$ of 0.808 and a mean Tox21 AUC of 0.765.
+
+## The metric that did not move
+
+Across the twelve assays, AUC barely tracked how many measurements each assay had ($r = 0.17$). AUPRC tracked it closely ($r = 0.79$). With few positives, AUC can stay high while the model is unreliable exactly where data is thin. If I had reported AUC alone, the weak assays would have looked fine.

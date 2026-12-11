@@ -1,0 +1,35 @@
+{
+  "links": [
+    {
+      "label": "Write-up",
+      "href": "/notes/the-likelihood-is-the-model"
+    }
+  ],
+  "featured": false,
+  "figure": "none",
+  "highlights": [],
+  "figureCaption": "",
+  "title": "scVAE: modelling zero-inflation in single-cell RNA-seq",
+  "number": "P.06",
+  "kind": "Independent research",
+  "year": "2026",
+  "summary": "A variational autoencoder written from scratch, with three reconstruction likelihoods compared in a controlled ablation. On PBMC 3k, only the zero-inflated negative binomial kept immune subpopulations apart.",
+  "result": "ZINB recovered immune subpopulations that the Gaussian baseline merged",
+  "stack": "PyTorch, Scanpy, AnnData",
+  "started": "June 2026",
+  "status": "Completed, solo",
+  "caseStudy": {
+    "learned": "",
+    "next": "",
+    "role": "Solo project, in my own time",
+    "duration": "June to August 2026",
+    "problem": "Single-cell RNA-seq counts are sparse: many zeros are technical dropout, not real absence. I wanted to isolate how much the choice of likelihood alone changes what a VAE learns.",
+    "approach": [
+      "Implemented a VAE in PyTorch with three swappable likelihoods: Gaussian, negative binomial and zero-inflated negative binomial (ZINB).",
+      "Kept architecture and training identical, so the likelihood was the only variable.",
+      "Trained on the 10x Genomics PBMC 3k benchmark, following the approach of scVI (Lopez et al., 2018).",
+      "Measured latent structure with ARI and silhouette score, not just by looking at UMAP plots."
+    ],
+    "outcome": "Continuous losses collapsed the latent space on sparse counts. ZINB modelled dropout explicitly, separated it from biological signal, and recovered distinct immune subpopulations that the Gaussian baseline merged."
+  }
+}

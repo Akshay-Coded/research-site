@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "katex/dist/katex.min.css";
+
+/*
+  Identity tokens
+  paper     archival notebook paper, a touch cooler than cream
+  ink       blue-black fountain-pen ink, used for all text and line work
+  graphite  secondary text, axis labels
+  plate     the slightly darker ground behind figures
+  oxblood   annotation only: leader lines, marks, the CV column
+*/
+@theme {
+  --color-paper: #edece6;
+  --color-plate: #e2e1d9;
+  --color-ink: #1b2229;
+  --color-graphite: #565d64;
+  --color-rule: rgb(27 34 41 / 0.2);
+  --color-oxblood: #7a2a22;
+
+  --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-feature-settings: "kern", "liga";
+}
+
+/* Paper grain: a fixed, fine noise layer multiplied over everything. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.12  0 0 0 0 0.14  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Serif display: large optical size, slightly tight. */
+.display {
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 72;
+  font-weight: 380;
+  letter-spacing: -0.012em;
+}
+
+/* Mono set in small caps-height capitals, used sparingly: masthead,
+   figure tabs and the vertical contents labels. */
+.mono-caps {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.9;
+}
+
+.mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--color-graphite);
+}
+
+/* Figure plates carry a faint dot lattice, like engineering paper. */
+.plate {
+  background-color: var(--color-plate);
+  background-image: radial-gradient(rgb(27 34 41 / 0.16) 0.7px, transparent 0.9px);
+  background-size: 10px 10px;
+  background-position: 5px 5px;
+}
+
+@layer components {
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: rgb(27 34 41 / 0.45);
+  transition: text-decoration-color 120ms ease;
+}
+.link:hover {
+  text-decoration-color: var(--color-oxblood);
+}
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-oxblood);
+  outline-offset: 3px;
+}
+
+@utility vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Print (used for the CV): drop the chrome and the paper grain. */
+@media print {
+  html {
+    background: #fff;
+  }
+  body::after {
+    display: none;
+  }
+  body > header,
+  body header:has(nav[aria-label="Primary"]),
+  footer {
+    display: none !important;
+  }
+}
+
+/* ---------- Motion ----------
+   Everything below is decoration: with JavaScript off or reduced motion
+   on, the page renders in its final state. */
+
+/* Scroll reveal. The `js` class is set by an inline script in <head>, so
+   content is never hidden when scripts do not run. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fig. 1: contours fade in, then descent paths draw themselves. */
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.fig-contours {
+  animation: fade-in 1.6s ease-out both;
+}
+.fig-draw path {
+  stroke-dasharray: 1;
+  animation: draw 2.4s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  animation-delay: calc(0.4s + var(--i, 0) * 70ms);
+}
+.fig-arrows {
+  animation: fade-in 0.8s ease-out 2.2s both;
+}
+
+/* Masthead mark: the contour rings breathe. */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.9); }
+}
+.mark-rings {
+  transform-origin: 20px 20px;
+  animation: breathe 7s ease-in-out infinite;
+}
+
+/* Live indicators. */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* Fig. 2: the reaction-diffusion pattern grows out from the centre once
+   the figure is in view, the way the real system spreads from a seed. */
+.js .gs-grow {
+  clip-path: circle(0% at 50% 50%);
+}
+.js .is-visible .gs-grow {
+  clip-path: circle(75% at 50% 50%);
+  transition: clip-path 2.6s cubic-bezier(0.25, 0.6, 0.2, 1) 0.2s;
+}
+
+/* Fig. 3: gradients travel along the arrows of the pipeline. */
+@keyframes flow {
+  to { stroke-dashoffset: -24; }
+}
+.edge-flow {
+  stroke-dasharray: 2 10;
+  animation: flow 1.6s linear infinite;
+}
+@keyframes node-glow {
+  0%, 100% { r: 4; }
+  50% { r: 5.5; }
+}
+.node-glow {
+  animation: node-glow 3.2s ease-in-out infinite;
+}
+
+/* Research glyphs come alive on hover. */
+.glyph-card:hover .glyph-net circle {
+  animation: node-glow 1.2s ease-in-out infinite;
+}
+.glyph-card .glyph-stairs {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js .glyph-card:not(.is-visible) .glyph-stairs {
+  stroke-dashoffset: 1;
+}
+.glyph-card.is-visible .glyph-stairs {
+  transition: stroke-dashoffset 1.6s ease-out 0.3s;
+}
+.glyph-card:hover .glyph-arrow {
+  transform: translateX(3px);
+}
+.glyph-arrow {
+  transition: transform 300ms ease;
+}
+
+/* Project rows: the title nudges right and an arrow appears. */
+.row-hover .row-arrow {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.row-hover:hover .row-arrow {
+  opacity: 1;
+  transform: none;
+}
+.row-hover .row-title {
+  transition: transform 300ms ease, color 300ms ease;
+}
+.row-hover:hover .row-title {
+  transform: translateX(4px);
+  color: var(--color-oxblood);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .js .gs-grow {
+    clip-path: none !important;
+  }
+  .js .glyph-card .glyph-stairs {
+    stroke-dashoffset: 0 !important;
+  }
+  .marble {
+    display: none;
+  }
+}
+
+/* Learning log: progress bars grow from the left when revealed. */
+.learn-bar {
+  transform-origin: left;
+}
+.js .learning:not(.is-visible) .learn-bar {
+  transform: scaleX(0);
+}
+.learning.is-visible .learn-bar {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(0.3s + var(--i, 0) * 120ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .learning .learn-bar {
+    transform: none !important;
+  }
+}
+
+/* Timeline: entries rise in, and their node pops when they arrive. */
+.js .tl-entry {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+.js .tl-entry.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@keyframes node-pop {
+  0% { transform: scale(0.2); }
+  60% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.tl-entry.is-visible .tl-node {
+  animation: node-pop 600ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.tl-entry.is-visible .tl-node.rotate-45 {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .tl-entry {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* The Keystatic editor at /keystatic: no paper grain, plain background. */
+body:has(.editor-root)::after {
+  display: none;
+}
+html:has(.editor-root) {
+  background: #fff;
+}

@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+
+# next.js build output
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# env files (Keystatic GitHub App secrets live here)
+.env*
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel

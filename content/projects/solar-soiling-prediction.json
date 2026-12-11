@@ -1,0 +1,30 @@
+{
+  "links": [],
+  "featured": false,
+  "figure": "none",
+  "highlights": [],
+  "figureCaption": "",
+  "title": "Predicting when to clean solar panels",
+  "number": "P.01",
+  "kind": "Internship",
+  "year": "2025",
+  "summary": "A controlled two-panel IoT experiment to separate dust from weather, and a gradient-boosting model that predicts the best time to clean, small enough to run on a microcontroller.",
+  "result": "92% accuracy at predicting the right cleaning time",
+  "stack": "Python, scikit-learn, gradient boosting, STM32",
+  "started": "January 2025",
+  "status": "Completed",
+  "caseStudy": {
+    "learned": "",
+    "next": "",
+    "role": "Machine Learning Intern, Team Lambda (SELECT), VIT Vellore",
+    "duration": "January to July 2025",
+    "problem": "Dust on solar panels lowers output, but so do clouds, rain and the time of day. Cleaning too often wastes water and labour; too rarely wastes energy. The question was whether we could tell soiling apart from everything else and time the cleaning well.",
+    "approach": [
+      "Designed a controlled two-panel experiment, one panel kept clean and one left to soil, so the difference between them isolated the effect of dust.",
+      "Trained a gradient-boosting classifier on electrical, weather and time features to predict the best cleaning time.",
+      "Hardened the data pipeline against missing and physically impossible sensor readings, and optimised the model to run on STM32 microcontrollers.",
+      "Exploratory analysis traced unexplained efficiency changes to rainfall, which cleans the panels for free."
+    ],
+    "outcome": "The model predicted the best cleaning time with 92% accuracy and ran on-device. I proposed a physics-informed neural network, constrained by energy conservation, as a successor that needs less data than we had."
+  }
+}

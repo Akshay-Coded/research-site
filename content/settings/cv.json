@@ -1,0 +1,84 @@
+{
+  "updated": "December 2026",
+  "experience": [
+    {
+      "years": "Aug 2026 – now",
+      "role": "Associate",
+      "org": "PwC India (Advisory), Chennai"
+    },
+    {
+      "years": "Feb – Aug 2026",
+      "role": "Python Backend Intern",
+      "org": "PwC India (Advisory), Chennai"
+    },
+    {
+      "years": "May – Aug 2025",
+      "role": "Project Intern",
+      "org": "IIT Madras, CNDE Lab"
+    },
+    {
+      "years": "Jan – Jul 2025",
+      "role": "Machine Learning Intern",
+      "org": "Team Lambda (SELECT), VIT"
+    },
+    {
+      "years": "Oct 2024 – Feb 2025",
+      "role": "Machine Learning Intern",
+      "org": "Voxvertex Solutions"
+    },
+    {
+      "years": "Graduated Sep 2026",
+      "role": "B.Tech, Computer Science and Engineering (CGPA 8.73/10)",
+      "org": "Vellore Institute of Technology"
+    }
+  ],
+  "toolkit": [
+    {
+      "group": "Languages",
+      "items": "Python, C/C++, Rust, Java, SQL, R, MATLAB"
+    },
+    {
+      "group": "Machine learning",
+      "items": "PyTorch, JAX, TensorFlow, scikit-learn, XGBoost, Gaussian processes, GNNs, VAEs, diffusion models"
+    },
+    {
+      "group": "Science",
+      "items": "Scanpy, AnnData, Biopython, DeepXDE, FEniCS, NVIDIA Modulus"
+    },
+    {
+      "group": "Generative AI",
+      "items": "Hugging Face, LangChain, RAG, vector databases, fine-tuning, MCP"
+    },
+    {
+      "group": "Systems",
+      "items": "FastAPI, SQLAlchemy, Alembic, MySQL, PostgreSQL, Celery, Docker, AWS, MLflow, W&B, ROS 2"
+    }
+  ],
+  "awards": [],
+  "certifications": [
+    {
+      "year": "Jan 2025",
+      "title": "TensorFlow for Deep Learning Bootcamp, Udemy"
+    },
+    {
+      "year": "Oct 2024",
+      "title": "Machine Learning Specialization, DeepLearning.AI and Stanford"
+    },
+    {
+      "year": "Sep 2024",
+      "title": "Generative AI Applications using Vertex AI, SmartInternz"
+    },
+    {
+      "year": "Jun 2024",
+      "title": "IBM Data Science Professional Certificate, Coursera"
+    },
+    {
+      "year": "Jan 2023",
+      "title": "Introduction to Computer Science and Programming Using Python, MITx"
+    }
+  ],
+  "activities": [
+    "Senior Core Member (Software), Team VAUV autonomous underwater vehicle, Jun – Dec 2025",
+    "Team representative, ROSCon India 2025, Pune, Jan 2026"
+  ]
+}

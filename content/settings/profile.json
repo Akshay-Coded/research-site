@@ -1,0 +1,40 @@
+{
+  "firstName": "Akshay",
+  "lastName": "Rajinikanth",
+  "role": "Backend and ML engineer at PwC, early-career researcher",
+  "statement": "I build backend and AI systems for industry clients at PwC. In my own time I research how machine learning can model science honestly: single cells, molecules and physical systems, with uncertainty attached.",
+  "email": "akshayrajini.dev@gmail.com",
+  "location": "Chennai, India",
+  "city": "Chennai",
+  "timeZone": "Asia/Kolkata",
+  "availability": "Open to research collaborations and graduate research roles",
+  "contactHeadline": "Happy to talk research, collaborations and ML systems.",
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://linkedin.com"
+    }
+  ],
+  "spec": [
+    {
+      "key": "Currently",
+      "value": "Associate, PwC India (Advisory), Chennai"
+    },
+    {
+      "key": "Exploring",
+      "value": "Single-cell models, molecular ML, differentiable surrogates for PDEs"
+    },
+    {
+      "key": "Stack",
+      "value": "Python, PyTorch, JAX, FastAPI, SQL, Scanpy, Docker"
+    },
+    {
+      "key": "Open to",
+      "value": "Research collaborations, mentorship, graduate research roles"
+    }
+  ]
+}

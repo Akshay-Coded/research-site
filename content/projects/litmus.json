@@ -1,0 +1,35 @@
+{
+  "links": [
+    {
+      "label": "Write-up",
+      "href": "/notes/auc-hid-the-weak-assays"
+    }
+  ],
+  "featured": false,
+  "figure": "none",
+  "highlights": [],
+  "figureCaption": "",
+  "title": "Litmus: molecular property prediction with GNNs",
+  "number": "P.05",
+  "kind": "Independent research",
+  "year": "2026",
+  "summary": "Two graph neural networks on a shared GINE backbone, predicting aqueous solubility and twelve Tox21 toxicity assays. Evaluated on unseen molecular scaffolds, and showing why AUC alone can hide unreliable assays.",
+  "result": "Solubility R² 0.808; Tox21 mean AUC 0.765 on scaffold splits",
+  "stack": "PyTorch, PyTorch Geometric, RDKit, Streamlit",
+  "started": "April 2026",
+  "status": "Completed, solo",
+  "caseStudy": {
+    "learned": "",
+    "next": "",
+    "role": "Solo project, in my own time",
+    "duration": "April to June 2026",
+    "problem": "Molecular property models often look good because the test molecules resemble the training ones. Tox21 adds a second trap: most compounds were never tested on most assays, and the common shortcut treats those gaps as confirmed negatives.",
+    "approach": [
+      "Built two GNNs on a shared GINE backbone (Hu et al., ICLR 2020): one for aqueous solubility, one for twelve Tox21 assays.",
+      "Evaluated with Bemis–Murcko scaffold splits, so test molecules have structures the model has not seen.",
+      "Used a masked, per-assay weighted BCE loss that leaves untested compound–assay pairs out of both training and evaluation.",
+      "Built a Streamlit app that shows uncertainty for each prediction, using a Tanimoto-similarity applicability domain."
+    ],
+    "outcome": "Solubility reached R² 0.808 and Tox21 a mean AUC of 0.765. Across assays, AUC barely tracked how many measurements an assay had (r = 0.17), while AUPRC tracked it closely (r = 0.79). AUC alone hides poor reliability on sparsely measured assays."
+  }
+}

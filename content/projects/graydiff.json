@@ -1,0 +1,46 @@
+{
+  "links": [
+    {
+      "label": "Write-up",
+      "href": "/notes/running-a-surrogate-backwards"
+    }
+  ],
+  "featured": true,
+  "figure": "gray-scott",
+  "highlights": [
+    {
+      "value": "77K",
+      "label": "parameters in the circular-convolutional surrogate"
+    },
+    {
+      "value": "5–7×",
+      "label": "longer stable rollouts, from bounded residuals and randomised warm-up"
+    }
+  ],
+  "figureCaption": "A Gray–Scott pattern from the reference solver (feed F = 0.0545, kill k = 0.062). GrayDiff learns to step this system forward, then runs in reverse to find F and k from a pattern.",
+  "title": "GrayDiff: a differentiable surrogate for inverse design",
+  "number": "P.04",
+  "kind": "Independent research",
+  "year": "2026",
+  "summary": "A small neural surrogate of the Gray–Scott reaction-diffusion system that is smooth enough to run backwards. Given a pattern, it recovers the feed and kill rates that produced it, an inversion the numerical solver cannot do on its own.",
+  "result": "Recovers the parameters behind a pattern; every answer re-checked against the true solver",
+  "stack": "PyTorch, NumPy, ONNX, FastAPI",
+  "started": "December 2025",
+  "status": "Completed, solo",
+  "caseStudy": {
+    "learned": "",
+    "next": "",
+    "role": "Solo project, in my own time",
+    "duration": "December 2025 to April 2026",
+    "problem": "Reaction-diffusion equations produce spots, stripes and mazes from two numbers, the feed and kill rates. Going forward from parameters to pattern is easy with a solver. Going backwards, from a pattern you want to the parameters that make it, is not, because the solver is not differentiable.",
+    "approach": [
+      "Trained a 77K-parameter circular-convolutional surrogate of a Gray–Scott solver, with feed and kill rates given as input channels.",
+      "Replaced pixel-wise MSE with a loss on the FFT power spectrum, so a pattern shifted sideways is not punished as wrong.",
+      "Made long rollouts stable with bounded residual outputs and randomised warm-up during training.",
+      "Froze the network and backpropagated through a multi-step rollout to recover the governing parameters.",
+      "Put inverse design behind a hard validation check on the surrogate, and re-verified every recovered solution with the true solver.",
+      "Exported to ONNX (numerical parity within 5e-7) and served it through FastAPI for in-browser inference."
+    ],
+    "outcome": "The surrogate stays stable for 5–7 times longer rollouts than the baseline, and gradient descent through it recovers feed and kill rates that the true solver confirms. It runs in the browser."
+  }
+}

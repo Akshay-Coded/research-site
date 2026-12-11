@@ -1,0 +1,13 @@
+{
+  "title": "Machine Learning Intern",
+  "kind": "Work",
+  "start": "2024-10",
+  "end": "2025-02",
+  "org": "Voxvertex Solutions",
+  "location": "Vellore, India",
+  "description": [
+    "Built LLM features for a customer-facing app with LangChain chains and agents: review summaries, sentiment analysis and recommendations. Also built a scraping pipeline that sorted domain data into categories with Hugging Face transformers."
+  ],
+  "images": [],
+  "links": []
+}
