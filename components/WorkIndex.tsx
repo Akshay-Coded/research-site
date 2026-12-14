@@ -7,9 +7,9 @@ const cols = "lg:grid-cols-[4.5rem_minmax(0,1fr)_10rem_15rem_7rem]";
 export default async function WorkIndex() {
   const { projects } = await getSite();
   return (
-    <section aria-label="More projects" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <section aria-label="More projects" className="page-width">
       <div className="pb-16 lg:pb-24">
-        <div className={`mono-meta hidden gap-x-6 border-b border-ink pb-2 lg:grid ${cols}`} aria-hidden="true">
+        <div className={`mono-meta hidden gap-x-6 border-b border-ink px-4 pb-2 lg:grid ${cols}`} aria-hidden="true">
           <span>No.</span>
           <span>Project</span>
           <span>Type</span>
@@ -18,8 +18,8 @@ export default async function WorkIndex() {
         </div>
         <ul>
           {projects.map((p) => (
-            <li key={p.id} data-reveal className={`row-hover grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-2 border-b border-rule py-6 transition-colors duration-300 hover:bg-plate/60 ${cols}`}>
-              <p className="mono-meta pt-[6px] text-ink">
+            <li key={p.id} data-reveal className={`row-hover grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-2 border-b border-rule px-3 py-6 transition-colors sm:px-4 duration-300 hover:bg-plate/60 ${cols}`}>
+              <p className="mono-meta pt-[6px] text-oxblood">
                 {p.id}
                 <span className="block text-graphite">{p.year}</span>
               </p>

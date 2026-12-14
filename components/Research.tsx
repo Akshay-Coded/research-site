@@ -13,7 +13,7 @@ export async function Authors({ text }: { text: string }) {
       {parts.map((p, i) => (
         <span key={i}>
           {p}
-          {i < parts.length - 1 && <span className="underline decoration-1 underline-offset-[0.25em]">{me}</span>}
+          {i < parts.length - 1 && <span className="text-oxblood underline decoration-1 underline-offset-[0.25em]">{me}</span>}
         </span>
       ))}
     </>
@@ -23,7 +23,7 @@ export async function Authors({ text }: { text: string }) {
 export default async function Research() {
   const { interests, publications } = await getSite();
   return (
-    <section id="research" aria-labelledby="research-title" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <section id="research" aria-labelledby="research-title" className="page-width">
       <div className="grid grid-cols-12 gap-x-6 border-t border-rule py-16 lg:py-24">
         <div className="col-span-12 lg:col-span-3">
           <h2 id="research-title" className="font-serif text-[1.75rem] leading-tight">

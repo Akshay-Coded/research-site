@@ -31,7 +31,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
 
   return (
     <PageShell>
-      <article className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <article className="page-width">
         {/* Notes read in a 38rem column. */}
         <div className="mx-auto max-w-[38rem] pb-16 pt-14 lg:pb-24 lg:pt-20">
           <p className="mono-caps text-oxblood">

@@ -13,7 +13,7 @@ export default async function FeaturedWork() {
   const hasFigures = f.figure === "gray-scott";
   const [name, subtitle] = splitTitle(f.title);
   return (
-    <section id="work" aria-labelledby="featured-title" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <section id="work" aria-labelledby="featured-title" className="page-width">
       <div className="grid grid-cols-12 gap-x-6 gap-y-10 border-t border-rule py-16 lg:py-24">
         <h2 className="col-span-12 font-serif text-[1.75rem] leading-tight">Selected work</h2>
 
@@ -21,7 +21,7 @@ export default async function FeaturedWork() {
           <div data-reveal className="col-span-12 sm:col-span-8 lg:col-span-4 lg:col-start-2">
             <figure>
               <div className="relative border border-ink">
-                <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-ink px-3 pt-[3px] text-paper">
+                <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-oxblood px-3 pt-[3px] text-paper">
                   Featured work
                 </span>
                 <div className="plate p-4">
@@ -73,7 +73,7 @@ export default async function FeaturedWork() {
 
         <dl data-reveal style={{ ["--d" as string]: 3 }} className="col-span-12 flex flex-wrap items-baseline gap-x-6 lg:col-span-2 lg:block lg:text-right">
           <dt className="sr-only">Project</dt>
-          <dd className="display text-[2.6rem] leading-none">{f.id}</dd>
+          <dd className="display text-[2.6rem] leading-none text-oxblood">{f.id}</dd>
           <dt className="sr-only">Type</dt>
           <dd className="mono-meta lg:mt-4">{f.kind}</dd>
           <dt className="sr-only">Started</dt>

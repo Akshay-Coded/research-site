@@ -19,7 +19,7 @@ export default async function CvPage() {
   const { allProjects, awards, certifications, experience, interests, person, publications, service, toolkit } = await getSite();
   return (
     <PageShell>
-      <article className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <article className="page-width">
         {/* The oxblood spine runs down the left edge of the CV. */}
         <div className="my-14 border-l-4 border-oxblood pl-6 sm:pl-10 lg:my-20 print:my-0">
           <header className="flex flex-col gap-6 pb-10 sm:flex-row sm:items-end sm:justify-between">
