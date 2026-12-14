@@ -1,8 +1,8 @@
 {
   "firstName": "Akshay",
   "lastName": "Rajinikanth",
-  "role": "Associate @ PwC | Backend Python development | AI/ML Research enthusiast",
-  "statement": "I build backend and AI systems for industry clients at PwC. In my own time I research how machine learning can model science honestly: single cells, molecules and physical systems, with uncertainty attached.",
+  "role": "Building Software & Exploring Machine Learning for Scientific applications",
+  "statement": "I build back-end and AI systems for industry clients at PwC. In my own time I research how machine learning can model science problems in biological and physical systems",
   "email": "akshayrajini.dev@gmail.com",
   "location": "Chennai, India",
   "city": "Chennai",
@@ -12,11 +12,11 @@
   "links": [
     {
       "label": "GitHub",
-      "href": "https://github.com"
+      "href": "https://github.com/Akshay-Coded"
     },
     {
       "label": "LinkedIn",
-      "href": "https://linkedin.com"
+      "href": "https://www.linkedin.com/in/akshay-rajinikanth-ai-ds-dev"
     }
   ],
   "spec": [
@@ -25,8 +25,7 @@
       "value": "Associate, PwC India (Advisory), Chennai"
     },
     {
-      "key": "Exploring",
-      "value": "Single-cell models, molecular ML, differentiable surrogates for PDEs"
+      "key": "Exploring"
     },
     {
       "key": "Stack",
