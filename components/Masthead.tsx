@@ -6,7 +6,7 @@ import { lossMark } from "@/lib/figures";
 function Mark() {
   return (
     <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0" aria-hidden="true">
-      <rect width="40" height="40" fill="var(--color-ink)" />
+      <rect width="40" height="40" fill="var(--color-oxblood)" />
       <path d={lossMark()} className="mark-rings" fill="none" stroke="var(--color-paper)" strokeWidth="1.1" />
       <circle cx="20" cy="20" r="1.1" fill="var(--color-paper)" />
     </svg>
@@ -16,7 +16,7 @@ function Mark() {
 export default async function Masthead() {
   const { person } = await getSite();
   return (
-    <header className="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <header className="page-width">
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 border-b border-rule py-5">
         <Link href="/" className="flex items-center gap-3" aria-label={`${person.firstName} ${person.lastName}, home`}>
           <Mark />

@@ -106,7 +106,7 @@ export default function TimelineList({ entries }: { entries: Entry[] }) {
   let lastYear = "";
 
   return (
-    <section aria-label="Timeline" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <section aria-label="Timeline" className="page-width">
       {/* Filters and legend */}
       <div className="flex flex-wrap items-center justify-between gap-6 border-t border-ink py-5">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter the timeline">

@@ -18,7 +18,7 @@ export default async function ResearchPage() {
         intro="I am early in my research career. This page covers the fields I work in through my own projects, what draws me to each, the papers that shaped them, and what I have published so far."
       />
 
-      <section aria-label="Fields I am exploring" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <section aria-label="Fields I am exploring" className="page-width">
         <ul className="grid gap-y-10 pb-16 md:grid-cols-3 md:gap-x-8 lg:pb-24">
           {interests.map((it) => (
             <li key={it.key} data-reveal className="glyph-card border-t border-ink pt-5">
@@ -30,7 +30,7 @@ export default async function ResearchPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="reading-title" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <section aria-labelledby="reading-title" className="page-width">
         <div className="grid grid-cols-12 gap-x-6 border-t border-rule py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-3">
             <h2 id="reading-title" className="font-serif text-[1.75rem] leading-tight">
@@ -48,7 +48,7 @@ export default async function ResearchPage() {
       </section>
 
       {publications.length > 0 && (
-        <section aria-labelledby="pubs-title" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+        <section aria-labelledby="pubs-title" className="page-width">
           <div className="grid grid-cols-12 gap-x-6 border-t border-rule py-16 lg:py-24">
             <div className="col-span-12 lg:col-span-3">
               <h2 id="pubs-title" className="font-serif text-[1.75rem] leading-tight">

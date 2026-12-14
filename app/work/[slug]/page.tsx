@@ -42,7 +42,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <PageShell>
-      <article className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <article className="page-width">
         <header className="grid grid-cols-12 gap-x-6 gap-y-8 pb-14 pt-14 lg:pb-20 lg:pt-20">
           <p className="mono-caps col-span-12 text-oxblood">
             <Link href="/work" className="hover:underline">

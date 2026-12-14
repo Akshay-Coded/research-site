@@ -4,7 +4,7 @@ import { getSite } from "@/lib/site";
 export default async function Contact() {
   const { person } = await getSite();
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <section id="contact" aria-labelledby="contact-title" className="page-width">
       <div className="grid grid-cols-12 gap-x-6 gap-y-8 border-t border-ink py-16 lg:py-24">
         <h2
           id="contact-title"

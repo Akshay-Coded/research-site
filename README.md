@@ -40,9 +40,9 @@ You can also edit the files directly; they are plain JSON and Markdown.
 ## Identity rules
 
 - Newsreader for headings and display, IBM Plex Sans for reading, IBM Plex Mono for figure labels and metadata.
-- Oxblood is only for annotation: figure numbers, leader lines, the CV spine.
+- Oxblood (`#6a231c`) is the only accent: the mark, box tabs, figure and project numbers, small labels, link underlines, the CV spine. Never body text or headings.
 - Figures are numbered across the whole site (Fig. 1 on the homepage, Fig. 2 for the current project, and so on).
-- Notes read in a 38rem column; project pages may go to the full 1320px width.
+- Notes read in a 38rem column; project pages may go to the full page width (`page-width` in `app/globals.css`, 1480px).
 
 ## Motion
 

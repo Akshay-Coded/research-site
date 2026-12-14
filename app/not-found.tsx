@@ -9,7 +9,7 @@ export default function NotFound() {
         title="Off the map"
         intro="This page does not exist, or it has moved. The links below cover everything on the site."
       />
-      <nav aria-label="Site pages" className="mx-auto max-w-[1320px] px-5 pb-24 sm:px-10">
+      <nav aria-label="Site pages" className="page-width pb-24">
         <ul className="flex flex-wrap gap-x-8 gap-y-3 border-t border-ink pt-6 text-[1.0625rem]">
           {[
             ["Home", "/"],

@@ -12,7 +12,7 @@ export default async function Hero() {
           from the left, so both minima stay just clear of the text at any width. */}
       <LossLandscape className="pointer-events-none absolute -top-10 left-[61%] hidden w-[max(42vw,min(58vw,1200px))] [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] lg:block" />
 
-      <div className="relative mx-auto max-w-[1320px] px-5 pb-20 pt-14 sm:px-10 lg:pb-24 lg:pt-20">
+      <div className="relative page-width pb-20 pt-14 lg:pb-24 lg:pt-20">
         <div className="grid grid-cols-12 gap-x-6">
           <div className="col-span-12 lg:col-span-8">
             <h1
@@ -24,7 +24,7 @@ export default async function Hero() {
               <span className="block pl-[8.5%]">{person.firstName}</span>
               <span className="-ml-[0.045em] block">{person.lastName}</span>
             </h1>
-            <p data-reveal style={{ ["--d" as string]: 2 }} className="display mt-6 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight lg:pl-[12.4%]">
+            <p data-reveal style={{ ["--d" as string]: 2 }} className="display mt-6 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight lg:pl-[12.4%]">
               {person.role}
             </p>
           </div>
@@ -51,7 +51,7 @@ export default async function Hero() {
           {/* At-a-glance panel: what a recruiter or collaborator scans for first. */}
           <div data-reveal style={{ ["--d" as string]: 4 }} className="col-span-12 mt-12 sm:col-span-9 lg:col-span-4 lg:col-start-7 lg:mt-16">
             <div className="relative border border-ink bg-paper">
-              <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-ink px-3 pt-[3px] text-paper">
+              <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-oxblood px-3 pt-[3px] text-paper">
                 At a glance
               </span>
               <dl className="divide-y divide-rule">
@@ -63,7 +63,7 @@ export default async function Hero() {
                 ))}
               </dl>
             </div>
-            <p className="mono-meta hidden bg-paper pt-4 lg:block">
+            <p className="mono-meta hidden bg-paper pt-4 shadow-[0_0_14px_10px_var(--color-paper)] lg:block">
               <span className="text-oxblood">Fig. 1</span>, right. A loss surface over two parameters: gradient descent
               from every start settles into a flat or a sharp minimum.
             </p>

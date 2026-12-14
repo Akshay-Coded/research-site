@@ -13,7 +13,8 @@
   ink       blue-black fountain-pen ink, used for all text and line work
   graphite  secondary text, axis labels
   plate     the slightly darker ground behind figures
-  oxblood   annotation only: leader lines, marks, the CV column
+  oxblood   the one accent: the mark, box tabs, labels, numbers, link underlines.
+            Never body text, headings or large areas (except the CV column)
 */
 @theme {
   --color-paper: #edece6;
@@ -21,7 +22,7 @@
   --color-ink: #1b2229;
   --color-graphite: #565d64;
   --color-rule: rgb(27 34 41 / 0.2);
-  --color-oxblood: #7a2a22;
+  --color-oxblood: #6a231c;
 
   --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -73,11 +74,14 @@ body::after {
   line-height: 1.9;
 }
 
+/* Layered so colour utilities can override the default graphite. */
+@layer components {
 .mono-meta {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--color-graphite);
+}
 }
 
 /* Figure plates carry a faint dot lattice, like engineering paper. */
@@ -93,7 +97,7 @@ body::after {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.28em;
-  text-decoration-color: rgb(27 34 41 / 0.45);
+  text-decoration-color: rgb(106 35 28 / 0.6);
   transition: text-decoration-color 120ms ease;
 }
 .link:hover {
@@ -104,6 +108,21 @@ body::after {
 :focus-visible {
   outline: 1.5px solid var(--color-oxblood);
   outline-offset: 3px;
+}
+
+/* The page column every section shares. Change the side margins here. */
+@utility page-width {
+  margin-inline: auto;
+  max-width: 1480px;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+::selection {
+  background: var(--color-oxblood);
+  color: var(--color-paper);
 }
 
 @utility vertical {

@@ -12,7 +12,7 @@ export default async function AboutPage() {
     <PageShell>
       <PageHeader eyebrow="Background and contact" title="About" intro={about.intro} />
 
-      <section aria-label="Background" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <section aria-label="Background" className="page-width">
         <div className="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-rule py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-6 lg:col-start-2">
             {about.paragraphs.map((p, i) => (
@@ -68,7 +68,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="contact-title" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <section aria-labelledby="contact-title" className="page-width">
         <div className="grid grid-cols-12 gap-x-6 gap-y-8 border-t border-ink py-16 lg:py-24">
           <h2 id="contact-title" className="display col-span-12 text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.02] lg:col-span-6">
             Get in touch

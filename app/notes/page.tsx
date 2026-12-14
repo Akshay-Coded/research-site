@@ -15,7 +15,7 @@ export default async function NotesPage() {
         title="Writing"
         intro="Short notes on methods I use and results that surprised me. Each one is written to be read in ten minutes."
       />
-      <section aria-label="All notes" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <section aria-label="All notes" className="page-width">
         <ol className="border-t border-ink pb-16 lg:pb-24">
           {notes.map((n) => (
             <li key={n.slug} className="grid grid-cols-12 gap-x-6 gap-y-2 border-b border-rule py-8">

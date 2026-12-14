@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/notes";
 // The site's table of contents, set as tall spines beside the latest note.
 function Spine({ label, detail, href, accent = false }: { label: string; detail: string; href: string; accent?: boolean }) {
   const tone = accent
-    ? "bg-oxblood text-paper hover:bg-[#6a231c]"
+    ? "bg-oxblood text-paper hover:bg-[#531a14]"
     : "text-ink hover:bg-plate";
   return (
     <li className="border-t border-rule lg:border-l lg:border-t-0">
@@ -26,7 +26,7 @@ export default async function Contents() {
   if (!notes.length) return null;
   const [latest, ...earlier] = notes;
   return (
-    <section id="contents" aria-labelledby="latest-title" className="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <section id="contents" aria-labelledby="latest-title" className="page-width">
       <div className="border-t border-rule lg:flex lg:min-h-[620px]">
         <article className="flex flex-1 flex-col py-14 lg:py-16 lg:pr-12">
           <p className="text-[0.9375rem] text-graphite">
@@ -45,7 +45,7 @@ export default async function Contents() {
             {latest.pull ? (
               <aside data-reveal className="mb-8 lg:mb-0 lg:pr-10" aria-label="Key equation from the note">
                 <div className="plate relative border border-ink px-4 pb-4 pt-6">
-                  <span className="mono-caps absolute -top-px left-4 -translate-y-full bg-ink px-3 pt-[3px] text-paper">
+                  <span className="mono-caps absolute -top-px left-4 -translate-y-full bg-oxblood px-3 pt-[3px] text-paper">
                     From the note
                   </span>
                   <div
