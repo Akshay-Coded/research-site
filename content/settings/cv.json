@@ -39,19 +39,23 @@
     },
     {
       "group": "Machine learning",
-      "items": "PyTorch, JAX, TensorFlow, scikit-learn, XGBoost, Gaussian processes, GNNs, VAEs, diffusion models"
+      "items": "PyTorch, TensorFlow, JAX, Scikit-learn, Hugging Face, Keras"
     },
     {
       "group": "Science",
-      "items": "Scanpy, AnnData, Biopython, DeepXDE, FEniCS, NVIDIA Modulus"
+      "items": "SciPy, NumPy, DeepXDE, FEniCS, Scanpy, Biopython"
     },
     {
       "group": "Generative AI",
-      "items": "Hugging Face, LangChain, RAG, vector databases, fine-tuning, MCP"
+      "items": "LangChain · LLMs · RAG · Diffusion Models · LLM Fine-tuning"
     },
     {
       "group": "Systems",
-      "items": "FastAPI, SQLAlchemy, Alembic, MySQL, PostgreSQL, Celery, Docker, AWS, MLflow, W&B, ROS 2"
+      "items": "FastAPI, SQLAlchemy, Alembic, MySQL, PostgreSQL, Celery, Docker, AWS, MLflow."
+    },
+    {
+      "group": "Data Science & Analytics",
+      "items": "Pandas, Neo4j, Jupyter, Matplotlib, Tableau, Apache Hadoop and Spark"
     }
   ],
   "awards": [],
