@@ -2,7 +2,7 @@
   "firstName": "Akshay",
   "lastName": "Rajinikanth",
   "role": "Building Software & Exploring Machine Learning for Scientific applications",
-  "statement": "I build back-end and AI systems for industry clients at PwC. In my own time I research how machine learning can model science problems in biological and physical systems",
+  "statement": "I'm a software engineer and machine learning researcher interested in building intelligent systems grounded in scientific knowledge. My work spans backend engineering, applied machine learning, and scientific computing, with a particular focus on Scientific Machine Learning and its applications in healthcare, computational biology, and the physical sciences. My broader interests include robotics, computer vision, and natural language processing.",
   "email": "akshayrajini.dev@gmail.com",
   "location": "Chennai, India",
   "city": "Chennai",
@@ -25,11 +25,12 @@
       "value": "Associate, PwC India (Advisory), Chennai"
     },
     {
-      "key": "Exploring"
+      "key": "Exploring",
+      "value": "Single-Cell Genomics, Protein Language Models, Physics Informed Learning"
     },
     {
       "key": "Stack",
-      "value": "Python, PyTorch, JAX, FastAPI, SQL, Scanpy, Docker"
+      "value": "Python, PyTorch, JAX, FastAPI, SQL, Scikit-Learn, R"
     },
     {
       "key": "Open to",
