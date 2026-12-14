@@ -23,8 +23,9 @@ export default function LossLandscape({
   const [fx, fy] = flat;
   const [kx, ky] = sharp;
   const id = decorative ? "fig1-alt" : "fig1"; // two copies render; keep ids unique
-  const lx = fx - 40;
-  const ly = fy + 62;
+  // The flat minimum is labelled to its right, clear of the at-a-glance panel.
+  const lx = fx + 26;
+  const ly = fy + 36;
 
   return (
     <svg
@@ -92,12 +93,12 @@ export default function LossLandscape({
 
       <g stroke="var(--color-oxblood)" fill="none" strokeWidth="0.9">
         <circle cx={fx} cy={fy} r="8" />
-        <path d={`M${fx - 6} ${fy + 6}L${lx} ${ly}H${lx - 150}`} />
+        <path d={`M${fx + 6} ${fy + 6}L${lx} ${ly}H${lx + 100}`} />
         <circle cx={kx} cy={ky} r="6" />
         <path d={`M${kx + 5} ${ky - 4}L${kx + 30} ${ky - 34}H${kx + 150}`} />
       </g>
       <g fill="var(--color-oxblood)" stroke="var(--color-paper)" strokeWidth="4" paintOrder="stroke" fontFamily="var(--font-mono)" fontSize="11">
-        <text x={lx - 144} y={ly - 7}>flat minimum</text>
+        <text x={lx + 6} y={ly - 7}>flat minimum</text>
         <text x={kx + 36} y={ky - 41}>sharp minimum</text>
       </g>
       <g fill="var(--color-graphite)" fontFamily="var(--font-mono)" fontSize="11">

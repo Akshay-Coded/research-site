@@ -8,8 +8,9 @@ export default async function Hero() {
   const longest = Math.max(6, person.firstName.length, person.lastName.length);
   return (
     <section className="relative overflow-hidden" aria-labelledby="name">
-      {/* Fig. 1 bleeds off the right edge on wide screens. */}
-      <LossLandscape className="pointer-events-none absolute -top-10 right-[-16%] hidden w-[50%] max-w-[780px] lg:block" />
+      {/* Fig. 1 scales with the window and bleeds off the right edge. It is placed
+          from the left, so both minima stay just clear of the text at any width. */}
+      <LossLandscape className="pointer-events-none absolute -top-10 left-[61%] hidden w-[max(42vw,min(58vw,1200px))] [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] lg:block" />
 
       <div className="relative mx-auto max-w-[1320px] px-5 pb-20 pt-14 sm:px-10 lg:pb-24 lg:pt-20">
         <div className="grid grid-cols-12 gap-x-6">
@@ -18,7 +19,7 @@ export default async function Hero() {
               id="name"
               data-reveal
               style={{ ["--n" as string]: longest }}
-              className="display text-[clamp(2.6rem,min(21vw,calc(128vw/var(--n))),11.5rem)] uppercase leading-[0.84] lg:text-[clamp(4rem,min(14vw,calc(84vw/var(--n))),11.5rem)]"
+              className="display text-[clamp(2.6rem,min(21vw,calc(128vw/var(--n))),11.5rem)] uppercase leading-[0.84] lg:text-[clamp(4rem,min(14vw,calc(84vw/var(--n)),calc(1430px/var(--n))),11.5rem)]"
             >
               <span className="block pl-[8.5%]">{person.firstName}</span>
               <span className="-ml-[0.045em] block">{person.lastName}</span>
@@ -62,7 +63,7 @@ export default async function Hero() {
                 ))}
               </dl>
             </div>
-            <p className="mono-meta mt-4 hidden lg:block">
+            <p className="mono-meta hidden bg-paper pt-4 lg:block">
               <span className="text-oxblood">Fig. 1</span>, right. A loss surface over two parameters: gradient descent
               from every start settles into a flat or a sharp minimum.
             </p>
