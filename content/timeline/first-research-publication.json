@@ -1,0 +1,16 @@
+{
+  "title": "First Research Publication",
+  "kind": "Research",
+  "start": "2023-09",
+  "location": "Vellore, TamilNadu",
+  "description": [
+    "Published my first research paper exploring the application of artificial intelligence in disease diagnosis. This early experience introduced me to academic research, literature review, and the process of translating a technical problem into a structured investigation. It also sparked my interest in exploring how machine learning could contribute to problems beyond conventional software applications, particularly in healthcare and scientific domains."
+  ],
+  "images": [],
+  "links": [
+    {
+      "label": "DOI",
+      "href": "https://doi.org/10.7759/cureus.45684"
+    }
+  ]
+}
