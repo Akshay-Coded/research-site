@@ -21,7 +21,7 @@ export default async function ResearchPage() {
       <section aria-label="Fields I am exploring" className="page-width">
         <ul className="grid gap-y-10 pb-16 md:grid-cols-3 md:gap-x-8 lg:pb-24">
           {interests.map((it) => (
-            <li key={it.key} data-reveal className="glyph-card border-t border-ink pt-5">
+            <li key={it.key} className="border-t border-ink pt-5">
               <Glyph kind={it.key} />
               <h2 className="mt-4 font-serif text-[1.6rem] leading-tight">{it.name}</h2>
               <p className="mt-3 leading-[1.65]">{it.text}</p>

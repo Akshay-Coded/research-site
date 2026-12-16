@@ -24,11 +24,11 @@ export default async function CvPage() {
         <div className="my-14 border-l-4 border-oxblood pl-6 sm:pl-10 lg:my-20 print:my-0">
           <header className="flex flex-col gap-6 pb-10 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="display text-[clamp(2.8rem,7vw,5.5rem)] uppercase leading-[0.9]">
+              <h1 className="enter display text-[clamp(2.8rem,7vw,5.5rem)] uppercase leading-[0.9]">
                 {person.firstName} {person.lastName}
               </h1>
-              <p className="display mt-3 text-[1.5rem] leading-tight">{person.role}</p>
-              <p className="mono-meta mt-4">
+              <p style={{ ["--delay" as string]: "50ms" }} className="enter display mt-3 text-[1.5rem] leading-tight">{person.role}</p>
+              <p style={{ ["--delay" as string]: "90ms" }} className="enter mono-meta mt-4">
                 {person.location} · {person.email}
               </p>
             </div>

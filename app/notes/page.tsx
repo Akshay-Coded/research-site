@@ -18,14 +18,14 @@ export default async function NotesPage() {
       <section aria-label="All notes" className="page-width">
         <ol className="border-t border-ink pb-16 lg:pb-24">
           {notes.map((n) => (
-            <li key={n.slug} className="grid grid-cols-12 gap-x-6 gap-y-2 border-b border-rule py-8">
+            <li key={n.slug} className="row-hover grid grid-cols-12 gap-x-6 gap-y-2 border-b border-rule px-3 py-8 transition-colors duration-150 sm:px-4 hover:bg-plate/60">
               <time dateTime={n.date} className="mono-meta col-span-12 pt-[6px] lg:col-span-2">
                 {formatDate(n.date)}
               </time>
               <div className="col-span-12 lg:col-span-8">
                 <h2 className="display text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.05]">
-                  <Link href={`/notes/${n.slug}`} className="hover:text-oxblood">
-                    {n.title}
+                  <Link href={`/notes/${n.slug}`} className="row-title">
+                    {n.title} <span className="row-arrow text-[0.6em]" aria-hidden="true">→</span>
                   </Link>
                 </h2>
                 <p className="mt-3 max-w-[38rem] leading-[1.7]">{n.summary}</p>

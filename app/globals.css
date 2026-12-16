@@ -27,6 +27,11 @@
   --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Motion curves. These also replace Tailwind's ease-out and ease-in-out
+     utilities, so every animation on the site shares them. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 html {
@@ -130,12 +135,6 @@ body::after {
   transform: rotate(180deg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
-}
-
 /* Print (used for the CV): drop the chrome and the paper grain. */
 @media print {
   html {
@@ -152,18 +151,36 @@ body::after {
 }
 
 /* ---------- Motion ----------
-   Everything below is decoration: with JavaScript off or reduced motion
-   on, the page renders in its final state. */
+   Three kinds only: a one-time entrance (each page's opening block and
+   the featured figure), figures that explain themselves once, and
+   feedback on what the reader touches. Nothing loops. With JavaScript off the page renders
+   in its final state; with reduced motion on, movement is dropped and
+   fades stay. */
 
-/* Scroll reveal. The `js` class is set by an inline script in <head>, so
-   content is never hidden when scripts do not run. */
+/* The entrance of each page's opening block (the home hero, every page
+   header): pure CSS, so it plays with the first paint and never waits for
+   JavaScript. Each element sets its own --delay, for a
+   short, uneven stagger. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.enter {
+  animation: enter 300ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* The featured figure's entrance, once, when it scrolls into view. The
+   `js` class is set by an inline script in <head>, so the figure is never
+   hidden when scripts do not run. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(8px);
   transition:
-    opacity 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--d, 0) * 90ms);
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
 }
 .js [data-reveal].is-visible {
   opacity: 1;
@@ -179,34 +196,15 @@ body::after {
   to { stroke-dashoffset: 0; }
 }
 .fig-contours {
-  animation: fade-in 1.6s ease-out both;
+  animation: fade-in 1.6s var(--ease-out) both;
 }
 .fig-draw path {
   stroke-dasharray: 1;
-  animation: draw 2.4s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  animation: draw 2.4s var(--ease-in-out) both;
   animation-delay: calc(0.4s + var(--i, 0) * 70ms);
 }
 .fig-arrows {
-  animation: fade-in 0.8s ease-out 2.2s both;
-}
-
-/* Masthead mark: the contour rings breathe. */
-@keyframes breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(0.9); }
-}
-.mark-rings {
-  transform-origin: 20px 20px;
-  animation: breathe 7s ease-in-out infinite;
-}
-
-/* Live indicators. */
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-.pulse-dot {
-  animation: pulse-dot 1.8s ease-in-out infinite;
+  animation: fade-in 0.8s var(--ease-out) 2.2s both;
 }
 
 /* Fig. 2: the reaction-diffusion pattern grows out from the centre once
@@ -216,131 +214,48 @@ body::after {
 }
 .js .is-visible .gs-grow {
   clip-path: circle(75% at 50% 50%);
-  transition: clip-path 2.6s cubic-bezier(0.25, 0.6, 0.2, 1) 0.2s;
+  transition: clip-path 2.6s var(--ease-in-out) 0.2s;
 }
 
-/* Fig. 3: gradients travel along the arrows of the pipeline. */
-@keyframes flow {
-  to { stroke-dashoffset: -24; }
-}
-.edge-flow {
-  stroke-dasharray: 2 10;
-  animation: flow 1.6s linear infinite;
-}
-@keyframes node-glow {
-  0%, 100% { r: 4; }
-  50% { r: 5.5; }
-}
-.node-glow {
-  animation: node-glow 3.2s ease-in-out infinite;
-}
-
-/* Research glyphs come alive on hover. */
-.glyph-card:hover .glyph-net circle {
-  animation: node-glow 1.2s ease-in-out infinite;
-}
-.glyph-card .glyph-stairs {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.js .glyph-card:not(.is-visible) .glyph-stairs {
-  stroke-dashoffset: 1;
-}
-.glyph-card.is-visible .glyph-stairs {
-  transition: stroke-dashoffset 1.6s ease-out 0.3s;
-}
-.glyph-card:hover .glyph-arrow {
-  transform: translateX(3px);
-}
-.glyph-arrow {
-  transition: transform 300ms ease;
-}
-
-/* Project rows: the title nudges right and an arrow appears. */
+/* Project rows: the title turns oxblood and an arrow appears. Only where
+   a real pointer hovers; on touch a tap would leave the row stuck lit. */
 .row-hover .row-arrow {
   display: inline-block;
   opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 250ms ease, transform 250ms ease;
-}
-.row-hover:hover .row-arrow {
-  opacity: 1;
-  transform: none;
+  transition: opacity 150ms ease;
 }
 .row-hover .row-title {
-  transition: transform 300ms ease, color 300ms ease;
+  transition: color 150ms ease;
 }
-.row-hover:hover .row-title {
-  transform: translateX(4px);
-  color: var(--color-oxblood);
+@media (hover: hover) and (pointer: fine) {
+  .row-hover:hover .row-arrow {
+    opacity: 1;
+  }
+  .row-hover:hover .row-title {
+    color: var(--color-oxblood);
+  }
 }
 
+/* Reduced motion: no movement, no drawing, no growing. Fades and colour
+   changes stay, because they carry meaning without moving anything. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
+  .enter {
+    animation-name: fade-in;
   }
   .js [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
+    transform: none;
   }
-  .js .gs-grow {
-    clip-path: none !important;
+  .fig-draw path {
+    animation: none;
+    stroke-dasharray: none;
   }
-  .js .glyph-card .glyph-stairs {
-    stroke-dashoffset: 0 !important;
+  .fig-arrows {
+    animation-delay: 0s;
   }
-  .marble {
-    display: none;
-  }
-}
-
-/* Learning log: progress bars grow from the left when revealed. */
-.learn-bar {
-  transform-origin: left;
-}
-.js .learning:not(.is-visible) .learn-bar {
-  transform: scaleX(0);
-}
-.learning.is-visible .learn-bar {
-  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(0.3s + var(--i, 0) * 120ms);
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .learning .learn-bar {
-    transform: none !important;
-  }
-}
-
-/* Timeline: entries rise in, and their node pops when they arrive. */
-.js .tl-entry {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--d, 0) * 80ms);
-}
-.js .tl-entry.is-visible {
-  opacity: 1;
-  transform: none;
-}
-@keyframes node-pop {
-  0% { transform: scale(0.2); }
-  60% { transform: scale(1.35); }
-  100% { transform: scale(1); }
-}
-.tl-entry.is-visible .tl-node {
-  animation: node-pop 600ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-.tl-entry.is-visible .tl-node.rotate-45 {
-  animation: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .tl-entry {
-    opacity: 1 !important;
-    transform: none !important;
+  .js .gs-grow,
+  .js .is-visible .gs-grow {
+    clip-path: none;
+    transition: none;
   }
 }
 

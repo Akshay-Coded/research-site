@@ -41,7 +41,7 @@ function Photo({ img }: { img: Entry["images"][number] }) {
             src={img.src ?? undefined}
             alt={img.alt}
             loading="lazy"
-            className="h-full w-full object-cover grayscale-[0.6] transition duration-700 hover:scale-[1.03] hover:grayscale-0"
+            className="h-full w-full object-cover grayscale-[0.6] transition-[filter] duration-150 hover:grayscale-0"
           />
         ) : (
           <div className="plate flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
@@ -63,44 +63,36 @@ function Photo({ img }: { img: Entry["images"][number] }) {
 
 export default function TimelineList({ entries }: { entries: Entry[] }) {
   const [filter, setFilter] = useState<TimelineKind | "All">("All");
-  const [fill, setFill] = useState(0);
   const listRef = useRef<HTMLOListElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   const shown = filter === "All" ? entries : entries.filter((e) => e.kind === filter);
 
-  // The spine fills in oxblood down to the middle of the screen.
+  // The spine fills in oxblood down to the middle of the screen. It tracks
+  // the scroll 1:1: a transform written to the element once per frame, with
+  // no transition and no React render.
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const el = listRef.current;
-      if (!el) return;
+      const fill = fillRef.current;
+      if (!el || !fill) return;
       const r = el.getBoundingClientRect();
       const reached = window.innerHeight * 0.55 - r.top;
-      setFill(Math.max(0, Math.min(1, reached / r.height)));
+      fill.style.transform = `scaleY(${Math.max(0, Math.min(1, reached / r.height))})`;
     };
-    onScroll();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [filter]);
-
-  // Reveal entries as they scroll in (re-run when the filter changes).
-  useEffect(() => {
-    const items = listRef.current?.querySelectorAll<HTMLElement>("[data-tl]") ?? [];
-    const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            io.unobserve(e.target);
-          }
-        }),
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    items.forEach((i) => io.observe(i));
-    return () => io.disconnect();
   }, [filter]);
 
   let lastYear = "";
@@ -119,7 +111,7 @@ export default function TimelineList({ entries }: { entries: Entry[] }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilter(k)}
-                className={`mono-caps cursor-pointer border px-3 py-1 transition-colors duration-200 ${
+                className={`mono-caps cursor-pointer border px-3 py-1 transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 ${
                   on ? "border-ink bg-ink text-paper" : "border-rule text-ink hover:border-ink"
                 }`}
               >
@@ -140,10 +132,10 @@ export default function TimelineList({ entries }: { entries: Entry[] }) {
       <ol ref={listRef} className="relative pb-20 pt-10 lg:pb-28">
         {/* The spine: a faint rule with an oxblood fill that follows the reader. */}
         <div className="absolute bottom-0 left-[6px] top-0 w-px bg-rule lg:left-[calc(25%+6px)]" aria-hidden="true">
-          <div className="w-px bg-oxblood transition-[height] duration-150" style={{ height: `${fill * 100}%` }} />
+          <div ref={fillRef} className="h-full w-px origin-top bg-oxblood" style={{ transform: "scaleY(0)" }} />
         </div>
 
-        {shown.map((e, i) => {
+        {shown.map((e) => {
           const year = e.start.slice(0, 4);
           const newYear = year !== lastYear;
           lastYear = year;
@@ -158,9 +150,7 @@ export default function TimelineList({ entries }: { entries: Entry[] }) {
                 </p>
               )}
               <article
-                data-tl
-                style={{ ["--d" as string]: i % 3 }}
-                className="tl-entry relative grid gap-x-10 pb-14 pl-8 lg:grid-cols-[25%_1fr] lg:pl-0"
+                className="relative grid gap-x-10 pb-14 pl-8 lg:grid-cols-[25%_1fr] lg:pl-0"
               >
                 {/* When and where */}
                 <div className="lg:pr-10 lg:text-right">
@@ -176,7 +166,7 @@ export default function TimelineList({ entries }: { entries: Entry[] }) {
 
                 {/* Node on the spine */}
                 <span className="absolute left-0 top-[3px] lg:left-[25%]" aria-hidden="true">
-                  <Node kind={e.kind} className="tl-node" />
+                  <Node kind={e.kind} />
                 </span>
 
                 {/* What happened */}

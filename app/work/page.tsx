@@ -27,15 +27,15 @@ export default async function WorkPage() {
           </div>
           <ul>
             {allProjects.map((p) => (
-              <li key={p.id} className={`grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-2 border-b border-rule px-3 py-8 sm:px-4 ${cols}`}>
+              <li key={p.id} className={`row-hover grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-2 border-b border-rule px-3 py-8 transition-colors duration-150 sm:px-4 hover:bg-plate/60 ${cols}`}>
                 <p className="mono-meta pt-[6px] text-oxblood">
                   {p.id}
                   <span className="block text-graphite">{p.year}</span>
                 </p>
                 <div>
                   <h2 className="font-serif text-[1.75rem] leading-tight">
-                    <Link href={`/work/${p.slug}`} className="hover:text-oxblood">
-                      {p.title}
+                    <Link href={`/work/${p.slug}`} className="row-title inline-block">
+                      {p.title} <span className="row-arrow text-[1.2rem]" aria-hidden="true">→</span>
                     </Link>
                   </h2>
                   <p className="mt-2 max-w-[36rem] text-[0.9875rem] leading-[1.6]">{p.summary}</p>

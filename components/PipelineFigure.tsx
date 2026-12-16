@@ -34,7 +34,6 @@ function Arrow({ d, color, id }: { d: string; color: string; id: string }) {
   return (
     <>
       <path d={d} stroke={color} strokeWidth="0.9" fill="none" markerEnd={`url(#${id})`} />
-      <path d={d} stroke={color} strokeWidth="2" fill="none" className="edge-flow" opacity="0.55" />
     </>
   );
 }

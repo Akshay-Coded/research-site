@@ -18,7 +18,7 @@ export default async function WorkIndex() {
         </div>
         <ul>
           {projects.map((p) => (
-            <li key={p.id} data-reveal className={`row-hover grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-2 border-b border-rule px-3 py-6 transition-colors sm:px-4 duration-300 hover:bg-plate/60 ${cols}`}>
+            <li key={p.id} className={`row-hover grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-2 border-b border-rule px-3 py-6 transition-colors sm:px-4 duration-150 hover:bg-plate/60 ${cols}`}>
               <p className="mono-meta pt-[6px] text-oxblood">
                 {p.id}
                 <span className="block text-graphite">{p.year}</span>

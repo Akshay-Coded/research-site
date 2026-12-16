@@ -17,19 +17,18 @@ export default async function Hero() {
           <div className="col-span-12 lg:col-span-8">
             <h1
               id="name"
-              data-reveal
               style={{ ["--n" as string]: longest }}
-              className="display text-[clamp(2.6rem,min(21vw,calc(128vw/var(--n))),11.5rem)] uppercase leading-[0.84] lg:text-[clamp(4rem,min(14vw,calc(84vw/var(--n)),calc(1430px/var(--n))),11.5rem)]"
+              className="enter display text-[clamp(2.6rem,min(21vw,calc(128vw/var(--n))),11.5rem)] uppercase leading-[0.84] lg:text-[clamp(4rem,min(14vw,calc(84vw/var(--n)),calc(1430px/var(--n))),11.5rem)]"
             >
               <span className="block pl-[8.5%]">{person.firstName}</span>
               <span className="-ml-[0.045em] block">{person.lastName}</span>
             </h1>
-            <p data-reveal style={{ ["--d" as string]: 2 }} className="display mt-6 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight lg:pl-[12.4%]">
+            <p style={{ ["--delay" as string]: "50ms" }} className="enter display mt-6 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight lg:pl-[12.4%]">
               {person.role}
             </p>
           </div>
 
-          <div data-reveal style={{ ["--d" as string]: 3 }} className="col-span-12 mt-10 sm:col-span-9 lg:col-span-5 lg:col-start-2 lg:mt-16">
+          <div style={{ ["--delay" as string]: "90ms" }} className="enter col-span-12 mt-10 sm:col-span-9 lg:col-span-5 lg:col-start-2 lg:mt-16">
             <p className="max-w-[34rem] text-[1.0625rem] leading-[1.7]">{person.statement}</p>
             <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-[0.9375rem]">
               <li>
@@ -49,7 +48,7 @@ export default async function Hero() {
           </div>
 
           {/* At-a-glance panel: what a recruiter or collaborator scans for first. */}
-          <div data-reveal style={{ ["--d" as string]: 4 }} className="col-span-12 mt-12 sm:col-span-9 lg:col-span-4 lg:col-start-7 lg:mt-16">
+          <div style={{ ["--delay" as string]: "120ms" }} className="enter col-span-12 mt-12 sm:col-span-9 lg:col-span-4 lg:col-start-7 lg:mt-16">
             <div className="relative border border-ink bg-paper">
               <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-oxblood px-3 pt-[3px] text-paper">
                 At a glance

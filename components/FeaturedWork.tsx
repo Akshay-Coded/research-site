@@ -1,5 +1,4 @@
 import Link from "next/link";
-import CountUp from "./CountUp";
 import GrayScottFigure from "./GrayScottFigure";
 import PipelineFigure from "./PipelineFigure";
 import { getSite, splitTitle } from "@/lib/site";
@@ -35,12 +34,12 @@ export default async function FeaturedWork() {
             <PipelineFigure number={FIG + 1} />
           </div>
         ) : (
-          <p data-reveal className="mono-caps col-span-12 self-start lg:col-span-4 lg:col-start-2">
+          <p className="mono-caps col-span-12 self-start lg:col-span-4 lg:col-start-2">
             Featured work
           </p>
         )}
 
-        <div data-reveal style={{ ["--d" as string]: 2 }} className="col-span-12 lg:col-span-5 lg:pl-4">
+        <div className="col-span-12 lg:col-span-5 lg:pl-4">
           <h3 id="featured-title">
             <span className="display block text-[clamp(2.3rem,4.4vw,3.7rem)] uppercase leading-[0.95]">{name}</span>
             {subtitle && <span className="mt-3 block font-serif text-[1.5rem] leading-tight">{subtitle}</span>}
@@ -52,7 +51,7 @@ export default async function FeaturedWork() {
               <div key={r.label}>
                 <dt className="sr-only">{r.label}</dt>
                 <dd className="display text-[2.1rem] leading-none">
-                  <CountUp value={r.value} />
+                  {r.value}
                 </dd>
                 <dd className="mono-meta mt-2">{r.label}</dd>
               </div>
@@ -71,7 +70,7 @@ export default async function FeaturedWork() {
           </ul>
         </div>
 
-        <dl data-reveal style={{ ["--d" as string]: 3 }} className="col-span-12 flex flex-wrap items-baseline gap-x-6 lg:col-span-2 lg:block lg:text-right">
+        <dl className="col-span-12 flex flex-wrap items-baseline gap-x-6 lg:col-span-2 lg:block lg:text-right">
           <dt className="sr-only">Project</dt>
           <dd className="display text-[2.6rem] leading-none text-oxblood">{f.id}</dd>
           <dt className="sr-only">Type</dt>
