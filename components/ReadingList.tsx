@@ -10,7 +10,6 @@ export default async function ReadingList({ area }: { area?: InterestKey }) {
       {items.map((r) => (
         <li
           key={r.title}
-          data-reveal
           className="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-rule py-5 md:grid-cols-[3.5rem_minmax(0,1fr)_10rem]"
         >
           <span className="mono-meta pt-[5px]">{r.year}</span>

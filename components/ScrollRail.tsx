@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // A notebook-margin rail fixed to the left edge on wide screens: a ruled
 // line with a tick per section, filled in oxblood as the page is read.
@@ -15,9 +15,11 @@ const SECTIONS = [
 ];
 
 export default function ScrollRail() {
-  const [progress, setProgress] = useState(0);
   const [marks, setMarks] = useState<{ id: string; label: string; at: number }[]>([]);
-  const [active, setActive] = useState<string | null>(null);
+  // How many section marks the reader has passed. Changes only when a mark
+  // is crossed, so React renders a handful of times per page, not per frame.
+  const [passed, setPassed] = useState(0);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const measure = () => {
@@ -32,26 +34,35 @@ export default function ScrollRail() {
         }),
       );
     };
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-    };
     measure();
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
     const late = setTimeout(measure, 800); // after fonts settle
     return () => {
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
       clearTimeout(late);
     };
   }, []);
 
+  // The fill tracks the scroll 1:1: a transform written once per frame.
   useEffect(() => {
-    const passed = marks.filter((m) => m.at <= progress + 0.001);
-    setActive(passed.length ? passed[passed.length - 1].id : null);
-  }, [progress, marks]);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      if (fillRef.current) fillRef.current.style.transform = `scaleY(${progress})`;
+      setPassed(marks.filter((m) => m.at <= progress + 0.001).length);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [marks]);
 
   if (!marks.length) return null;
 
@@ -61,13 +72,14 @@ export default function ScrollRail() {
       className="fixed left-6 top-1/2 z-40 hidden h-[56vh] -translate-y-1/2 min-[1560px]:block"
     >
       <div className="relative h-full w-px bg-rule">
-        <div className="absolute left-0 top-0 w-px bg-oxblood" style={{ height: `${progress * 100}%` }} />
+        <div ref={fillRef} className="absolute inset-y-0 left-0 w-px origin-top bg-oxblood" style={{ transform: "scaleY(0)" }} />
         {/* Fine ruler ticks, like a notebook margin. */}
         {Array.from({ length: 21 }, (_, i) => (
           <span key={i} className="absolute -left-[2px] h-px w-[5px] bg-rule" style={{ top: `${i * 5}%` }} />
         ))}
         {marks.map((m, i) => {
-          const on = active === m.id;
+          const reached = i < passed;
+          const on = i === passed - 1;
           return (
             <a
               key={m.id}
@@ -76,12 +88,12 @@ export default function ScrollRail() {
               style={{ top: `${m.at * 100}%` }}
             >
               <span
-                className={`block h-[11px] w-[11px] rounded-full border transition-colors duration-300 ${
-                  m.at <= progress ? "border-oxblood bg-oxblood" : "border-ink/40 bg-paper"
+                className={`block h-[11px] w-[11px] rounded-full border transition-colors duration-150 ${
+                  reached ? "border-oxblood bg-oxblood" : "border-ink/40 bg-paper"
                 }`}
               />
               <span
-                className={`mono-meta whitespace-nowrap transition-opacity duration-300 ${
+                className={`mono-meta whitespace-nowrap transition-opacity duration-150 ${
                   on ? "text-oxblood opacity-100" : "opacity-0 group-hover:opacity-100"
                 }`}
               >

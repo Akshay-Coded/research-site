@@ -4,7 +4,7 @@ export default function Portrait({ src, alt, caption }: { src: string | null; al
   const exists = !!src;
 
   return (
-    <figure data-reveal>
+    <figure>
       <div className="relative">
         {/* Offset oxblood rule behind the frame, like a mounted print. */}
         <div className="absolute inset-0 translate-x-3 translate-y-3 border border-oxblood" aria-hidden="true" />
@@ -14,7 +14,7 @@ export default function Portrait({ src, alt, caption }: { src: string | null; al
             <img
               src={src ?? undefined}
               alt={alt}
-              className="h-full w-full object-cover grayscale-[0.85] contrast-[1.05] transition duration-700 hover:grayscale-0"
+              className="h-full w-full object-cover grayscale-[0.85] contrast-[1.05] transition-[filter] duration-150 hover:grayscale-0"
             />
           ) : (
             <div className="plate flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">

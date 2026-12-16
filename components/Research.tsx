@@ -40,7 +40,7 @@ export default async function Research() {
         <div className="col-span-12 mt-8 lg:col-span-9 lg:mt-0">
           <ul className="grid gap-y-6 md:grid-cols-3 md:gap-x-8">
             {interests.map((it) => (
-              <li key={it.key} data-reveal className="glyph-card border-t border-ink pt-4">
+              <li key={it.key} className="border-t border-ink pt-4">
                 <Glyph kind={it.key} />
                 <h3 className="mt-3 font-serif text-[1.3rem] leading-tight">{it.name}</h3>
                 <p className="mt-2 text-[0.9375rem] leading-[1.6]">{it.text}</p>
@@ -55,7 +55,6 @@ export default async function Research() {
             {publications.map((p) => (
               <li
                 key={p.title}
-                data-reveal
                 className="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-rule py-5 md:grid-cols-[3.5rem_minmax(0,1fr)_8rem]"
               >
                 <span className="mono-meta pt-[5px]">{p.year}</span>

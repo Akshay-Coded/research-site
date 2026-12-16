@@ -34,16 +34,16 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
       <article className="page-width">
         {/* Notes read in a 38rem column. */}
         <div className="mx-auto max-w-[38rem] pb-16 pt-14 lg:pb-24 lg:pt-20">
-          <p className="mono-caps text-oxblood">
+          <p className="enter mono-caps text-oxblood">
             <Link href="/notes" className="hover:underline">
               Writing
             </Link>
           </p>
-          <h1 className="display mt-4 text-[clamp(2.4rem,5vw,3.6rem)] leading-[1.02]">{note.title}</h1>
-          <p className="mono-meta mt-5">
+          <h1 style={{ ["--delay" as string]: "50ms" }} className="enter display mt-4 text-[clamp(2.4rem,5vw,3.6rem)] leading-[1.02]">{note.title}</h1>
+          <p style={{ ["--delay" as string]: "90ms" }} className="enter mono-meta mt-5">
             <time dateTime={note.date}>{formatDate(note.date)}</time>
           </p>
-          <p className="mt-6 border-t border-ink pt-6 font-serif text-[1.25rem] italic leading-[1.55]">{note.summary}</p>
+          <p style={{ ["--delay" as string]: "120ms" }} className="enter mt-6 border-t border-ink pt-6 font-serif text-[1.25rem] italic leading-[1.55]">{note.summary}</p>
 
           <div className="mt-6">
             <NoteBody slug={slug} />

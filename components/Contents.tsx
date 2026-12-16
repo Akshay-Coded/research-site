@@ -43,7 +43,7 @@ export default async function Contents() {
           <div className="mt-10 lg:grid lg:grid-cols-[46%_1fr]">
             {/* Margin note: the note's key equation, set on a figure plate. */}
             {latest.pull ? (
-              <aside data-reveal className="mb-8 lg:mb-0 lg:pr-10" aria-label="Key equation from the note">
+              <aside className="mb-8 lg:mb-0 lg:pr-10" aria-label="Key equation from the note">
                 <div className="plate relative border border-ink px-4 pb-4 pt-6">
                   <span className="mono-caps absolute -top-px left-4 -translate-y-full bg-oxblood px-3 pt-[3px] text-paper">
                     From the note
@@ -58,7 +58,7 @@ export default async function Contents() {
             ) : (
               <span />
             )}
-            <div data-reveal style={{ ["--d" as string]: 2 }} className="lg:max-w-[23rem]">
+            <div className="lg:max-w-[23rem]">
               <p className="leading-[1.7]">{latest.summary}</p>
               <Link href={`/notes/${latest.slug}`} className="link mt-5 inline-block text-[0.9375rem]">
                 Read the note

@@ -1,15 +1,5 @@
 import { lossLandscape } from "@/lib/figures";
 
-// [path index, seconds per loop, start delay]: a few paths into each minimum.
-const MARBLES: [number, number, number][] = [
-  [0, 7.5, 2.6],
-  [3, 8.5, 4.1],
-  [8, 7, 5.3],
-  [13, 9, 3.2],
-  [17, 8, 6.4],
-  [18, 9.5, 7.6],
-];
-
 // Fig. 1. Plays the role of the botanical engraving in an editorial
 // masthead: dense line work that runs off the edge of the page.
 export default function LossLandscape({
@@ -64,30 +54,6 @@ export default function LossLandscape({
           <path key={i} d={d} />
         ))}
       </g>
-      {/* Optimiser "marbles": each rolls down a descent path, rests in its
-          minimum, fades, and starts again. */}
-      {MARBLES.map(([pathIndex, dur, delay]) => (
-        <circle key={pathIndex} className="marble" r="3.2" fill="var(--color-oxblood)" opacity="0">
-          <animateMotion
-            dur={`${dur}s`}
-            begin={`${delay}s`}
-            repeatCount="indefinite"
-            path={paths[pathIndex]}
-            keyPoints="0;1;1"
-            keyTimes="0;0.7;1"
-            calcMode="spline"
-            keySplines="0.35 0 0.25 1;0 0 1 1"
-          />
-          <animate
-            attributeName="opacity"
-            dur={`${dur}s`}
-            begin={`${delay}s`}
-            repeatCount="indefinite"
-            values="0;0.95;0.95;0"
-            keyTimes="0;0.06;0.88;1"
-          />
-        </circle>
-      ))}
       <circle cx={fx} cy={fy} r="2.4" fill="var(--color-ink)" />
       <circle cx={kx} cy={ky} r="2" fill="var(--color-ink)" />
 

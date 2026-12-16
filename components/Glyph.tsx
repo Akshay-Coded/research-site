@@ -17,7 +17,7 @@ export function Glyph({ kind }: { kind: InterestKey }) {
       <svg {...common}>
         <path d="M4 36c4-10 7 10 11 0s6-14 10-2 5 6 7 2" />
         <path d="M60 40c8-2 12-22 20-22s9 8 12 12" />
-        <path className="glyph-arrow" d="M38 30h16m-4-3.5 4 3.5-4 3.5" />
+        <path d="M38 30h16m-4-3.5 4 3.5-4 3.5" />
         <text x="42" y="22" fill="var(--color-ink)" stroke="none" fontFamily="var(--font-serif)" fontStyle="italic" fontSize="12">
           G
         </text>
@@ -31,7 +31,7 @@ export function Glyph({ kind }: { kind: InterestKey }) {
       [14, 14], [46, 8], [78, 18], [30, 46], [66, 48],
     ];
     return (
-      <svg {...common} className={`${common.className} glyph-net`}>
+      <svg {...common} className={common.className}>
         <path d="M19 14.5 40 9.5m-3.6-2.3L41 9.3l-3.3 3.3" />
         <path d="M51 10l21 6.5" />
         <path d="M71 13.4 73.5 19" />
@@ -49,7 +49,7 @@ export function Glyph({ kind }: { kind: InterestKey }) {
     <svg {...common}>
       <path d="M8 54h80M8 54V4" strokeOpacity="0.6" />
       <path d="M8 54 88 4" strokeDasharray="2 3" strokeOpacity="0.6" />
-      <path className="glyph-stairs" pathLength={1} d="M8 54v-3h16v-8h16v-9h16v-12h16v-6h16" />
+      <path d="M8 54v-3h16v-8h16v-9h16v-12h16v-6h16" />
     </svg>
   );
 }
