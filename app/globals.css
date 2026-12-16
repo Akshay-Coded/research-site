@@ -153,9 +153,10 @@ body::after {
 /* ---------- Motion ----------
    Three kinds only: a one-time entrance (each page's opening block and
    the featured figure), figures that explain themselves once, and
-   feedback on what the reader touches. Nothing loops. With JavaScript off the page renders
-   in its final state; with reduced motion on, movement is dropped and
-   fades stay. */
+   feedback on what the reader touches. The one loop is the hero's
+   training run, which pauses off screen and stays still for reduced
+   motion. With JavaScript off the page renders in its final state; with
+   reduced motion on, movement is dropped and fades stay. */
 
 /* The entrance of each page's opening block (the home hero, every page
    header): pure CSS, so it plays with the first paint and never waits for
@@ -217,6 +218,15 @@ body::after {
   transition: clip-path 2.6s var(--ease-in-out) 0.2s;
 }
 
+/* The training run's live indicator pulses while the run is going. */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
 /* Project rows: the title turns oxblood and an arrow appears. Only where
    a real pointer hovers; on touch a tap would leave the row stuck lit. */
 .row-hover .row-arrow {
@@ -251,6 +261,9 @@ body::after {
   }
   .fig-arrows {
     animation-delay: 0s;
+  }
+  .pulse-dot {
+    animation: none;
   }
   .js .gs-grow,
   .js .is-visible .gs-grow {

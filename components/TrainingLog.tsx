@@ -1,7 +1,11 @@
+"use client";
 
-// A simulated training run in the hero: the finished loss curve and the last
-// lines of its epoch log. Pure decoration, seeded so it renders the same
-// everywhere.
+import { useEffect, useMemo, useReducer, useRef } from "react";
+import { prefersReducedMotion } from "./Motion";
+
+// A simulated training run that plays in the hero: a loss curve that draws
+// itself and a scrolling epoch log. Pure decoration, seeded so the server
+// and client render the same first frame.
 
 const EPOCHS = 600;
 const STEP = 6; // epochs per tick
@@ -37,9 +41,33 @@ const Y = (v: number) => H - 4 - (Math.log(v / 0.02) / Math.log(0.95 / 0.02)) * 
 const line = (vs: number[]) => vs.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("");
 
 export default function TrainingLog({ className = "" }: { className?: string }) {
-  const run = 1;
-  const frame = EPOCHS / STEP;
-  const data = makeRun(run);
+  const frames = EPOCHS / STEP + 1;
+  // One tick advances the run; at the end it holds for 8 ticks, then restarts.
+  const [{ run, frame }, tick] = useReducer(
+    (s: { run: number; frame: number; hold: number }) => {
+      if (s.frame < frames - 1) return { ...s, frame: s.frame + 1 };
+      if (s.hold < 8) return { ...s, hold: s.hold + 1 };
+      return { run: s.run + 1, frame: 0, hold: 0 };
+    },
+    { run: 1, frame: 38, hold: 0 },
+  );
+  const data = useMemo(() => makeRun(run), [run]);
+  const ref = useRef<HTMLDivElement>(null);
+  const done = frame >= frames - 1;
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    if (ref.current) io.observe(ref.current);
+    const id = setInterval(() => {
+      if (visible && !document.hidden) tick();
+    }, 420);
+    return () => {
+      clearInterval(id);
+      io.disconnect();
+    };
+  }, []);
 
   const shownTrain = data.train.slice(0, frame + 1);
   const shownVal = data.val.slice(0, frame + 1);
@@ -48,10 +76,10 @@ export default function TrainingLog({ className = "" }: { className?: string }) 
   const head = shownTrain.length - 1;
 
   return (
-    <div className={`relative border border-ink bg-paper ${className}`} aria-hidden="true">
+    <div ref={ref} className={`relative border border-ink bg-paper ${className}`} aria-hidden="true">
       <span className="mono-caps absolute -top-px left-5 flex -translate-y-full items-center gap-2 bg-ink px-3 pt-[3px] text-paper">
-        <span className="inline-block h-[6px] w-[6px] rounded-full bg-paper/60" />
-        Run complete
+        <span className={`inline-block h-[6px] w-[6px] rounded-full ${done ? "bg-paper/60" : "pulse-dot bg-[#d9806f]"}`} />
+        {done ? "Run complete" : "Training run"}
       </span>
 
       <div className="px-5 pb-4 pt-5">
@@ -81,7 +109,7 @@ export default function TrainingLog({ className = "" }: { className?: string }) 
               epoch {String(i * STEP).padStart(3, "0")} · loss {data.train[i].toFixed(4)} · val {data.val[i].toFixed(4)}
             </li>
           ))}
-          <li className="text-oxblood">✓ converged · checkpoint saved</li>
+          {done && <li className="text-oxblood">✓ converged · checkpoint saved</li>}
         </ol>
       </div>
     </div>
