@@ -5,6 +5,8 @@ import { PageShell } from "@/components/PageHeader";
 import NoteBody from "@/components/NoteBody";
 import { formatDate } from "@/lib/notes";
 import { getSite } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { noteArticle } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -28,9 +30,11 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   const note = notes[index];
   const older = notes[index + 1];
   const newer = notes[index - 1];
+  const article = await noteArticle(slug);
 
   return (
     <PageShell>
+      {article && <JsonLd data={article} />}
       <article className="page-width">
         {/* Notes read in a 38rem column. */}
         <div className="mx-auto max-w-[38rem] pb-16 pt-14 lg:pb-24 lg:pt-20">

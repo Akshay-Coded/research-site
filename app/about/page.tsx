@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, PageShell } from "@/components/PageHeader";
 import Portrait from "@/components/Portrait";
-import { getSite, publicFileExists } from "@/lib/site";
+import { firstSentence, getSite, publicFileExists } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About", alternates: { canonical: "/about" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { about } = await getSite();
+  return { title: "About", description: firstSentence(about.intro), alternates: { canonical: "/about" } };
+}
 
 export default async function AboutPage() {
   const { about, person, spec } = await getSite();
