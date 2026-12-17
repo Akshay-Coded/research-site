@@ -6,9 +6,9 @@ import { lossMark } from "@/lib/figures";
 function Mark() {
   return (
     <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0" aria-hidden="true">
-      <rect width="40" height="40" fill="var(--color-oxblood)" />
-      <path d={lossMark()} fill="none" stroke="var(--color-paper)" strokeWidth="1.1" />
-      <circle cx="20" cy="20" r="1.1" fill="var(--color-paper)" />
+      <rect width="40" height="40" fill="var(--color-oxblood-fill)" />
+      <path d={lossMark()} fill="none" stroke="var(--color-on-fill)" strokeWidth="1.1" />
+      <circle cx="20" cy="20" r="1.1" fill="var(--color-on-fill)" />
     </svg>
   );
 }

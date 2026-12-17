@@ -50,7 +50,7 @@ export default async function Hero() {
           {/* At-a-glance panel: what a recruiter or collaborator scans for first. */}
           <div style={{ ["--delay" as string]: "120ms" }} className="enter col-span-12 mt-12 sm:col-span-9 lg:col-span-4 lg:col-start-7 lg:mt-16">
             <div className="relative border border-ink bg-paper">
-              <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-oxblood px-3 pt-[3px] text-paper">
+              <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-oxblood-fill px-3 pt-[3px] text-on-fill">
                 At a glance
               </span>
               <dl className="divide-y divide-rule">

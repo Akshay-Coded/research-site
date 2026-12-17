@@ -4,7 +4,7 @@ export default async function Footer() {
   const { person } = await getSite();
   return (
     <footer className="page-width">
-      <div className="flex flex-col gap-3 border-t border-ink py-6 text-[0.8125rem] sm:flex-row sm:items-baseline sm:justify-between">
+      <div className="flex flex-col gap-3 border-t border-ink py-6 max-sm:pb-20 text-[0.8125rem] sm:flex-row sm:items-baseline sm:justify-between">
         <p>
           © 2026 {person.firstName} {person.lastName}, {person.location}
         </p>

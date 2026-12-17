@@ -20,7 +20,7 @@ export default async function FeaturedWork() {
           <div data-reveal className="col-span-12 sm:col-span-8 lg:col-span-4 lg:col-start-2">
             <figure>
               <div className="relative border border-ink">
-                <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-oxblood px-3 pt-[3px] text-paper">
+                <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-oxblood-fill px-3 pt-[3px] text-on-fill">
                   Featured work
                 </span>
                 <div className="plate p-4">
