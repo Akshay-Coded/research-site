@@ -77,7 +77,7 @@ export default function TrainingLog({ className = "" }: { className?: string }) 
 
   return (
     <div ref={ref} className={`relative border border-ink bg-paper ${className}`} aria-hidden="true">
-      <span className="mono-caps absolute -top-px left-5 flex -translate-y-full items-center gap-2 bg-ink px-3 pt-[3px] text-paper">
+      <span className="tag mono-caps absolute -top-px left-5 flex -translate-y-full items-center gap-2 bg-ink px-3 pt-[3px] text-paper">
         <span className={`inline-block h-[6px] w-[6px] rounded-full ${done ? "bg-paper/60" : "pulse-dot bg-live"}`} />
         {done ? "Run complete" : "Training run"}
       </span>

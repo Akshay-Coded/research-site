@@ -1,7 +1,7 @@
 import { lossMark } from "@/lib/figures";
 
-// The first-visit loader: the site's mark, with a point descending into its
-// minimum. While the fonts load the page is covered by plain paper; the mark
+// The first-visit loader: a tumbling cube with the site's mark on every
+// face. While the fonts load the page is covered by plain paper; the mark
 // only fades in if that takes longer than a moment, so a fast visit never
 // sees it. It shows only while <html> has the `loading` class, which is added
 // by `startLoading` and removed by `finishLoading`, both inline scripts, so it
@@ -20,12 +20,22 @@ export default function SiteLoader() {
     <>
       <div className="site-loader" aria-hidden="true">
         <div className="site-loader-mark">
-          <svg viewBox="0 0 40 40" className="h-16 w-16">
-            <rect width="40" height="40" fill="var(--color-oxblood-fill)" />
-            <path d={lossMark()} fill="none" stroke="var(--color-on-fill)" strokeWidth="0.9" opacity="0.7" />
-            <circle className="site-loader-point" cx="20" cy="20" r="1.8" fill="var(--color-on-fill)" />
-          </svg>
-          <p className="mono-caps mt-5 text-graphite">Loading</p>
+          <div className="cube">
+            {/* The mark is drawn once, on the first face, and reused on the rest. */}
+            {[0, 1, 2, 3, 4, 5].map((face) => (
+              <svg key={face} viewBox="0 0 40 40" className="cube-face">
+                {face === 0 ? (
+                  <g id="cube-mark">
+                    <path d={lossMark()} fill="none" stroke="var(--color-on-fill)" strokeWidth="1.1" />
+                    <circle cx="20" cy="20" r="1.1" fill="var(--color-on-fill)" />
+                  </g>
+                ) : (
+                  <use href="#cube-mark" />
+                )}
+              </svg>
+            ))}
+          </div>
+          <p className="mono-caps mt-12 text-graphite">Loading</p>
         </div>
       </div>
       <script dangerouslySetInnerHTML={{ __html: finishLoading }} />

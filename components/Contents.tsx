@@ -15,7 +15,7 @@ function Spine({ label, detail, href, accent = false }: { label: string; detail:
         className={`flex h-full items-baseline justify-between gap-6 px-5 py-4 transition-colors lg:w-[84px] lg:flex-col lg:items-center lg:px-0 lg:py-7 ${tone}`}
       >
         <span className="mono-caps lg:vertical">{label}</span>
-        <span className={`text-[0.8125rem] lg:vertical ${accent ? "text-on-fill/80" : "text-graphite"}`}>{detail}</span>
+        <span className={`text-[0.8125rem] lg:vertical ${accent ? "text-on-fill" : "text-graphite"}`}>{detail}</span>
       </Link>
     </li>
   );
@@ -45,7 +45,7 @@ export default async function Contents() {
             {latest.pull ? (
               <aside className="mb-8 lg:mb-0 lg:pr-10" aria-label="Key equation from the note">
                 <div className="plate relative border border-ink px-4 pb-4 pt-6">
-                  <span className="mono-caps absolute -top-px left-4 -translate-y-full bg-oxblood-fill px-3 pt-[3px] text-on-fill">
+                  <span className="tag mono-caps absolute -top-px left-4 -translate-y-full bg-oxblood-fill px-3 pt-[3px] text-on-fill">
                     From the note
                   </span>
                   <div

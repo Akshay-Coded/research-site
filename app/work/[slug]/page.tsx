@@ -51,7 +51,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             / {p.id}
           </p>
           <h1 style={{ ["--delay" as string]: "50ms" }} className="enter col-span-12 lg:col-span-10">
-            <span className="display block text-[clamp(2.8rem,7vw,6rem)] uppercase leading-[0.92]">{name}</span>
+            <span data-glitch={name} className="display block text-[clamp(2.8rem,7vw,6rem)] uppercase leading-[0.92]">{name}</span>
             {subtitle && <span className="mt-4 block font-serif text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight">{subtitle}</span>}
           </h1>
           <p style={{ ["--delay" as string]: "90ms" }} className="enter col-span-12 max-w-[38rem] text-[1.0625rem] leading-[1.7] lg:col-span-6 lg:col-start-3">
