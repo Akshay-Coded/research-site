@@ -35,7 +35,7 @@ export default async function Masthead() {
           <ul className="hidden gap-6 text-[0.875rem] lg:flex">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="link decoration-transparent hover:decoration-oxblood">
+                <Link href={item.href} className="glitch-link link decoration-transparent hover:decoration-oxblood">
                   {item.label}
                 </Link>
               </li>

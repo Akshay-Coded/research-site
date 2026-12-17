@@ -31,7 +31,7 @@ export default function Portrait({ src, alt, caption }: { src: string | null; al
           )}
           {/* Registration marks in the corners. */}
           {["left-2 top-2 border-l border-t", "right-2 top-2 border-r border-t", "bottom-2 left-2 border-b border-l", "bottom-2 right-2 border-b border-r"].map((c) => (
-            <span key={c} className={`absolute h-3 w-3 border-on-fill/80 ${c}`} aria-hidden="true" />
+            <span key={c} className={`absolute h-3 w-3 border-[#edece6]/80 ${c}`} aria-hidden="true" />
           ))}
         </div>
       </div>

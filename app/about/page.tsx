@@ -42,7 +42,7 @@ export default async function AboutPage() {
               />
             </div>
             <div className="relative border border-ink">
-              <span className="mono-caps absolute -top-px left-5 -translate-y-full bg-ink px-3 pt-[3px] text-paper">
+              <span className="tag mono-caps absolute -top-px left-5 -translate-y-full bg-ink px-3 pt-[3px] text-paper">
                 At a glance
               </span>
               <dl className="divide-y divide-rule">

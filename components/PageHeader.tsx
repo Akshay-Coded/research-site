@@ -9,7 +9,9 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: 
       <div className="grid grid-cols-12 gap-x-6 pb-14 pt-14 lg:pb-20 lg:pt-20">
         <p className="enter mono-caps col-span-12 text-oxblood">{eyebrow}</p>
         <h1 style={{ ["--delay" as string]: "50ms" }} className="enter display col-span-12 mt-4 text-[clamp(3rem,8vw,6.5rem)] uppercase leading-[0.9] lg:col-span-10">
-          {title}
+          <span data-glitch={title} className="block">
+            {title}
+          </span>
         </h1>
         {intro && (
           <p style={{ ["--delay" as string]: "90ms" }} className="enter col-span-12 mt-8 max-w-[38rem] text-[1.0625rem] leading-[1.7] sm:col-span-9 lg:col-span-6 lg:col-start-2">
