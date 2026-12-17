@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SkeletonImage from "./SkeletonImage";
 import { useEffect, useRef, useState } from "react";
 import type { TimelineEntry, TimelineKind } from "@/lib/site";
 
@@ -36,8 +37,7 @@ function Photo({ img }: { img: Entry["images"][number] }) {
     <figure>
       <div className="relative aspect-[4/3] overflow-hidden border border-ink bg-plate">
         {img.exists ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <SkeletonImage
             src={img.src ?? undefined}
             alt={img.alt}
             loading="lazy"

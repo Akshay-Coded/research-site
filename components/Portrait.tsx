@@ -1,3 +1,5 @@
+import SkeletonImage from "./SkeletonImage";
+
 // The About page photo, framed like a figure plate. With no photo yet, a
 // placeholder frame shows where it will go.
 export default function Portrait({ src, alt, caption }: { src: string | null; alt: string; caption: string }) {
@@ -10,8 +12,7 @@ export default function Portrait({ src, alt, caption }: { src: string | null; al
         <div className="absolute inset-0 translate-x-3 translate-y-3 border border-oxblood" aria-hidden="true" />
         <div className="relative aspect-[4/5] overflow-hidden border border-ink bg-plate">
           {exists ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <SkeletonImage
               src={src ?? undefined}
               alt={alt}
               className="h-full w-full object-cover grayscale-[0.85] contrast-[1.05] transition-[filter] duration-150 hover:grayscale-0"
@@ -30,7 +31,7 @@ export default function Portrait({ src, alt, caption }: { src: string | null; al
           )}
           {/* Registration marks in the corners. */}
           {["left-2 top-2 border-l border-t", "right-2 top-2 border-r border-t", "bottom-2 left-2 border-b border-l", "bottom-2 right-2 border-b border-r"].map((c) => (
-            <span key={c} className={`absolute h-3 w-3 border-paper/80 ${c}`} aria-hidden="true" />
+            <span key={c} className={`absolute h-3 w-3 border-on-fill/80 ${c}`} aria-hidden="true" />
           ))}
         </div>
       </div>

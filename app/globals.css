@@ -15,6 +15,9 @@
   plate     the slightly darker ground behind figures
   oxblood   the one accent: the mark, box tabs, labels, numbers, link underlines.
             Never body text, headings or large areas (except the CV column)
+
+  Two roles split off the accent so each stays readable in the dark theme:
+  oxblood-fill is the accent as a ground, with on-fill for what sits on it.
 */
 @theme {
   --color-paper: #edece6;
@@ -23,6 +26,10 @@
   --color-graphite: #565d64;
   --color-rule: rgb(27 34 41 / 0.2);
   --color-oxblood: #6a231c;
+  --color-oxblood-fill: #6a231c;
+  --color-oxblood-deep: #531a14;
+  --color-on-fill: #edece6;
+  --color-live: #d9806f;
 
   --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -32,6 +39,32 @@
      utilities, so every animation on the site shares them. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/*
+  Dark theme: the same notebook with paper and ink swapped. Paper becomes a
+  blue-black, ink a warm chalk, and oxblood is lifted where it is text or line
+  work. Screen only, so the CV always prints dark on white.
+*/
+@media not print {
+  html[data-theme="dark"]:not(:has(.editor-root)) {
+    color-scheme: dark;
+    --color-paper: #13171c;
+    --color-plate: #1c2127;
+    --color-ink: #e4e2d9;
+    --color-graphite: #9ca3a9;
+    --color-rule: rgb(228 226 217 / 0.18);
+    --color-oxblood: #d98f80;
+    --color-oxblood-fill: #7a2b22;
+    --color-oxblood-deep: #8f372c;
+    --color-live: #a63d2f;
+  }
+  /* The grain is dark specks multiplied on; here it is light specks, added. */
+  html[data-theme="dark"] body::after {
+    filter: invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.05;
+  }
 }
 
 html {
@@ -92,7 +125,7 @@ body::after {
 /* Figure plates carry a faint dot lattice, like engineering paper. */
 .plate {
   background-color: var(--color-plate);
-  background-image: radial-gradient(rgb(27 34 41 / 0.16) 0.7px, transparent 0.9px);
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 16%, transparent) 0.7px, transparent 0.9px);
   background-size: 10px 10px;
   background-position: 5px 5px;
 }
@@ -102,7 +135,7 @@ body::after {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.28em;
-  text-decoration-color: rgb(106 35 28 / 0.6);
+  text-decoration-color: color-mix(in srgb, var(--color-oxblood) 60%, transparent);
   transition: text-decoration-color 120ms ease;
 }
 .link:hover {
@@ -143,6 +176,9 @@ body::after {
   body::after {
     display: none;
   }
+  .theme-toggle,
+  .site-loader,
+  .skeleton-page,
   body > header,
   body header:has(nav[aria-label="Primary"]),
   footer {
@@ -153,9 +189,9 @@ body::after {
 /* ---------- Motion ----------
    Three kinds only: a one-time entrance (each page's opening block and
    the featured figure), figures that explain themselves once, and
-   feedback on what the reader touches. The one loop is the hero's
-   training run, which pauses off screen and stays still for reduced
-   motion. With JavaScript off the page renders in its final state; with
+   feedback on what the reader touches. Loops are the hero's training
+   run, which pauses off screen, and the loading placeholders, which go
+   when the content lands; all stay still for reduced motion. With JavaScript off the page renders in its final state; with
    reduced motion on, movement is dropped and fades stay. */
 
 /* The entrance of each page's opening block (the home hero, every page
@@ -246,6 +282,167 @@ body::after {
   }
 }
 
+/* ---------- Theme toggle ----------
+   A tab on the right edge. From 40rem up it is exactly as wide as the page
+   margin, so it never covers content; on phones it sits low, under the thumb. */
+.theme-toggle {
+  position: fixed;
+  right: 0;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  cursor: pointer;
+  transform-origin: right center;
+  transition: transform 150ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+.theme-label {
+  display: none;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (width >= 40rem) {
+  .theme-toggle {
+    bottom: auto;
+    top: 50%;
+    width: 2.5rem;
+    height: 6.75rem;
+    margin-top: -3.375rem;
+  }
+  html:not([data-theme="dark"]) .theme-label-dark,
+  html[data-theme="dark"] .theme-label-light {
+    display: block;
+  }
+}
+
+/* The icon shows the theme a press leads to: a moon in light, a sun in dark. */
+.theme-disc {
+  transform-origin: 12px 12px;
+  transform: scale(1.5);
+  transition: transform 400ms var(--ease-out);
+}
+.theme-bite {
+  transition: transform 400ms var(--ease-out);
+}
+.theme-rays {
+  transform-origin: 12px 12px;
+  transform: rotate(-60deg) scale(0.7);
+  opacity: 0;
+  transition:
+    transform 400ms var(--ease-out),
+    opacity 200ms ease;
+}
+[data-theme="dark"] .theme-disc {
+  transform: none;
+}
+[data-theme="dark"] .theme-bite {
+  transform: translate(9px, -9px);
+}
+[data-theme="dark"] .theme-rays {
+  transform: none;
+  opacity: 1;
+}
+
+/* The new theme is revealed by a circle growing from the tab
+   (components/ThemeToggle.tsx), so the browser's own crossfade is off. */
+::view-transition {
+  pointer-events: none; /* the page stays clickable during the spread */
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Loading ---------- */
+
+/* The first-visit loader (components/SiteLoader.tsx). Plain paper at once,
+   the mark only after a wait, and the page's entrance held until it lifts. */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  background: var(--color-paper);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease-out),
+    visibility 0s 200ms;
+}
+.loading .site-loader {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+.site-loader-mark {
+  display: grid;
+  justify-items: center;
+  opacity: 0;
+}
+.loading .site-loader-mark {
+  opacity: 1;
+  transition: opacity 250ms var(--ease-out) 300ms;
+  @starting-style {
+    opacity: 0;
+  }
+}
+@keyframes descend {
+  0% { transform: translate(13px, -13px); opacity: 0; }
+  15% { opacity: 1; }
+  70%, 85% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+.loading .site-loader-point {
+  animation: descend 1.4s var(--ease-in-out) infinite;
+}
+.loading :is(.enter, .fig-contours, .fig-draw path, .fig-arrows) {
+  animation-play-state: paused;
+}
+
+/* Skeletons: a faint block with a light passing over it. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-ink) 9%, var(--color-paper));
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-ink) 7%, transparent), transparent);
+  animation: sweep 1.6s linear infinite;
+}
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.skeleton-page {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  background: var(--color-paper);
+  animation: fade-in 200ms var(--ease-out) 150ms both;
+}
+
 /* Reduced motion: no movement, no drawing, no growing. Fades and colour
    changes stay, because they carry meaning without moving anything. */
 @media (prefers-reduced-motion: reduce) {
@@ -262,8 +459,18 @@ body::after {
   .fig-arrows {
     animation-delay: 0s;
   }
-  .pulse-dot {
+  .pulse-dot,
+  .loading .site-loader-point {
     animation: none;
+  }
+  .skeleton::after {
+    display: none;
+  }
+  .theme-toggle,
+  .theme-disc,
+  .theme-bite,
+  .theme-rays {
+    transition-duration: 0s;
   }
   .js .gs-grow,
   .js .is-visible .gs-grow {
@@ -273,7 +480,8 @@ body::after {
 }
 
 /* The Keystatic editor at /keystatic: no paper grain, plain background. */
-body:has(.editor-root)::after {
+body:has(.editor-root)::after,
+body:has(.editor-root) .theme-toggle {
   display: none;
 }
 html:has(.editor-root) {
