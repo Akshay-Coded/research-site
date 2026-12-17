@@ -8,6 +8,9 @@ import Contents from "@/components/Contents";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollRail from "@/components/ScrollRail";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

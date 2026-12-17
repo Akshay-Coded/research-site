@@ -4,7 +4,7 @@ import { PageShell } from "@/components/PageHeader";
 import { Authors } from "@/components/Research";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "CV" };
+export const metadata: Metadata = { title: "CV", alternates: { canonical: "/cv" } };
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (

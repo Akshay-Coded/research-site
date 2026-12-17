@@ -11,6 +11,10 @@ import keystaticConfig from "@/keystatic.config";
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
+// The site's public address. Canonical links, the sitemap and link previews
+// are built from it, so search engines treat this as the one real address.
+export const siteUrl = "https://www.akshayrajinikanth.com";
+
 // Site structure, not content: the pages that exist.
 export const nav = [
   { label: "Work", href: "/work" },

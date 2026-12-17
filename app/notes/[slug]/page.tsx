@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const { notes } = await getSite();
   const n = notes.find((x) => x.slug === slug);
-  return n ? { title: n.title, description: n.summary } : {};
+  return n ? { title: n.title, description: n.summary, alternates: { canonical: `/notes/${slug}` } } : {};
 }
 
 export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHeader, PageShell } from "@/components/PageHeader";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Work" };
+export const metadata: Metadata = { title: "Work", alternates: { canonical: "/work" } };
 
 const cols = "lg:grid-cols-[4.5rem_minmax(0,1fr)_10rem_15rem_7rem]";
 

@@ -6,7 +6,7 @@ import ReadingList from "@/components/ReadingList";
 import { Authors } from "@/components/Research";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Research" };
+export const metadata: Metadata = { title: "Research", alternates: { canonical: "/research" } };
 
 export default async function ResearchPage() {
   const { interests, publications } = await getSite();
