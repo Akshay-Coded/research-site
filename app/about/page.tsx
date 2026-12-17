@@ -4,7 +4,7 @@ import { PageHeader, PageShell } from "@/components/PageHeader";
 import Portrait from "@/components/Portrait";
 import { getSite, publicFileExists } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", alternates: { canonical: "/about" } };
 
 export default async function AboutPage() {
   const { about, person, spec } = await getSite();

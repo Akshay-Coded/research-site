@@ -3,7 +3,7 @@ import { PageHeader, PageShell } from "@/components/PageHeader";
 import TimelineList from "@/components/TimelineList";
 import { getSite, publicFileExists } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Timeline" };
+export const metadata: Metadata = { title: "Timeline", alternates: { canonical: "/timeline" } };
 
 export default async function TimelinePage() {
   const { timeline } = await getSite();

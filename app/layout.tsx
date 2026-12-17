@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { getSite } from "@/lib/site";
+import { getSite, siteUrl } from "@/lib/site";
 import { RevealObserver } from "@/components/Motion";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { person } = await getSite();
   const name = `${person.firstName} ${person.lastName}`;
+  // Search results show about 160 characters: the role and the statement's
+  // first sentence.
+  const firstSentence = person.statement.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? person.statement;
   return {
+    metadataBase: new URL(siteUrl),
     title: { default: name, template: `%s · ${name}` },
-    description: `${person.role}. ${person.statement}`,
+    description: `${person.role}. ${firstSentence}`,
+    // Shared by every page. Each page's title and description fill in the
+    // preview's title and text; the image is app/opengraph-image.tsx.
+    openGraph: { type: "website", siteName: name, locale: "en_IN" },
+    twitter: { card: "summary_large_image" },
   };
 }
 

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const { allProjects } = await getSite();
   const p = allProjects.find((x) => x.slug === slug);
-  return p ? { title: p.title, description: p.summary } : {};
+  return p ? { title: p.title, description: p.summary, alternates: { canonical: `/work/${slug}` } } : {};
 }
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {

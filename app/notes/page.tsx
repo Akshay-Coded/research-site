@@ -4,7 +4,7 @@ import { PageHeader, PageShell } from "@/components/PageHeader";
 import { formatDate } from "@/lib/notes";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Writing" };
+export const metadata: Metadata = { title: "Writing", alternates: { canonical: "/notes" } };
 
 export default async function NotesPage() {
   const { notes } = await getSite();
