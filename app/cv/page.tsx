@@ -4,7 +4,11 @@ import { PageShell } from "@/components/PageHeader";
 import { Authors } from "@/components/Research";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "CV", alternates: { canonical: "/cv" } };
+export const metadata: Metadata = {
+  title: "CV",
+  description: "One-page CV: experience, projects, publications, awards and skills, with a printable PDF version.",
+  alternates: { canonical: "/cv" },
+};
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (

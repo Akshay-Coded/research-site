@@ -15,6 +15,12 @@ const reader = createReader(process.cwd(), keystaticConfig);
 // are built from it, so search engines treat this as the one real address.
 export const siteUrl = "https://www.akshayrajinikanth.com";
 
+// The first sentence of a paragraph, for descriptions that must stay short
+// (search results show about 160 characters).
+export function firstSentence(text: string) {
+  return text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
+}
+
 // Site structure, not content: the pages that exist.
 export const nav = [
   { label: "Work", href: "/work" },

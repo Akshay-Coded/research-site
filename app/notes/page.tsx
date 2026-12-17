@@ -4,7 +4,10 @@ import { PageHeader, PageShell } from "@/components/PageHeader";
 import { formatDate } from "@/lib/notes";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Writing", alternates: { canonical: "/notes" } };
+const intro =
+  "Short notes on methods I use and results that surprised me. Each one is written to be read in ten minutes.";
+
+export const metadata: Metadata = { title: "Writing", description: intro, alternates: { canonical: "/notes" } };
 
 export default async function NotesPage() {
   const { notes } = await getSite();
@@ -13,7 +16,7 @@ export default async function NotesPage() {
       <PageHeader
         eyebrow="Research notes"
         title="Writing"
-        intro="Short notes on methods I use and results that surprised me. Each one is written to be read in ten minutes."
+        intro={intro}
       />
       <section aria-label="All notes" className="page-width">
         <ol className="border-t border-ink pb-16 lg:pb-24">

@@ -6,7 +6,10 @@ import ReadingList from "@/components/ReadingList";
 import { Authors } from "@/components/Research";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Research", alternates: { canonical: "/research" } };
+const intro =
+  "I am early in my research career. This page covers the fields I work in through my own projects, what draws me to each, the papers that shaped them, and what I have published so far.";
+
+export const metadata: Metadata = { title: "Research", description: intro, alternates: { canonical: "/research" } };
 
 export default async function ResearchPage() {
   const { interests, publications } = await getSite();
@@ -15,7 +18,7 @@ export default async function ResearchPage() {
       <PageHeader
         eyebrow="Interests and reading"
         title="Research"
-        intro="I am early in my research career. This page covers the fields I work in through my own projects, what draws me to each, the papers that shaped them, and what I have published so far."
+        intro={intro}
       />
 
       <section aria-label="Fields I am exploring" className="page-width">

@@ -3,7 +3,10 @@ import Link from "next/link";
 import { PageHeader, PageShell } from "@/components/PageHeader";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Work", alternates: { canonical: "/work" } };
+const intro =
+  "Research and engineering projects, newest first. Each has a case study covering the problem, the approach and what came of it.";
+
+export const metadata: Metadata = { title: "Work", description: intro, alternates: { canonical: "/work" } };
 
 const cols = "lg:grid-cols-[4.5rem_minmax(0,1fr)_10rem_15rem_7rem]";
 
@@ -14,7 +17,7 @@ export default async function WorkPage() {
       <PageHeader
         eyebrow="Index of work"
         title="Work"
-        intro="Research and engineering projects, newest first. Each has a case study covering the problem, the approach and what came of it."
+        intro={intro}
       />
       <section aria-label="All projects" className="page-width">
         <div className="pb-16 lg:pb-24">
