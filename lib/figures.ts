@@ -244,3 +244,65 @@ export function grayScott(width = 450, height = 300): GrayScott {
   };
   return grayScottCache;
 }
+
+/* ---------- Fig. 1: the Lorenz attractor ---------- */
+
+// Lorenz's 1963 model of convection, with his parameters. One trajectory,
+// integrated with RK4 and projected onto the x–z plane: the familiar two
+// wings round the fixed points C⁺ and C⁻.
+const SIGMA = 10;
+const RHO = 28;
+const BETA = 8 / 3;
+
+type V3 = [number, number, number];
+
+function lorenzStep([x, y, z]: V3, dt: number): V3 {
+  const f = ([a, b, c]: V3): V3 => [SIGMA * (b - a), a * (RHO - c) - b, a * b - BETA * c];
+  const add = (p: V3, q: V3, s: number): V3 => [p[0] + q[0] * s, p[1] + q[1] * s, p[2] + q[2] * s];
+  const k1 = f([x, y, z]);
+  const k2 = f(add([x, y, z], k1, dt / 2));
+  const k3 = f(add([x, y, z], k2, dt / 2));
+  const k4 = f(add([x, y, z], k3, dt));
+  return [
+    x + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+    y + (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
+    z + (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]),
+  ];
+}
+
+export interface Lorenz {
+  width: number;
+  height: number;
+  /** The orbit, cut into consecutive pieces so it can draw in a few strokes. */
+  orbit: string[];
+  /** Short stretches of the orbit, about one turn each, for the glints. */
+  glints: string[];
+  /** Screen positions of the fixed points C⁻ and C⁺. */
+  fixed: [Pt, Pt];
+}
+
+export function lorenz(width = 720, height = 760, steps = 3600, pieces = 12): Lorenz {
+  const kx = width / 46;
+  const kz = height / 56;
+  const to = ([x, , z]: V3): Pt => [width * 0.52 + x * kx, height - 34 - z * kz];
+
+  let p: V3 = [0.1, 0, 14];
+  for (let i = 0; i < 300; i++) p = lorenzStep(p, 0.01); // settle onto the attractor
+  const pts: Pt[] = [];
+  for (let i = 0; i < steps; i++) {
+    p = lorenzStep(p, 0.01);
+    pts.push(to(p));
+  }
+
+  const size = Math.ceil(pts.length / pieces);
+  const orbit: string[] = [];
+  for (let i = 0; i < pts.length; i += size) orbit.push(polyline(pts.slice(i, i + size + 1)));
+
+  const glints = [0.18, 0.47, 0.76].map((t) => {
+    const s = Math.floor(t * pts.length);
+    return polyline(pts.slice(s, s + 90));
+  });
+
+  const c = Math.sqrt(BETA * (RHO - 1));
+  return { width, height, orbit, glints, fixed: [to([-c, 0, RHO - 1]), to([c, 0, RHO - 1])] };
+}

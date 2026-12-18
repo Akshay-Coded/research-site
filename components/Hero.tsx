@@ -1,8 +1,8 @@
-import LossLandscape from "./LossLandscape";
+import LorenzFigure from "./LorenzFigure";
 import { getSite } from "@/lib/site";
 
 const CAPTION =
-  "A loss surface over two parameters, drawn from code. Gradient descent from every start settles into a flat or a sharp minimum.";
+  "The Lorenz system, drawn from code: three equations for convection whose solution circles two fixed points forever and never repeats.";
 
 export default async function Hero() {
   const { person, spec } = await getSite();
@@ -14,7 +14,7 @@ export default async function Hero() {
           the edge, fading out at the bottom so it never ends on a hard line. */}
       <figure className="pointer-events-none absolute -top-8 right-[-4vw] hidden w-[min(54vw,940px)] lg:block">
         <div className="parallax feather-b">
-          <LossLandscape className="w-full" />
+          <LorenzFigure className="w-full" />
         </div>
       </figure>
 
@@ -73,8 +73,8 @@ export default async function Hero() {
 
       {/* On small screens the figure follows the text, cropped on the right. */}
       <figure className="pb-16 lg:hidden" aria-hidden="true">
-        <div className="feather-b -mr-[30%] h-[320px] overflow-hidden">
-          <LossLandscape decorative className="-mt-[16%] w-full" />
+        <div className="feather-b h-[330px] overflow-hidden">
+          <LorenzFigure decorative className="-mt-[16%] w-full" />
         </div>
         <figcaption className="page-width mono-meta mt-3">
           <span className="text-oxblood">Fig. 1</span> {CAPTION}

@@ -14,13 +14,13 @@ export interface Plate {
 }
 
 export const plates = {
-  noteG: {
-    src: "/images/plates/lovelace-note-g.jpg",
+  snowMap: {
+    src: "/images/plates/snow-cholera-map.jpg",
     width: 1920,
     height: 780,
-    alt: "Ada Lovelace's table of operations for computing Bernoulli numbers on the Analytical Engine: columns of variables, operations and results.",
-    credit: "Ada Lovelace, Note G: the first published program, for computing Bernoulli numbers, 1843. Public domain.",
-    source: "https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg",
+    alt: "John Snow's map of Soho in 1854: streets drawn in fine line, with a black bar for each cholera death, stacked thickest round the Broad Street pump.",
+    credit: "John Snow, map of cholera deaths round the Broad Street pump, London, 1854. Public domain.",
+    source: "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg",
     licence: "Public domain",
   },
   vortex: {

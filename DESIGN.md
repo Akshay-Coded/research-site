@@ -31,7 +31,7 @@ Neither accent is used for body text, headings or large areas.
 
 ## Images
 
-- The hero is Fig. 1, a loss surface drawn from code (`components/LossLandscape.tsx`), not a stock image. The section break is Ada Lovelace's Note G (1843), the first published program. Fields get small squares: Cajal's neurons (computational biology), a NASA vortex street (SciML), Galton's quincunx (reliable ML).
+- The hero is Fig. 1, the Lorenz attractor drawn from code (`components/LorenzFigure.tsx`), not a stock image. The section break is John Snow's 1854 cholera map, the founding case of reading answers out of data. Fields get small squares: Cajal's neurons (computational biology), a NASA vortex street (SciML), Galton's quincunx (reliable ML).
 - No military imagery.
 - Images never end on a hard edge: `.feather` fades all four sides into the paper (set `--f` for the depth), and `.feather-b` fades only the bottom.
 - Every image goes through `.duotone` (in `app/globals.css`): black maps to one tone and white to the other, so every image belongs to the palette in both themes. Add `.duotone-flip` only to line art on white that should invert in dark.
