@@ -19,7 +19,7 @@ const fonts = join(process.cwd(), "node_modules/@fontsource");
 const newsreader = readFile(join(fonts, "newsreader/files/newsreader-latin-400-normal.woff"));
 const plexMono = readFile(join(fonts, "ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff"));
 
-const paper = "#dcc6aa";
+const paper = "#e4d3bc";
 const ink = "#2b2a29";
 const graphite = "#574d43";
 const oxblood = "#7a2b20";

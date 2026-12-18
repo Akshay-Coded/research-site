@@ -24,8 +24,8 @@
   *-fill is the accent as a ground, with on-fill for what sits on it.
 */
 @theme {
-  --color-paper: #dcc6aa;
-  --color-plate: #d2ba9c;
+  --color-paper: #e4d3bc;
+  --color-plate: #dac6ab;
   --color-ink: #2b2a29;
   --color-graphite: #574d43;
   --color-rule: rgb(43 42 41 / 0.2);

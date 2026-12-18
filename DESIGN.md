@@ -6,8 +6,8 @@ A research notebook: ink on paper, written by one person. Content leads; nothing
 
 | Token | Light | Dark | Job |
 | --- | --- | --- | --- |
-| `paper` | `#dcc6aa` coffee | `#2b2a29` soft gray | Ground (the same two colours trade places; dark is never black) |
-| `plate` | `#d2ba9c` | `#343331` | Ground behind figures |
+| `paper` | `#e4d3bc` light coffee | `#2b2a29` soft gray | Ground (the same two colours trade places; dark is never black) |
+| `plate` | `#dac6ab` | `#343331` | Ground behind figures |
 | `ink` | `#2b2a29` gray | `#dcc6aa` coffee | All text, rules, line work |
 | `graphite` | `#574d43` | `#a8998a` | Secondary text, dates |
 | `rule` | ink at 20% | ink at 17% | Hairlines |
