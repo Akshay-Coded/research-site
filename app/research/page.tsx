@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FieldPlate from "@/components/FieldPlate";
 import LearningLog from "@/components/LearningLog";
 import { PageHeader, PageShell } from "@/components/PageHeader";
 import ReadingList from "@/components/ReadingList";
@@ -22,9 +23,10 @@ export default async function ResearchPage() {
 
       <section aria-label="Fields I am exploring" className="page-width">
         <ul className="grid gap-y-12 border-t border-rule py-16 md:grid-cols-3 md:gap-x-12 lg:py-24">
-          {interests.map((it) => (
-            <li key={it.key}>
-              <h2 className="font-serif text-[1.6rem] leading-tight">{it.name}</h2>
+          {interests.map((it, i) => (
+            <li key={it.key} data-reveal style={{ ["--i" as string]: i }} className="group">
+              <FieldPlate field={it.key} className="w-32" />
+              <h2 className="mt-5 font-serif text-[1.6rem] leading-tight">{it.name}</h2>
               <p className="mt-3 leading-[1.65]">{it.text}</p>
             </li>
           ))}

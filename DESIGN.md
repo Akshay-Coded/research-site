@@ -2,19 +2,19 @@
 
 A research notebook: ink on paper, written by one person. Content leads; nothing on the page is there only to look busy.
 
-## Colour: duotone plus one accent
+## Colour: cream and coffee, two accents
 
 | Token | Light | Dark | Job |
 | --- | --- | --- | --- |
-| `paper` | `#edece6` | `#131517` | Ground |
-| `plate` | `#e2e1d9` | `#1b1e21` | Ground behind figures |
-| `ink` | `#1b2229` | `#e6e4de` | All text, rules, line work |
-| `graphite` | `#565d64` | `#9a9d9f` | Secondary text, dates |
-| `rule` | ink at 20% | ink at 16% | Hairlines |
-| `oxblood` | `#6a231c` | `#d08b7c` | Links' underline, the mark, at most one key word per section |
+| `paper` | `#f1ebe0` cream | `#2b2a29` soft gray | Ground (dark is never black) |
+| `plate` | `#e7dfd1` | `#343331` | Ground behind figures |
+| `ink` | `#2a211b` espresso | `#dcc6aa` coffee | All text, rules, line work |
+| `graphite` | `#6c6056` | `#a8998a` | Secondary text, dates |
+| `rule` | ink at 18% | ink at 17% | Hairlines |
+| `oxblood` | `#7a2b20` | `#e39a83` | First accent: the mark, link underlines, labels, the CV spine |
+| `teal` | `#2e6a66` | `#8cc4ba` | Second accent: what is live or moving (the clock's dot, the scroll rail, the current page in quick access, half the cube) |
 
-- The accent is never body text, a heading, or a large area (the CV column is the one exception).
-- Dark is the same notebook inverted: no neon, no glows, no glitches.
+Neither accent is used for body text, headings or large areas.
 
 ## Type
 
@@ -31,14 +31,19 @@ A research notebook: ink on paper, written by one person. Content leads; nothing
 
 ## Images
 
-- Use real things: the author's photos, real figures from the work, public-domain scientific plates, or generated plates made to the prompt below.
-- Every image goes through `.duotone` (in `app/globals.css`): black maps to one tone and white to the other, so every image belongs to the palette in both themes. Add `.duotone-flip` to line art on white so that it inverts in dark.
-- Every image that isn't the author's carries a credit, kept in `lib/credits.ts`.
-- Source files are at most 1920px wide, JPEG with mozjpeg at q≈75, served through `next/image` (AVIF/WebP).
+- Lead with AI/ML and computing history: the Mark I Perceptron (hero) and ENIAC (section break). Fields get small squares: Cajal's neurons (computational biology), a NASA vortex street (SciML), Galton's quincunx (reliable ML).
+- Every image goes through `.duotone` (in `app/globals.css`): black maps to one tone and white to the other, so every image belongs to the palette in both themes. Add `.duotone-flip` only to line art on white that should invert in dark.
+- Every image that is not the author's carries a credit, kept in `lib/credits.ts`.
+- Sources are at most 1920px wide, JPEG with mozjpeg at q≈75–80, served through `next/image` (AVIF/WebP). Renaming a file refreshes the optimizer's cache.
 - Generated plate prompt: *"monochrome scientific plate, hand-etched ink on paper, [subject], fine hatching, generous empty margin, no text, no labels, no colour, archival scan, 16:9"*.
 
 ## Motion
 
-- Each page's opening block has one entrance (`.enter`). The hero plate has a subtle parallax, at most 40px of travel.
-- Real figures explain themselves once on scroll into view.
-- There are no loops, no loaders and no scroll rails. Under reduced motion nothing moves.
+Slow and soft, never bouncy. Reveals use `--ease-soft` over 0.9–1.1s, with a 90ms stagger (`--i`).
+- **Loader:** a cube with the mark on each face, on the first visit per tab only. It never shows for fast loads.
+- **Entrance:** each page's opening block (`.enter`). The hero plate has a parallax of at most 40px.
+- **Reveal:** blocks settle in as they scroll into view (`data-reveal`), plates settle from a slight zoom (`.plate-reveal`), and the field squares lean in under the pointer.
+- **Scroll rail:** on the left from 1280px, filled in teal as you read.
+- **Quick access:** a small cube turning once every 16s in the bottom-left margin. It opens every page, copy email and back to top.
+- **Clock:** a live clock in the contact section, with a breathing teal dot.
+- **Reduced motion:** the cubes, pulse, parallax and every translate stop, and fades stay.

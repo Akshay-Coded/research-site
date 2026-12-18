@@ -8,8 +8,8 @@ const cols = "lg:grid-cols-[6rem_minmax(0,1fr)_16rem_7rem]";
 export default function ProjectRows({ projects, as: Heading = "h3" }: { projects: Site["allProjects"]; as?: "h2" | "h3" }) {
   return (
     <ul className="border-t border-rule">
-      {projects.map((p) => (
-        <li key={p.id} className={`row-hover grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-3 border-b border-rule py-8 ${cols}`}>
+      {projects.map((p, i) => (
+        <li key={p.id} data-reveal style={{ ["--i" as string]: i % 3 }} className={`row-hover grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-3 border-b border-rule py-8 ${cols}`}>
           <p className="mono-meta pt-[7px]">{p.year}</p>
           <div>
             <Heading className="font-serif text-[1.5rem] leading-tight">

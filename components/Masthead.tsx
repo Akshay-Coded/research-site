@@ -37,7 +37,7 @@ export default async function Masthead() {
               </li>
             ))}
           </ul>
-          <Link href="#site-index" className="link text-[0.9375rem] lg:hidden">
+          <Link href="/#contents" className="link text-[0.9375rem] lg:hidden">
             Contents
           </Link>
         </nav>

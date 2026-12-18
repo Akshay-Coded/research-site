@@ -4,7 +4,8 @@ import FeaturedWork from "@/components/FeaturedWork";
 import WorkIndex from "@/components/WorkIndex";
 import Research from "@/components/Research";
 import Experience from "@/components/Experience";
-import Writing from "@/components/Writing";
+import Contents from "@/components/Contents";
+import ScrollRail from "@/components/ScrollRail";
 import PlateBreak from "@/components/PlateBreak";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -35,11 +36,12 @@ export default async function Home() {
         <WorkIndex />
         <Research />
         <Experience />
-        <PlateBreak plate={plates.diatoms} />
-        <Writing />
+        <PlateBreak plate={plates.eniac} />
+        <Contents />
         <Contact />
       </main>
       <Footer />
+      <ScrollRail />
     </>
   );
 }

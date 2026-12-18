@@ -14,14 +14,14 @@ export default async function FeaturedWork() {
   return (
     <section id="work" aria-labelledby="featured-title" className="page-width">
       <div className="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-rule py-24 lg:py-32">
-        <div className="col-span-12 lg:col-span-3">
+        <div data-reveal className="col-span-12 lg:col-span-3">
           <h2 className="font-serif text-[1.75rem] leading-tight">Selected work</h2>
           <p className="mt-2 text-[0.9375rem] text-graphite">
             {f.kind}, {f.started}. {f.status}.
           </p>
         </div>
 
-        <div className="col-span-12 lg:col-span-5">
+        <div data-reveal style={{ ["--i" as string]: 1 }} className="col-span-12 lg:col-span-5">
           <h3 id="featured-title">
             <span className="display block text-[clamp(2.5rem,4.6vw,4rem)] leading-[1]">{name}</span>
             {subtitle && <span className="mt-3 block font-serif text-[1.5rem] leading-tight text-graphite">{subtitle}</span>}
@@ -51,7 +51,7 @@ export default async function FeaturedWork() {
         </div>
 
         {hasFigures && (
-          <div data-reveal className="col-span-12 sm:col-span-8 lg:col-span-4">
+          <div data-reveal style={{ ["--i" as string]: 2 }} className="col-span-12 sm:col-span-8 lg:col-span-4">
             <figure>
               <div className="plate border border-rule p-4">
                 <GrayScottFigure label={`Figure ${FIG}. ${f.figureCaption}`} />

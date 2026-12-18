@@ -1,3 +1,4 @@
+import FieldPlate from "./FieldPlate";
 import LearningLog from "./LearningLog";
 import ReadingList from "./ReadingList";
 import { getSite } from "@/lib/site";
@@ -24,7 +25,7 @@ export default async function Research() {
   return (
     <section id="research" aria-labelledby="research-title" className="page-width">
       <div className="grid grid-cols-12 gap-x-6 border-t border-rule py-24 lg:py-32">
-        <div className="col-span-12 lg:col-span-3">
+        <div data-reveal className="col-span-12 lg:col-span-3">
           <h2 id="research-title" className="font-serif text-[1.75rem] leading-tight">
             Research
           </h2>
@@ -37,10 +38,11 @@ export default async function Research() {
         </div>
 
         <div className="col-span-12 mt-12 lg:col-span-8 lg:col-start-5 lg:mt-0">
-          <ul className="grid gap-y-10 md:grid-cols-2 md:gap-x-12">
-            {interests.map((it) => (
-              <li key={it.key}>
-                <h3 className="font-serif text-[1.375rem] leading-tight">{it.name}</h3>
+          <ul data-reveal-group className="grid gap-y-12 md:grid-cols-3 md:gap-x-10">
+            {interests.map((it, i) => (
+              <li key={it.key} data-reveal style={{ ["--i" as string]: i }} className="group">
+                <FieldPlate field={it.key} />
+                <h3 className="mt-5 font-serif text-[1.375rem] leading-tight">{it.name}</h3>
                 <p className="mt-3 max-w-[30rem] leading-[1.65]">{it.text}</p>
               </li>
             ))}

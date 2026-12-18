@@ -1,21 +1,31 @@
+import LocalTime from "./LocalTime";
 import { getSite } from "@/lib/site";
 
 export default async function Contact() {
   const { person } = await getSite();
   return (
     <section id="contact" aria-labelledby="contact-title" className="page-width">
-      <div className="grid grid-cols-12 gap-x-6 gap-y-10 border-t border-rule py-24 lg:py-32">
+      <div className="grid grid-cols-12 gap-x-6 gap-y-8 border-t border-ink py-16 lg:py-24">
         <h2
           id="contact-title"
-          className="display col-span-12 max-w-[18ch] text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.04] lg:col-span-7"
+          data-reveal className="display col-span-12 max-w-[18ch] text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.02] lg:col-span-7"
         >
           {person.contactHeadline}
         </h2>
-        <div className="col-span-12 self-end lg:col-span-4 lg:col-start-9">
-          <p className="leading-[1.65] text-graphite">
-            {person.availability}. Send a line about the problem, the data and the timeline. I am in {person.city}.
+        <div data-reveal style={{ ["--i" as string]: 1 }} className="col-span-12 flex flex-col self-stretch lg:col-span-4 lg:col-start-9">
+          <div className="mb-auto border-t border-ink pb-10 pt-4">
+            <p className="flex items-center gap-3 text-[0.9375rem]">
+              <span className="pulse-dot inline-block h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
+              {person.availability}
+            </p>
+            <div className="mt-3">
+              <LocalTime city={person.city} timeZone={person.timeZone} />
+            </div>
+          </div>
+          <p className="text-[0.9375rem] leading-[1.6] text-graphite">
+            Send a line about the problem, the data and the timeline.
           </p>
-          <a href={`mailto:${person.email}`} className="link mt-6 inline-block font-serif text-[1.5rem]">
+          <a href={`mailto:${person.email}`} className="link mt-3 inline-block font-serif text-[1.6rem]">
             {person.email}
           </a>
         </div>

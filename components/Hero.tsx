@@ -2,11 +2,11 @@ import Image from "next/image";
 import { getSite } from "@/lib/site";
 import { plates } from "@/lib/credits";
 
-const plate = plates.nerveCells;
+const plate = plates.perceptron;
 
 function Plate({ className = "" }: { className?: string }) {
   return (
-    <div className={`duotone duotone-flip ${className}`}>
+    <div className={`duotone ${className}`}>
       {/* Taller than its frame, so the parallax never shows an edge. */}
       <div className="parallax absolute inset-x-0 -top-10 h-[calc(100%+40px)]">
         <Image
@@ -15,7 +15,7 @@ function Plate({ className = "" }: { className?: string }) {
           fill
           preload
           sizes="(min-width: 64rem) 42vw, 100vw"
-          className="object-cover object-left-top"
+          className="object-cover object-center"
         />
       </div>
     </div>
@@ -30,7 +30,7 @@ export default async function Hero() {
     <section className="relative" aria-labelledby="name">
       {/* On wide screens the plate fills the right of the hero, off the edge. */}
       <figure className="absolute right-0 top-12 hidden w-[42vw] max-w-[860px] lg:block">
-        <Plate className="aspect-[1440/1180] max-h-[74vh]" />
+        <Plate className="aspect-[1166/930] max-h-[74vh]" />
         <figcaption className="mono-meta mt-3 max-w-[30rem] pr-10">{plate.credit}</figcaption>
       </figure>
 

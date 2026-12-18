@@ -6,7 +6,7 @@ export default async function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="page-width">
       <div className="grid grid-cols-12 gap-x-6 gap-y-16 border-t border-rule py-24 lg:py-32">
-        <div className="col-span-12 lg:col-span-6">
+        <div data-reveal className="col-span-12 lg:col-span-6">
           <h2 id="experience-title" className="font-serif text-[1.75rem] leading-tight">
             Experience
           </h2>
@@ -26,7 +26,7 @@ export default async function Experience() {
           </Link>
         </div>
 
-        <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+        <div data-reveal style={{ ["--i" as string]: 1 }} className="col-span-12 lg:col-span-5 lg:col-start-8">
           <h2 className="font-serif text-[1.75rem] leading-tight">Toolkit</h2>
           <dl className="mt-8 border-t border-rule">
             {toolkit.map((t) => (
