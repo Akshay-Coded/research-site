@@ -9,18 +9,21 @@ type Item = { label: string; href: string };
 // The top bar. At the top of a page it is the full masthead; once the page
 // scrolls it contracts into a circle in the top-right corner (a clip-path
 // morph, so the bar itself becomes the circle), where a small cube turns
-// slowly. A press on the circle opens quick access to every page. On small
+// slowly: the logo cube, as in the loader. A press on the circle opens quick access to every page. On small
 // screens the circle is always there, in place of the inline links.
 export default function AppBar({
   name,
   items,
   email,
   mark,
+  markPath,
 }: {
   name: [string, string];
   items: Item[];
   email: string;
   mark: React.ReactNode;
+  /** The logo's contour rings, drawn on every face of the cube. */
+  markPath: string;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -125,8 +128,12 @@ export default function AppBar({
         className="appbar-orb"
       >
         <span className="qcube" aria-hidden="true">
+          {/* The logo cube, as in the loader: the mark on every face. */}
           {[0, 1, 2, 3, 4, 5].map((f) => (
-            <span key={f} className="qcube-face" />
+            <svg key={f} viewBox="0 0 40 40" className="qcube-face">
+              <path d={markPath} fill="none" stroke="var(--color-on-fill)" strokeWidth="2" />
+              <circle cx="20" cy="20" r="1.6" fill="var(--color-on-fill)" />
+            </svg>
           ))}
         </span>
       </button>

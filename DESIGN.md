@@ -12,7 +12,7 @@ A research notebook: ink on paper, written by one person. Content leads; nothing
 | `graphite` | `#6e655c` | `#a8998a` | Secondary text, dates |
 | `rule` | ink at 18% | ink at 17% | Hairlines |
 | `oxblood` | `#7a2b20` | `#e39a83` | First accent: the mark, link underlines, labels, the CV spine, and every "open me" cue (disclosure pills and plus icons) |
-| `teal` | `#2e6a66` | `#8cc4ba` | Second accent: what is live or moving (the clock's dot, the scroll rail, the current page in quick access, half the cube, the hero's glints) |
+| `teal` | `#2e6a66` | `#8cc4ba` | Second accent: what is live or moving (the clock's dot, the scroll rail, the current page in quick access, the hero's glints) |
 
 Neither accent is used for body text, headings or large areas.
 

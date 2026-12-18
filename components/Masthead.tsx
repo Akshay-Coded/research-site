@@ -15,5 +15,13 @@ function Mark() {
 
 export default async function Masthead() {
   const { person } = await getSite();
-  return <AppBar name={[person.firstName, person.lastName]} items={nav} email={person.email} mark={<Mark />} />;
+  return (
+    <AppBar
+      name={[person.firstName, person.lastName]}
+      items={nav}
+      email={person.email}
+      mark={<Mark />}
+      markPath={lossMark()}
+    />
+  );
 }

@@ -575,8 +575,8 @@ body::after {
 
 .qcube {
   position: relative;
-  width: 1rem;
-  height: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
   transform-style: preserve-3d;
   transform: rotateX(-24deg) rotateY(38deg);
   animation: qspin 16s linear infinite;
@@ -584,18 +584,19 @@ body::after {
 .qcube-face {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   background: var(--color-oxblood-fill);
-  border: 1px solid var(--color-on-fill);
+  outline: 1px solid color-mix(in srgb, var(--color-on-fill) 55%, transparent);
+  outline-offset: -1px;
+  backface-visibility: hidden;
 }
-.qcube-face:nth-child(even) {
-  background: var(--color-teal-fill);
-}
-.qcube-face:nth-child(1) { transform: translateZ(0.5rem); }
-.qcube-face:nth-child(2) { transform: rotateY(90deg) translateZ(0.5rem); }
-.qcube-face:nth-child(3) { transform: rotateY(180deg) translateZ(0.5rem); }
-.qcube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(0.5rem); }
-.qcube-face:nth-child(5) { transform: rotateX(90deg) translateZ(0.5rem); }
-.qcube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(0.5rem); }
+.qcube-face:nth-child(1) { transform: translateZ(0.625rem); }
+.qcube-face:nth-child(2) { transform: rotateY(90deg) translateZ(0.625rem); }
+.qcube-face:nth-child(3) { transform: rotateY(180deg) translateZ(0.625rem); }
+.qcube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(0.625rem); }
+.qcube-face:nth-child(5) { transform: rotateX(90deg) translateZ(0.625rem); }
+.qcube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(0.625rem); }
 @keyframes qspin {
   from { transform: rotateX(-24deg) rotateY(38deg); }
   to { transform: rotateX(-24deg) rotateY(398deg); }
@@ -746,6 +747,41 @@ body::after {
     color: var(--color-oxblood);
   }
 }
+.disclose-bar {
+  background: var(--color-oxblood-fill);
+  color: var(--color-on-fill);
+  transition: background-color 250ms var(--ease-soft);
+}
+.disclose-bar .disclose-icon {
+  background: var(--color-on-fill);
+}
+.disclose-bar .disclose-icon::before,
+.disclose-bar .disclose-icon::after {
+  background: var(--color-oxblood-fill);
+}
+@media (hover: hover) and (pointer: fine) {
+  .disclose-bar:hover {
+    background: var(--color-oxblood-deep);
+  }
+}
+.more-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 620ms var(--ease-soft),
+    opacity 420ms var(--ease-soft);
+}
+.more[data-open] .more-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.more[data-open] .disclose-icon {
+  transform: rotate(180deg);
+}
+.more[data-open] .disclose-icon::after {
+  transform: rotate(0deg);
+}
 .disclose-summary:focus-visible {
   outline-offset: 4px;
 }
@@ -805,9 +841,6 @@ body::after {
   background: var(--color-oxblood-fill);
   border: 1px solid var(--color-on-fill);
   backface-visibility: hidden;
-}
-.cube-face:nth-child(even) {
-  background: var(--color-teal-fill);
 }
 .cube-face:nth-child(1) { transform: translateZ(2rem); }
 .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(2rem); }
@@ -877,6 +910,7 @@ body::after {
     display: none;
   }
   .disclose::details-content,
+  .more-body,
   .disclose-icon,
   .disclose-icon::before,
   .disclose-icon::after {

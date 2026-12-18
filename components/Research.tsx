@@ -22,7 +22,7 @@ export async function Authors({ text }: { text: string }) {
 }
 
 export default async function Research() {
-  const { interests, publications, readingList, learning } = await getSite();
+  const { interests, publications, readingList } = await getSite();
   return (
     <section id="research" aria-labelledby="research-title" className="page-width">
       <div className="grid grid-cols-12 gap-x-6 border-t border-rule py-24 lg:py-32">
@@ -33,6 +33,9 @@ export default async function Research() {
           <p className="mt-3 max-w-[17rem] text-[0.9375rem] leading-[1.6] text-graphite">
             What I have published, the fields I work in, and what I am reading and learning now.
           </p>
+          <div className="hidden lg:block">
+            <LearningLog />
+          </div>
         </div>
 
         <div className="col-span-12 mt-12 lg:col-span-8 lg:col-start-5 lg:mt-0">
@@ -79,17 +82,13 @@ export default async function Research() {
             ))}
           </ul>
 
-          <div data-reveal className="mt-20 border-b border-rule">
-            <Disclosure title="Reading that got me started" count={`${readingList.length} papers`}>
-              <div className="border-t border-rule">
-                <ReadingList />
-              </div>
+          <div data-reveal className="mt-20">
+            <Disclosure variant="bar" title="Reading that got me started" count={`${readingList.length} papers`}>
+              <ReadingList />
             </Disclosure>
-            <Disclosure title="Currently learning" count={`${learning.length} topics`}>
-              <div className="pb-6">
-                <LearningLog bare />
-              </div>
-            </Disclosure>
+          </div>
+          <div className="lg:hidden">
+            <LearningLog />
           </div>
         </div>
       </div>
