@@ -44,20 +44,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <PageShell>
       <article className="page-width">
         <header className="grid grid-cols-12 gap-x-6 gap-y-8 pb-14 pt-14 lg:pb-20 lg:pt-20">
-          <p className="enter mono-caps col-span-12 text-oxblood">
+          <p className="enter col-span-12 text-[0.9375rem] text-graphite">
             <Link href="/work" className="hover:underline">
               Work
             </Link>{" "}
-            / {p.id}
+            , {p.year}
           </p>
           <h1 style={{ ["--delay" as string]: "50ms" }} className="enter col-span-12 lg:col-span-10">
-            <span data-glitch={name} className="display block text-[clamp(2.8rem,7vw,6rem)] uppercase leading-[0.92]">{name}</span>
+            <span className="display block text-[clamp(2.8rem,7vw,6rem)] leading-[0.95]">{name}</span>
             {subtitle && <span className="mt-4 block font-serif text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight">{subtitle}</span>}
           </h1>
           <p style={{ ["--delay" as string]: "90ms" }} className="enter col-span-12 max-w-[38rem] text-[1.0625rem] leading-[1.7] lg:col-span-6 lg:col-start-3">
             {p.summary}
           </p>
-          <dl style={{ ["--delay" as string]: "120ms" }} className="enter col-span-12 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-ink pt-4 sm:grid-cols-4 lg:col-span-10 lg:col-start-3">
+          <dl style={{ ["--delay" as string]: "120ms" }} className="enter col-span-12 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-rule pt-4 sm:grid-cols-4 lg:col-span-10 lg:col-start-3">
             {[
               ["Type", p.kind],
               ["Role", cs.role],
@@ -65,7 +65,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               ["Stack", p.stack],
             ].map(([k, v]) => (
               <div key={k}>
-                <dt className="mono-meta">{k}</dt>
+                <dt className="text-[0.875rem] text-graphite">{k}</dt>
                 <dd className="mt-1 text-[0.9375rem] leading-snug">{v}</dd>
               </div>
             ))}

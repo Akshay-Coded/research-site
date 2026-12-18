@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import SkeletonImage from "./SkeletonImage";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { TimelineEntry, TimelineKind } from "@/lib/site";
 
@@ -35,14 +35,9 @@ function Node({ kind, className = "" }: { kind: TimelineKind; className?: string
 function Photo({ img }: { img: Entry["images"][number] }) {
   return (
     <figure>
-      <div className="relative aspect-[4/3] overflow-hidden border border-ink bg-plate">
-        {img.exists ? (
-          <SkeletonImage
-            src={img.src ?? undefined}
-            alt={img.alt}
-            loading="lazy"
-            className="h-full w-full object-cover grayscale-[0.6] transition-[filter] duration-150 hover:grayscale-0"
-          />
+      <div className={`relative aspect-[4/3] overflow-hidden ${img.exists ? "duotone" : "border border-rule"}`}>
+        {img.exists && img.src ? (
+          <Image src={img.src} alt={img.alt} fill sizes="(min-width: 40rem) 22rem, 90vw" className="object-cover" />
         ) : (
           <div className="plate flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
             <svg viewBox="0 0 48 36" className="h-8 w-10" fill="none" stroke="var(--color-ink)" strokeWidth="1" aria-hidden="true">
@@ -171,7 +166,7 @@ export default function TimelineList({ entries }: { entries: Entry[] }) {
 
                 {/* What happened */}
                 <div className="mt-3 max-w-[44rem] lg:mt-0 lg:pl-10">
-                  <p className="mono-caps text-oxblood">{e.kind}</p>
+                  <p className="text-[0.875rem] text-graphite">{e.kind}</p>
                   <h2 className="mt-1 font-serif text-[1.7rem] leading-tight">{e.title}</h2>
                   {e.org && <p className="text-[0.9875rem] text-graphite">{e.org}</p>}
                   {e.description.map((d, j) => (

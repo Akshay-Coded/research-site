@@ -13,8 +13,9 @@
   ink       blue-black fountain-pen ink, used for all text and line work
   graphite  secondary text, axis labels
   plate     the slightly darker ground behind figures
-  oxblood   the one accent: the mark, box tabs, labels, numbers, link underlines.
-            Never body text, headings or large areas (except the CV column)
+  oxblood   the one accent: the mark, link underlines, at most one key word
+            per section. Never body text, headings or large areas (except
+            the CV column). See DESIGN.md.
 
   Two roles split off the accent so each stays readable in the dark theme:
   oxblood-fill is the accent as a ground, with on-fill for what sits on it.
@@ -42,32 +43,29 @@
 }
 
 /*
-  Dark theme: the same notebook after hours. Paper becomes a near-black
-  graphite, ink a cool white, and oxblood lights up into a neon red-orange:
-  the same red family, so switching reads as the accent being turned on.
-  Marks on the accent flip to dark, since white on it is hard to read.
+  Dark theme: the same notebook inverted. Paper becomes a warm near-black,
+  ink a soft off-white, and oxblood a muted rose so it stays a quiet accent.
   Screen only, so the CV always prints dark on white.
 */
 @media not print {
   html[data-theme="dark"]:not(:has(.editor-root)) {
     color-scheme: dark;
-    --color-paper: #101214;
-    --color-plate: #1a1d20;
-    --color-ink: #eceded;
-    --color-graphite: #9ba0a5;
-    --color-rule: rgb(236 237 237 / 0.18);
-    --color-oxblood: #ff5a30;
-    --color-oxblood-fill: #ff4a1f;
-    --color-oxblood-deep: #ff6b47;
-    --color-on-fill: #101214;
-    --color-live: #d6330c;
-    --color-ghost: #41e0e6; /* the cold half of a glitch; never at rest but on the toggle */
+    --color-paper: #131517;
+    --color-plate: #1b1e21;
+    --color-ink: #e6e4de;
+    --color-graphite: #9a9d9f;
+    --color-rule: rgb(230 228 222 / 0.16);
+    --color-oxblood: #d08b7c;
+    --color-oxblood-fill: #8f4a3e;
+    --color-oxblood-deep: #a65a4c;
+    --color-on-fill: #f1efe9;
+    --color-live: #d08b7c;
   }
   /* The grain is dark specks multiplied on; here it is light specks, added. */
   html[data-theme="dark"] body::after {
     filter: invert(1);
     mix-blend-mode: screen;
-    opacity: 0.05;
+    opacity: 0.04;
   }
 }
 
@@ -106,14 +104,65 @@ body::after {
   letter-spacing: -0.012em;
 }
 
-/* Mono set in small caps-height capitals, used sparingly: masthead,
-   figure tabs and the vertical contents labels. */
+/* A small mono label, in sentence case. Kept for the CV's section labels
+   and the timeline filters; never tracked capitals (DESIGN.md). */
 .mono-caps {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  line-height: 1.9;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  line-height: 1.8;
+}
+
+/*
+  Duotone: any image, mapped onto the palette. The ground is the dark tone;
+  the greyscale image is screened onto it, so black becomes the dark tone;
+  a multiply layer then turns white into the light tone. Light: ink to
+  paper. Dark: the tones swap, and line art on white (.duotone-flip) is
+  inverted first so its lines read light on dark.
+*/
+.duotone {
+  --duo-lo: var(--color-ink);
+  --duo-hi: var(--color-paper);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--duo-lo);
+}
+.duotone img {
+  filter: grayscale(1) contrast(1.04);
+  mix-blend-mode: screen;
+}
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--duo-hi);
+  mix-blend-mode: multiply;
+}
+@media not print {
+  html[data-theme="dark"] .duotone {
+    --duo-lo: var(--color-paper);
+    --duo-hi: color-mix(in srgb, var(--color-ink) 82%, var(--color-paper));
+  }
+  html[data-theme="dark"] .duotone-flip img {
+    filter: grayscale(1) invert(1) contrast(1.04);
+  }
+}
+
+/* The hero plate drifts a little slower than the page. Scroll-driven, so
+   no script runs; browsers without it, and reduced motion, keep it still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .parallax {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes drift {
+  to { transform: translateY(40px); }
 }
 
 /* Layered so colour utilities can override the default graphite. */
@@ -181,7 +230,6 @@ body::after {
     display: none;
   }
   .theme-toggle,
-  .site-loader,
   .skeleton-page,
   body > header,
   body header:has(nav[aria-label="Primary"]),
@@ -193,10 +241,10 @@ body::after {
 /* ---------- Motion ----------
    Three kinds only: a one-time entrance (each page's opening block and
    the featured figure), figures that explain themselves once, and
-   feedback on what the reader touches. Loops are the hero's training
-   run, which pauses off screen, and the loading placeholders, which go
-   when the content lands; all stay still for reduced motion. With JavaScript off the page renders in its final state; with
-   reduced motion on, movement is dropped and fades stay. */
+   feedback on what the reader touches, plus the hero plate's slow
+   parallax. The only loop is the loading placeholder, which goes when the
+   content lands. With JavaScript off the page renders in its final state;
+   with reduced motion on, movement is dropped and fades stay. */
 
 /* The entrance of each page's opening block (the home hero, every page
    header): pure CSS, so it plays with the first paint and never waits for
@@ -228,24 +276,8 @@ body::after {
   transform: none;
 }
 
-/* Fig. 1: contours fade in, then descent paths draw themselves. */
 @keyframes fade-in {
   from { opacity: 0; }
-}
-@keyframes draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-.fig-contours {
-  animation: fade-in 1.6s var(--ease-out) both;
-}
-.fig-draw path {
-  stroke-dasharray: 1;
-  animation: draw 2.4s var(--ease-in-out) both;
-  animation-delay: calc(0.4s + var(--i, 0) * 70ms);
-}
-.fig-arrows {
-  animation: fade-in 0.8s var(--ease-out) 2.2s both;
 }
 
 /* Fig. 2: the reaction-diffusion pattern grows out from the centre once
@@ -256,15 +288,6 @@ body::after {
 .js .is-visible .gs-grow {
   clip-path: circle(75% at 50% 50%);
   transition: clip-path 2.6s var(--ease-in-out) 0.2s;
-}
-
-/* The training run's live indicator pulses while the run is going. */
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-.pulse-dot {
-  animation: pulse-dot 1.8s ease-in-out infinite;
 }
 
 /* Project rows: the title turns oxblood and an arrow appears. Only where
@@ -316,9 +339,8 @@ body::after {
   writing-mode: vertical-rl;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.04em;
   line-height: 1;
-  text-transform: uppercase;
 }
 @media (width >= 40rem) {
   .theme-toggle {
@@ -373,175 +395,7 @@ body::after {
   mix-blend-mode: normal;
 }
 
-/* ---------- Dark theme: glitches ----------
-   The dark theme's own character: cut corners, and short bursts where a
-   line of type slips sideways in neon and its cold opposite. Every burst
-   plays once, when a page opens, the theme turns dark, or a pointer lands;
-   nothing glitches while the reader reads. Light stays plain paper. */
-@media not print {
-  /* Labels lose their top right corner. */
-  [data-theme="dark"] .tag {
-    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
-  }
-
-  /* The toggle: a cut neon plate over a cold one that shows below it. The
-     plates are layers, so the button's focus ring is never clipped. */
-  [data-theme="dark"] .theme-toggle {
-    isolation: isolate;
-    background: none;
-    color: var(--color-on-fill);
-  }
-  [data-theme="dark"] .theme-toggle::before,
-  [data-theme="dark"] .theme-toggle::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--color-oxblood-fill);
-    clip-path: polygon(10px 0, 100% 0, 100% 100%, 6px 100%, 6px 82%, 0 76%, 0 10px);
-  }
-  [data-theme="dark"] .theme-toggle::before {
-    background: var(--color-ghost);
-    transform: translate(-2px, 4px);
-  }
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  /* Page titles: two copies of the line, seen only as passing slices. */
-  [data-theme="dark"] [data-glitch] {
-    position: relative;
-  }
-  [data-theme="dark"] [data-glitch]::before,
-  [data-theme="dark"] [data-glitch]::after {
-    content: attr(data-glitch);
-    content: attr(data-glitch) / "";
-    position: absolute;
-    inset: 0;
-    padding: inherit;
-    pointer-events: none;
-    opacity: 0;
-    color: var(--color-oxblood);
-    background: var(--color-paper);
-    animation: slice 560ms steps(1) 520ms;
-  }
-  [data-theme="dark"] [data-glitch]::after {
-    color: var(--color-ghost);
-    animation-name: slice-cold;
-  }
-  .loading [data-glitch]::before,
-  .loading [data-glitch]::after {
-    animation-play-state: paused !important;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    [data-theme="dark"] .glitch-link:hover,
-    [data-theme="dark"] .row-hover:hover .row-title {
-      animation: split 280ms steps(1);
-    }
-    [data-theme="dark"] :hover > .tag,
-    [data-theme="dark"] .theme-toggle:hover::after {
-      animation: jolt 360ms steps(1);
-    }
-  }
-}
-
-@keyframes slice {
-  0% { opacity: 1; clip-path: inset(18% 0 64% 0); transform: translateX(-0.06em); }
-  20% { clip-path: inset(62% 0 14% 0); transform: translateX(0.05em); }
-  40% { opacity: 0; }
-  62% { opacity: 1; clip-path: inset(40% 0 46% 0); transform: translateX(-0.04em); }
-  80%, 100% { opacity: 0; }
-}
-@keyframes slice-cold {
-  0% { opacity: 1; clip-path: inset(50% 0 38% 0); transform: translateX(0.07em); }
-  20% { clip-path: inset(26% 0 62% 0); transform: translateX(-0.05em); }
-  40% { opacity: 0; }
-  62% { opacity: 1; clip-path: inset(70% 0 16% 0); transform: translateX(0.05em); }
-  80%, 100% { opacity: 0; }
-}
-@keyframes split {
-  0% { text-shadow: -2px 0 var(--color-ghost), 2px 0 var(--color-oxblood); }
-  35% { text-shadow: 2px 0 var(--color-ghost), -2px 0 var(--color-oxblood); }
-  70%, 100% { text-shadow: none; }
-}
-/* `translate` is its own property, so it adds to an element's transform. */
-@keyframes jolt {
-  0% { translate: -3px 0; }
-  25% { translate: 3px 0; }
-  50% { translate: -2px 0; }
-  75%, 100% { translate: none; }
-}
-
 /* ---------- Loading ---------- */
-
-/* The first-visit loader (components/SiteLoader.tsx). Plain paper at once,
-   the mark only after a wait, and the page's entrance held until it lifts. */
-.site-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  display: grid;
-  place-items: center;
-  background: var(--color-paper);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity 200ms var(--ease-out),
-    visibility 0s 200ms;
-}
-.loading .site-loader {
-  opacity: 1;
-  visibility: visible;
-  transition: none;
-}
-.site-loader-mark {
-  display: grid;
-  justify-items: center;
-  opacity: 0;
-}
-.loading .site-loader-mark {
-  opacity: 1;
-  transition: opacity 250ms var(--ease-out) 300ms;
-  @starting-style {
-    opacity: 0;
-  }
-}
-/* The cube: six faces pushed out from the centre, seen from a corner. It
-   tips over forwards, then turns sideways, and ends where it began. */
-.cube {
-  position: relative;
-  width: 4rem;
-  height: 4rem;
-  transform-style: preserve-3d;
-  transform: rotate(45deg) rotateX(-25deg) rotateY(25deg);
-}
-.loading .cube {
-  animation: tumble 2.4s var(--ease-in-out) infinite;
-}
-.cube-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--color-oxblood-fill);
-  border: 1px solid var(--color-on-fill);
-  backface-visibility: hidden;
-}
-.cube-face:nth-child(1) { transform: translateZ(2rem); }
-.cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(2rem); }
-.cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(2rem); }
-.cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(2rem); }
-.cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(2rem); }
-.cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(2rem); }
-@keyframes tumble {
-  0% { transform: rotate(45deg) rotateX(-25deg) rotateY(25deg); }
-  50% { transform: rotate(45deg) rotateX(-385deg) rotateY(25deg); }
-  100% { transform: rotate(45deg) rotateX(-385deg) rotateY(385deg); }
-}
-.loading :is(.enter, .fig-contours, .fig-draw path, .fig-arrows) {
-  animation-play-state: paused;
-}
 
 /* Skeletons: a faint block with a light passing over it. */
 .skeleton {
@@ -577,17 +431,6 @@ body::after {
   }
   .js [data-reveal] {
     transform: none;
-  }
-  .fig-draw path {
-    animation: none;
-    stroke-dasharray: none;
-  }
-  .fig-arrows {
-    animation-delay: 0s;
-  }
-  .pulse-dot,
-  .loading .cube {
-    animation: none;
   }
   .skeleton::after {
     display: none;

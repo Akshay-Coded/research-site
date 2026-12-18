@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Glyph } from "@/components/Glyph";
 import LearningLog from "@/components/LearningLog";
 import { PageHeader, PageShell } from "@/components/PageHeader";
 import ReadingList from "@/components/ReadingList";
@@ -22,11 +21,10 @@ export default async function ResearchPage() {
       />
 
       <section aria-label="Fields I am exploring" className="page-width">
-        <ul className="grid gap-y-10 pb-16 md:grid-cols-3 md:gap-x-8 lg:pb-24">
+        <ul className="grid gap-y-12 border-t border-rule py-16 md:grid-cols-3 md:gap-x-12 lg:py-24">
           {interests.map((it) => (
-            <li key={it.key} className="border-t border-ink pt-5">
-              <Glyph kind={it.key} />
-              <h2 className="mt-4 font-serif text-[1.6rem] leading-tight">{it.name}</h2>
+            <li key={it.key}>
+              <h2 className="font-serif text-[1.6rem] leading-tight">{it.name}</h2>
               <p className="mt-3 leading-[1.65]">{it.text}</p>
             </li>
           ))}
@@ -44,7 +42,7 @@ export default async function ResearchPage() {
             </p>
             <LearningLog />
           </div>
-          <div className="col-span-12 mt-8 border-t border-ink lg:col-span-9 lg:mt-0">
+          <div className="col-span-12 mt-8 border-t border-rule lg:col-span-9 lg:mt-0">
             <ReadingList />
           </div>
         </div>
@@ -58,7 +56,7 @@ export default async function ResearchPage() {
                 Publications
               </h2>
             </div>
-            <ol className="col-span-12 mt-8 border-t border-ink lg:col-span-9 lg:mt-0">
+            <ol className="col-span-12 mt-8 border-t border-rule lg:col-span-9 lg:mt-0">
               {publications.map((p) => (
                 <li key={p.title} className="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-rule py-5">
                   <span className="mono-meta pt-[5px]">{p.year}</span>

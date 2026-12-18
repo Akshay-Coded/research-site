@@ -60,9 +60,8 @@ export default async function Image() {
                 flexDirection: "column",
                 fontFamily: "Newsreader",
                 fontSize: 118,
-                lineHeight: 0.88,
+                lineHeight: 0.95,
                 letterSpacing: "-0.01em",
-                textTransform: "uppercase",
                 color: ink,
               }}
             >

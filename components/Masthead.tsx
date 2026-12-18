@@ -17,7 +17,7 @@ export default async function Masthead() {
   const { person } = await getSite();
   return (
     <header className="page-width">
-      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 border-b border-rule py-5">
+      <div className="flex items-center justify-between gap-6 border-b border-rule py-5">
         <Link href="/" className="flex items-center gap-3" aria-label={`${person.firstName} ${person.lastName}, home`}>
           <Mark />
           <span className="font-serif text-[1.3rem] leading-[1.02] tracking-[-0.01em]">
@@ -27,21 +27,17 @@ export default async function Masthead() {
           </span>
         </Link>
 
-        <p className="mono-caps hidden justify-self-center md:block" aria-hidden="true">
-          Engineering and research
-        </p>
-
-        <nav aria-label="Primary" className="justify-self-end">
-          <ul className="hidden gap-6 text-[0.875rem] lg:flex">
+        <nav aria-label="Primary">
+          <ul className="hidden gap-8 text-[0.9375rem] lg:flex">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="glitch-link link decoration-transparent hover:decoration-oxblood">
+                <Link href={item.href} className="link decoration-transparent hover:decoration-oxblood">
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/#contents" className="link text-[0.875rem] lg:hidden">
+          <Link href="#site-index" className="link text-[0.9375rem] lg:hidden">
             Contents
           </Link>
         </nav>

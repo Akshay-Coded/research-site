@@ -3,7 +3,6 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { firstSentence, getSite, siteUrl } from "@/lib/site";
 import { RevealObserver } from "@/components/Motion";
-import SiteLoader, { startLoading } from "@/components/SiteLoader";
 import NavigationSkeleton from "@/components/Skeleton";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -29,11 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Marks that scripts run, so reveal animations may start hidden; then
-            the theme and the first-visit loader, all before the first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js");${setTheme};${startLoading}` }} />
+            the theme, both before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js");${setTheme}` }} />
       </head>
       <body>
-        <SiteLoader />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-paper focus:px-3 focus:py-2">
           Skip to content
         </a>

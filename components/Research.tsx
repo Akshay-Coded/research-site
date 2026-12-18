@@ -1,4 +1,3 @@
-import { Glyph } from "./Glyph";
 import LearningLog from "./LearningLog";
 import ReadingList from "./ReadingList";
 import { getSite } from "@/lib/site";
@@ -13,7 +12,7 @@ export async function Authors({ text }: { text: string }) {
       {parts.map((p, i) => (
         <span key={i}>
           {p}
-          {i < parts.length - 1 && <span className="text-oxblood underline decoration-1 underline-offset-[0.25em]">{me}</span>}
+          {i < parts.length - 1 && <span className="text-ink underline decoration-1 underline-offset-[0.25em]">{me}</span>}
         </span>
       ))}
     </>
@@ -24,7 +23,7 @@ export default async function Research() {
   const { interests, publications } = await getSite();
   return (
     <section id="research" aria-labelledby="research-title" className="page-width">
-      <div className="grid grid-cols-12 gap-x-6 border-t border-rule py-16 lg:py-24">
+      <div className="grid grid-cols-12 gap-x-6 border-t border-rule py-24 lg:py-32">
         <div className="col-span-12 lg:col-span-3">
           <h2 id="research-title" className="font-serif text-[1.75rem] leading-tight">
             Research
@@ -37,20 +36,19 @@ export default async function Research() {
           </div>
         </div>
 
-        <div className="col-span-12 mt-8 lg:col-span-9 lg:mt-0">
-          <ul className="grid gap-y-6 md:grid-cols-3 md:gap-x-8">
+        <div className="col-span-12 mt-12 lg:col-span-8 lg:col-start-5 lg:mt-0">
+          <ul className="grid gap-y-10 md:grid-cols-2 md:gap-x-12">
             {interests.map((it) => (
-              <li key={it.key} className="border-t border-ink pt-4">
-                <Glyph kind={it.key} />
-                <h3 className="mt-3 font-serif text-[1.3rem] leading-tight">{it.name}</h3>
-                <p className="mt-2 text-[0.9375rem] leading-[1.6]">{it.text}</p>
+              <li key={it.key}>
+                <h3 className="font-serif text-[1.375rem] leading-tight">{it.name}</h3>
+                <p className="mt-3 max-w-[30rem] leading-[1.65]">{it.text}</p>
               </li>
             ))}
           </ul>
 
           {publications.length > 0 && (
           <>
-          <h3 className="mono-meta mt-16 border-b border-ink pb-2">Publications and preprints</h3>
+          <h3 className="mt-24 border-b border-rule pb-3 text-[0.9375rem] text-graphite">Publications and preprints</h3>
           <ol>
             {publications.map((p) => (
               <li
@@ -79,7 +77,7 @@ export default async function Research() {
           </>
           )}
 
-          <h3 className="mono-meta mt-16 border-b border-ink pb-2">Reading that got me started</h3>
+          <h3 className="mt-24 border-b border-rule pb-3 text-[0.9375rem] text-graphite">Reading that got me started</h3>
           <ReadingList />
           <div className="lg:hidden">
             <LearningLog />
