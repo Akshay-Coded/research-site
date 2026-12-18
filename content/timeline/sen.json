@@ -1,12 +1,12 @@
 {
-  "title": "Senior Core Member, Team VAUV",
+  "title": "Senior core member, Team VAUV",
   "kind": "Work",
   "start": "2025-06",
   "end": "2025-12",
   "org": "Team VAUV (VIT)",
   "location": "Vellore, India",
   "description": [
-    "Served as a senior core member of Team VAUV's software team, contributing to ROS-based navigation, perception, and control systems. Alongside development, I mentored two junior members in ROS, Linux, simulation workflows, and Git, while improving repository practices to support knowledge continuity. I also represented the team in presentations to sponsors and college committees, contributing to efforts that helped secure approximately $10,000 in funding."
+    "I worked on the software for VIT's student autonomous underwater vehicle: ROS-based navigation, perception and control. I mentored two juniors in ROS, Linux, simulation and Git, and tidied up the repository so the next team could pick it up. I also presented to sponsors and college committees, which helped bring in about $10,000 in funding."
   ],
   "images": [],
   "links": []

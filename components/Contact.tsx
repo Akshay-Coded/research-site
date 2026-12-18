@@ -8,14 +8,14 @@ export default async function Contact() {
       <div className="grid grid-cols-12 gap-x-6 gap-y-8 border-t border-ink py-16 lg:py-24">
         <h2
           id="contact-title"
-          className="display col-span-12 max-w-[18ch] text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.02] lg:col-span-7"
+          data-reveal className="display col-span-12 max-w-[18ch] text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.02] lg:col-span-7"
         >
           {person.contactHeadline}
         </h2>
-        <div className="col-span-12 flex flex-col self-stretch lg:col-span-4 lg:col-start-9">
+        <div data-reveal style={{ ["--i" as string]: 1 }} className="col-span-12 flex flex-col self-stretch lg:col-span-4 lg:col-start-9">
           <div className="mb-auto border-t border-ink pb-10 pt-4">
             <p className="flex items-center gap-3 text-[0.9375rem]">
-              <span className="inline-block h-2 w-2 rounded-full bg-oxblood" aria-hidden="true" />
+              <span className="pulse-dot inline-block h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
               {person.availability}
             </p>
             <div className="mt-3">

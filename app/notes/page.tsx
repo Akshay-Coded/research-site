@@ -17,12 +17,17 @@ export default async function NotesPage() {
         eyebrow="Research notes"
         title="Writing"
         intro={intro}
+        aside={
+          <p>
+            {notes.length} notes so far. The latest is from {formatDate(notes[0].date)}.
+          </p>
+        }
       />
       <section aria-label="All notes" className="page-width">
         <ol className="border-t border-ink pb-16 lg:pb-24">
           {notes.map((n) => (
             <li key={n.slug} className="row-hover grid grid-cols-12 gap-x-6 gap-y-2 border-b border-rule px-3 py-8 transition-colors duration-150 sm:px-4 hover:bg-plate/60">
-              <time dateTime={n.date} className="mono-meta col-span-12 pt-[6px] lg:col-span-2">
+              <time dateTime={n.date} className="mono-meta col-span-12 pt-[10px] lg:col-span-2">
                 {formatDate(n.date)}
               </time>
               <div className="col-span-12 lg:col-span-8">

@@ -5,13 +5,15 @@ import WorkIndex from "@/components/WorkIndex";
 import Research from "@/components/Research";
 import Experience from "@/components/Experience";
 import Contents from "@/components/Contents";
+import ScrollRail from "@/components/ScrollRail";
+import PlateBreak from "@/components/PlateBreak";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import ScrollRail from "@/components/ScrollRail";
 import JsonLd from "@/components/JsonLd";
 import type { Metadata } from "next";
 import { getSite } from "@/lib/site";
 import { personAndSite } from "@/lib/structured-data";
+import { plates } from "@/lib/credits";
 
 // The home page's title says what you do as well as who you are, for people
 // who search for the work rather than the name.
@@ -34,6 +36,7 @@ export default async function Home() {
         <WorkIndex />
         <Research />
         <Experience />
+        <PlateBreak plate={plates.snowMap} flip />
         <Contents />
         <Contact />
       </main>

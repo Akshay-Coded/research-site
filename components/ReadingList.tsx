@@ -10,7 +10,7 @@ export default async function ReadingList({ area }: { area?: InterestKey }) {
       {items.map((r) => (
         <li
           key={r.title}
-          className="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-rule py-5 md:grid-cols-[3.5rem_minmax(0,1fr)_10rem]"
+          className="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-rule py-5"
         >
           <span className="mono-meta pt-[5px]">{r.year}</span>
           <div>
@@ -19,10 +19,10 @@ export default async function ReadingList({ area }: { area?: InterestKey }) {
             </a>
             <p className="mt-1 text-[0.875rem] text-graphite">
               {r.authors.replace(/\.$/, "")}. <i>{r.venue}</i>
+              {!area && <> · {nameOf(r.area)}</>}
             </p>
             <p className="mt-2 text-[0.9375rem] leading-[1.6]">{r.why}</p>
           </div>
-          {!area && <p className="mono-meta col-start-2 mt-2 md:col-start-auto md:mt-0 md:pt-[5px] md:text-right">{nameOf(r.area)}</p>}
         </li>
       ))}
     </ol>

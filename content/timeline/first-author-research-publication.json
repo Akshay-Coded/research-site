@@ -1,17 +1,17 @@
 {
-  "title": "First-Author Research Publication",
-  "kind": "Work",
+  "title": "First first-author paper",
+  "kind": "Research",
   "start": "2026-01",
   "org": "Vellore Institute of Technology",
   "location": "Vellore, India",
   "description": [
-    "Published my first-author research on multimodal kidney stone detection, combining CT and ultrasound imaging using VGG16 and InceptionV3. The study investigated how complementary imaging modalities could improve diagnostic performance and predictive reliability. Presented at IMACSI 2025, the work was published in the SCITEPRESS conference proceedings in early 2026."
+    "My first paper as first author: kidney stone detection that combines CT and ultrasound images, using VGG16 and InceptionV3. The question was whether two imaging modalities together diagnose better than either alone. I presented it at IMACSI 2025, and it appeared in the SCITEPRESS proceedings in early 2026."
   ],
   "images": [],
   "links": [
     {
       "label": "DOI",
-      "href": " https://doi.org/10.5220/0014175200004932"
+      "href": "https://doi.org/10.5220/0014175200004932"
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
-  "title": "Campus Placement & Internship at PwC",
+  "title": "Internship at PwC, placed through VIT",
   "kind": "Work",
   "start": "2026-02",
   "end": "2026-08",
   "org": "PwC India",
   "location": "Chennai, India",
   "description": [
-    "Secured an Associate position at PwC through VIT's campus recruitment process and began my software engineering internship. I worked on backend development and AI-enabled enterprise solutions, using Python, FastAPI, and MySQL, alongside enterprise system integrations. I also contributed to applied machine learning and optimisation workflows, including sentiment analysis and operations research-based solutions. This experience marked my transition from academic projects to engineering practical solutions for real-world business problems."
+    "PwC offered me an Associate role through VIT's campus placement, starting with a software engineering internship. I built backend services in Python, FastAPI and MySQL and wired them into enterprise systems. I also worked on applied ML and optimisation: a sentiment-analysis pipeline and some operations-research problems. It was my first time writing code that other people's work depended on."
   ],
   "images": [
     {
-      "image": "/images/timeline/campus-placement-and-internship-at-pw-c/images/0/image.png",
+      "image": "/images/timeline/campus-placement-and-internship-at-pw-c/images/0/image.jpg",
       "alt": "A picture of PwC chennai Building",
       "caption": "First step to write production code"
     }

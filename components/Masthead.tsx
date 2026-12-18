@@ -1,4 +1,4 @@
-import Link from "next/link";
+import AppBar from "./AppBar";
 import { getSite, nav } from "@/lib/site";
 import { lossMark } from "@/lib/figures";
 
@@ -16,36 +16,12 @@ function Mark() {
 export default async function Masthead() {
   const { person } = await getSite();
   return (
-    <header className="page-width">
-      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 border-b border-rule py-5">
-        <Link href="/" className="flex items-center gap-3" aria-label={`${person.firstName} ${person.lastName}, home`}>
-          <Mark />
-          <span className="font-serif text-[1.3rem] leading-[1.02] tracking-[-0.01em]">
-            {person.firstName}
-            <br />
-            {person.lastName}
-          </span>
-        </Link>
-
-        <p className="mono-caps hidden justify-self-center md:block" aria-hidden="true">
-          Engineering and research
-        </p>
-
-        <nav aria-label="Primary" className="justify-self-end">
-          <ul className="hidden gap-6 text-[0.875rem] lg:flex">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="glitch-link link decoration-transparent hover:decoration-oxblood">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href="/#contents" className="link text-[0.875rem] lg:hidden">
-            Contents
-          </Link>
-        </nav>
-      </div>
-    </header>
+    <AppBar
+      name={[person.firstName, person.lastName]}
+      items={nav}
+      email={person.email}
+      mark={<Mark />}
+      markPath={lossMark()}
+    />
   );
 }

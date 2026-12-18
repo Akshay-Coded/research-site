@@ -47,7 +47,7 @@ You can also edit the files directly; they are plain JSON and Markdown.
 ## Motion
 
 - Add `data-reveal` to any element to fade it up as it scrolls into view (`style={{ "--d": 2 }}` staggers it). `components/Motion.tsx` does the observing; an inline script in `app/layout.tsx` adds a `js` class first, so nothing is hidden when scripts don't run.
-- Fig. 1 draws its descent paths on load, and oxblood "marbles" roll down them (`MARBLES` in `components/LossLandscape.tsx`).
+- Fig. 1, the Lorenz attractor, draws its orbit on load; now and then a faint teal glint follows the flow (`components/LorenzFigure.tsx`).
 - The hero's training-run panel (`components/TrainingLog.tsx`) is a seeded simulation, not real data. It pauses when off-screen.
 - Fig. 2 (`components/GrayScottFigure.tsx`) grows from the centre when scrolled into view; Fig. 3 (`components/PipelineFigure.tsx`) shows gradients flowing along its arrows. The "Currently learning" bars (`components/LearningLog.tsx`) fill in when scrolled into view.
 - The contact section shows a live clock from `person.timeZone` and the `person.availability` line.

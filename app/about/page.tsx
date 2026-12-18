@@ -41,25 +41,22 @@ export default async function AboutPage() {
                 caption={`${person.firstName} ${person.lastName}, ${person.city}`}
               />
             </div>
-            <div className="relative border border-ink">
-              <span className="tag mono-caps absolute -top-px left-5 -translate-y-full bg-ink px-3 pt-[3px] text-paper">
-                At a glance
-              </span>
-              <dl className="divide-y divide-rule">
+            <div className="border-t border-rule">
+              <dl className="divide-y divide-rule border-b border-rule">
                 {spec.map((row) => (
-                  <div key={row.key} className="grid grid-cols-[6.5rem_1fr] gap-4 px-5 py-3">
-                    <dt className="mono-meta pt-[2px]">{row.key}</dt>
+                  <div key={row.key} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3">
+                    <dt className="text-[0.9375rem] text-graphite">{row.key}</dt>
                     <dd className="text-[0.9375rem] leading-snug">{row.value}</dd>
                   </div>
                 ))}
-                <div className="grid grid-cols-[6.5rem_1fr] gap-4 px-5 py-3">
-                  <dt className="mono-meta pt-[2px]">Based in</dt>
+                <div className="grid grid-cols-[6.5rem_1fr] gap-4 py-3">
+                  <dt className="text-[0.9375rem] text-graphite">Based in</dt>
                   <dd className="text-[0.9375rem] leading-snug">{person.location}</dd>
                 </div>
               </dl>
             </div>
 
-            <h2 className="mono-meta mt-12 border-b border-ink pb-2">Now</h2>
+            <h2 className="mt-12 border-b border-rule pb-3 text-[0.9375rem] text-graphite">Now</h2>
             <ul>
               {about.now.map((item) => (
                 <li key={item} className="border-b border-rule py-3 text-[0.9375rem] leading-snug">

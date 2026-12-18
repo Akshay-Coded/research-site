@@ -2,11 +2,11 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getSite, siteUrl } from "@/lib/site";
-import { lossLandscape, lossMark } from "@/lib/figures";
+import { lorenz, lossMark } from "@/lib/figures";
 
 // The link preview shown when the site is shared (LinkedIn, Slack, X,
 // WhatsApp). Every page uses it. It is drawn like the site: paper, ink, the
-// mark, and Fig. 1's contours running off the right edge. Built once, at
+// mark, and Fig. 1, the Lorenz attractor, running off the right edge. Built once, at
 // build time.
 
 export const alt = "Akshay Rajinikanth: software engineering and machine learning for science";
@@ -19,14 +19,15 @@ const fonts = join(process.cwd(), "node_modules/@fontsource");
 const newsreader = readFile(join(fonts, "newsreader/files/newsreader-latin-400-normal.woff"));
 const plexMono = readFile(join(fonts, "ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff"));
 
-const paper = "#edece6";
-const ink = "#1b2229";
-const graphite = "#565d64";
-const oxblood = "#6a231c";
+const paper = "#e4d3bc";
+const ink = "#2b2a29";
+const graphite = "#574d43";
+const oxblood = "#7a2b20";
+const onFill = "#efe3d1";
 
 export default async function Image() {
   const { person } = await getSite();
-  const fig = lossLandscape();
+  const fig = lorenz();
   const host = new URL(siteUrl).host;
 
   return new ImageResponse(
@@ -39,18 +40,16 @@ export default async function Image() {
           height={Math.round((760 * fig.height) / fig.width)}
           style={{ position: "absolute", right: -150, top: -60 }}
         >
-          <path d={fig.minorContours} fill="none" stroke={ink} strokeWidth={0.6} opacity={0.14} />
-          <path d={fig.contours} fill="none" stroke={ink} strokeWidth={0.9} opacity={0.26} />
-          {fig.paths.map((d, i) => (
-            <path key={i} d={d} fill="none" stroke={ink} strokeWidth={0.85} opacity={0.4} />
+          {fig.orbit.map((d, i) => (
+            <path key={i} d={d} fill="none" stroke={ink} strokeWidth={0.7} opacity={0.32} />
           ))}
         </svg>
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", padding: "64px 72px" }}>
           <svg viewBox="0 0 40 40" width={64} height={64}>
             <rect width="40" height="40" fill={oxblood} />
-            <path d={lossMark()} fill="none" stroke={paper} strokeWidth={1.1} />
-            <circle cx="20" cy="20" r="1.1" fill={paper} />
+            <path d={lossMark()} fill="none" stroke={onFill} strokeWidth={1.1} />
+            <circle cx="20" cy="20" r="1.1" fill={onFill} />
           </svg>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -60,9 +59,8 @@ export default async function Image() {
                 flexDirection: "column",
                 fontFamily: "Newsreader",
                 fontSize: 118,
-                lineHeight: 0.88,
+                lineHeight: 0.95,
                 letterSpacing: "-0.01em",
-                textTransform: "uppercase",
                 color: ink,
               }}
             >

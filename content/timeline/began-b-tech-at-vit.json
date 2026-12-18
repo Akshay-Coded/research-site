@@ -1,15 +1,15 @@
 {
-  "title": "Began B.Tech at Vellore Institute of Technology",
+  "title": "Started a B.Tech at VIT",
   "kind": "Education",
   "start": "2022-09",
   "org": "Vellore Institute of Technology",
   "location": "Vellore, India",
   "description": [
-    "Started my B.Tech in Computer Science and Engineering at Vellore Institute of Technology with little prior programming experience, I began learning computer science. My first semester introduced me to programming and computational thinking, setting the foundation for a journey that gradually expanded from software development into machine learning and research."
+    "I started Computer Science and Engineering at VIT having written very little code. My schooling had been in the sciences, so the first semester was mostly learning to program. Machine learning and research came later, but they started here."
   ],
   "images": [
     {
-      "image": "/images/timeline/began-b-tech-at-vit/images/0/image.png",
+      "image": "/images/timeline/began-b-tech-at-vit/images/0/image.jpg",
       "alt": "Picture of VIT Campus",
       "caption": "The first glimpse of campus as I drove in."
     }

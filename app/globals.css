@@ -9,65 +9,72 @@
 
 /*
   Identity tokens
-  paper     archival notebook paper, a touch cooler than cream
-  ink       blue-black fountain-pen ink, used for all text and line work
+  paper     cream, the light end of the dark theme's coffee
+  ink       the dark theme's gray, used for all text and line work
+            (the two themes are one pair of colours, swapped)
   graphite  secondary text, axis labels
   plate     the slightly darker ground behind figures
-  oxblood   the one accent: the mark, box tabs, labels, numbers, link underlines.
-            Never body text, headings or large areas (except the CV column)
+  oxblood   the first accent: the mark, link underlines, labels, numbers
+  teal      the second accent, cool against the warm paper: things that are
+            live or moving (the clock's dot, the scroll rail, the open menu)
+  Neither accent is body text, a heading or a large area (except the CV
+  column). See DESIGN.md.
 
-  Two roles split off the accent so each stays readable in the dark theme:
-  oxblood-fill is the accent as a ground, with on-fill for what sits on it.
+  Roles split off the accents so each stays readable in the dark theme:
+  *-fill is the accent as a ground, with on-fill for what sits on it.
 */
 @theme {
-  --color-paper: #edece6;
-  --color-plate: #e2e1d9;
-  --color-ink: #1b2229;
-  --color-graphite: #565d64;
-  --color-rule: rgb(27 34 41 / 0.2);
-  --color-oxblood: #6a231c;
-  --color-oxblood-fill: #6a231c;
-  --color-oxblood-deep: #531a14;
-  --color-on-fill: #edece6;
-  --color-live: #d9806f;
+  --color-paper: #e4d3bc;
+  --color-plate: #dac6ab;
+  --color-ink: #2b2a29;
+  --color-graphite: #574d43;
+  --color-rule: rgb(43 42 41 / 0.2);
+  --color-oxblood: #7a2b20;
+  --color-oxblood-fill: #7a2b20;
+  --color-oxblood-deep: #5f2018;
+  --color-teal: #22524e;
+  --color-teal-fill: #22524e;
+  --color-on-fill: #efe3d1;
+  --color-live: #22524e;
 
   --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   /* Motion curves. These also replace Tailwind's ease-out and ease-in-out
-     utilities, so every animation on the site shares them. */
+     utilities, so every animation on the site shares them. --ease-soft is
+     the long, unhurried settle used for reveals. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /*
-  Dark theme: the same notebook after hours. Paper becomes a near-black
-  graphite, ink a cool white, and oxblood lights up into a neon red-orange:
-  the same red family, so switching reads as the accent being turned on.
-  Marks on the accent flip to dark, since white on it is hard to read.
-  Screen only, so the CV always prints dark on white.
+  Dark theme: the notebook under a desk lamp. Paper becomes a soft graphite
+  gray (never black), ink a warm coffee, and the accents lift to stay
+  readable. Screen only, so the CV always prints dark on white.
 */
 @media not print {
   html[data-theme="dark"]:not(:has(.editor-root)) {
     color-scheme: dark;
-    --color-paper: #101214;
-    --color-plate: #1a1d20;
-    --color-ink: #eceded;
-    --color-graphite: #9ba0a5;
-    --color-rule: rgb(236 237 237 / 0.18);
-    --color-oxblood: #ff5a30;
-    --color-oxblood-fill: #ff4a1f;
-    --color-oxblood-deep: #ff6b47;
-    --color-on-fill: #101214;
-    --color-live: #d6330c;
-    --color-ghost: #41e0e6; /* the cold half of a glitch; never at rest but on the toggle */
+    --color-paper: #2b2a29;
+    --color-plate: #343331;
+    --color-ink: #dcc6aa;
+    --color-graphite: #a8998a;
+    --color-rule: rgb(220 198 170 / 0.17);
+    --color-oxblood: #e39a83;
+    --color-oxblood-fill: #b8705c;
+    --color-oxblood-deep: #c98069;
+    --color-teal: #8cc4ba;
+    --color-teal-fill: #6fa89f;
+    --color-on-fill: #2b2a29;
+    --color-live: #8cc4ba;
   }
   /* The grain is dark specks multiplied on; here it is light specks, added. */
   html[data-theme="dark"] body::after {
     filter: invert(1);
     mix-blend-mode: screen;
-    opacity: 0.05;
+    opacity: 0.035;
   }
 }
 
@@ -106,14 +113,82 @@ body::after {
   letter-spacing: -0.012em;
 }
 
-/* Mono set in small caps-height capitals, used sparingly: masthead,
-   figure tabs and the vertical contents labels. */
+/* A small mono label, in sentence case. Kept for the CV's section labels
+   and the timeline filters; never tracked capitals (DESIGN.md). */
 .mono-caps {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  line-height: 1.9;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  line-height: 1.8;
+}
+
+/*
+  Duotone: any image, mapped onto the palette. The ground is the dark tone;
+  the greyscale image is screened onto it, so black becomes the dark tone;
+  a multiply layer then turns white into the light tone. Light: ink to
+  paper. Dark: the tones swap, and line art on white (.duotone-flip) is
+  inverted first so its lines read light on dark.
+*/
+.duotone {
+  --duo-lo: var(--color-ink);
+  --duo-hi: var(--color-paper);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--duo-lo);
+}
+.duotone img {
+  filter: grayscale(1) contrast(1.04);
+  mix-blend-mode: screen;
+}
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--duo-hi);
+  mix-blend-mode: multiply;
+}
+@media not print {
+  html[data-theme="dark"] .duotone {
+    --duo-lo: var(--color-paper);
+    --duo-hi: color-mix(in srgb, var(--color-ink) 72%, var(--color-paper));
+  }
+  html[data-theme="dark"] .duotone-flip img {
+    filter: grayscale(1) invert(1) contrast(1.04);
+  }
+}
+
+/* Feathered edges: images fade into the paper instead of ending on a hard
+   line. --f is how far in the fade reaches. */
+.feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--f, 14%), #000 calc(100% - var(--f, 14%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--f, 14%), #000 calc(100% - var(--f, 14%)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--f, 14%), #000 calc(100% - var(--f, 14%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--f, 14%), #000 calc(100% - var(--f, 14%)), transparent);
+  mask-composite: intersect;
+}
+.feather-b {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+
+/* The hero plate drifts a little slower than the page. Scroll-driven, so
+   no script runs; browsers without it, and reduced motion, keep it still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .parallax {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes drift {
+  to { transform: translateY(40px); }
 }
 
 /* Layered so colour utilities can override the default graphite. */
@@ -181,8 +256,8 @@ body::after {
     display: none;
   }
   .theme-toggle,
-  .site-loader,
   .skeleton-page,
+  .site-loader,
   body > header,
   body header:has(nav[aria-label="Primary"]),
   footer {
@@ -193,10 +268,10 @@ body::after {
 /* ---------- Motion ----------
    Three kinds only: a one-time entrance (each page's opening block and
    the featured figure), figures that explain themselves once, and
-   feedback on what the reader touches. Loops are the hero's training
-   run, which pauses off screen, and the loading placeholders, which go
-   when the content lands; all stay still for reduced motion. With JavaScript off the page renders in its final state; with
-   reduced motion on, movement is dropped and fades stay. */
+   feedback on what the reader touches, plus the hero plate's slow
+   parallax. The only loop is the loading placeholder, which goes when the
+   content lands. With JavaScript off the page renders in its final state;
+   with reduced motion on, movement is dropped and fades stay. */
 
 /* The entrance of each page's opening block (the home hero, every page
    header): pure CSS, so it plays with the first paint and never waits for
@@ -205,47 +280,91 @@ body::after {
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
 }
 .enter {
-  animation: enter 300ms var(--ease-out) both;
-  animation-delay: var(--delay, 0ms);
+  animation: enter 900ms var(--ease-soft) both;
+  animation-delay: calc(var(--delay, 0ms) * 2);
 }
 
 /* The featured figure's entrance, once, when it scrolls into view. The
    `js` class is set by an inline script in <head>, so the figure is never
    hidden when scripts do not run. */
+/* Blocks settle into place as they arrive: long and soft, never bouncy.
+   Siblings set --i for a small stagger. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(18px);
   transition:
-    opacity 300ms var(--ease-out),
-    transform 300ms var(--ease-out);
+    opacity 900ms var(--ease-soft),
+    transform 1100ms var(--ease-soft);
+  transition-delay: calc(var(--i, 0) * 90ms);
 }
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
 
-/* Fig. 1: contours fade in, then descent paths draw themselves. */
+/* Plates settle from a slight zoom as they come into view, and the
+   field squares lean in a little under the pointer. */
+.js .plate-reveal img {
+  transform: scale(1.06);
+  transition: transform 1800ms var(--ease-soft);
+}
+.js .plate-reveal.is-visible img {
+  transform: none;
+}
+.field-plate img {
+  transition: transform 700ms var(--ease-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .field-plate img {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
 }
+
+/* Fig. 1: contours fade in, then descent paths draw themselves once. */
 @keyframes draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
 .fig-contours {
-  animation: fade-in 1.6s var(--ease-out) both;
+  animation: fade-in 1.8s var(--ease-soft) both;
 }
 .fig-draw path {
   stroke-dasharray: 1;
-  animation: draw 2.4s var(--ease-in-out) both;
-  animation-delay: calc(0.4s + var(--i, 0) * 70ms);
+  animation: draw 2.8s var(--ease-in-out) both;
+  animation-delay: calc(0.5s + var(--i, 0) * 70ms);
 }
 .fig-arrows {
-  animation: fade-in 0.8s var(--ease-out) 2.2s both;
+  animation: fade-in 1s var(--ease-soft) 2.6s both;
+}
+/* Then, every few seconds, a short teal glint runs down one path. Each
+   glint is a 3.5% dash travelling the length of its path; the three take
+   turns, so at most one moves at a time. */
+@keyframes glint {
+  0% { stroke-dashoffset: 0.035; opacity: 0; }
+  6% { opacity: 0.85; }
+  48% { opacity: 0.85; }
+  56%, 100% { stroke-dashoffset: -0.965; opacity: 0; }
+}
+.fig-glint path {
+  stroke-dasharray: 0.035 1;
+  stroke-dashoffset: 0.035;
+  opacity: 0;
+  animation: glint 16.5s var(--ease-in-out) infinite;
+  animation-delay: calc(4s + var(--g, 0) * 5.5s);
 }
 
 /* Fig. 2: the reaction-diffusion pattern grows out from the centre once
@@ -258,13 +377,13 @@ body::after {
   transition: clip-path 2.6s var(--ease-in-out) 0.2s;
 }
 
-/* The training run's live indicator pulses while the run is going. */
+/* A live indicator breathes slowly: the clock's dot. */
 @keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
 }
 .pulse-dot {
-  animation: pulse-dot 1.8s ease-in-out infinite;
+  animation: pulse-dot 2.4s var(--ease-in-out) infinite;
 }
 
 /* Project rows: the title turns oxblood and an arrow appears. Only where
@@ -316,9 +435,8 @@ body::after {
   writing-mode: vertical-rl;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.04em;
   line-height: 1;
-  text-transform: uppercase;
 }
 @media (width >= 40rem) {
   .theme-toggle {
@@ -373,103 +491,299 @@ body::after {
   mix-blend-mode: normal;
 }
 
-/* ---------- Dark theme: glitches ----------
-   The dark theme's own character: cut corners, and short bursts where a
-   line of type slips sideways in neon and its cold opposite. Every burst
-   plays once, when a page opens, the theme turns dark, or a pointer lands;
-   nothing glitches while the reader reads. Light stays plain paper. */
-@media not print {
-  /* Labels lose their top right corner. */
-  [data-theme="dark"] .tag {
-    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
-  }
+/* ---------- App bar ----------
+   components/AppBar.tsx. The bar is sticky. When the page scrolls it is
+   clipped down to a circle at its right end, so the bar itself becomes the
+   circle; the cube inside turns once every 16 seconds and stops under the
+   pointer or while the menu is open. The menu unfolds from the circle. */
+.appbar {
+  --orb: 3rem;
+  --orb-top: 1rem;
+  --orb-right: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 42;
+}
+.appbar-bar {
+  background: var(--color-paper);
+  clip-path: inset(0 0 0 0 round 0);
+  transition: clip-path 700ms var(--ease-soft);
+}
+.appbar-content {
+  transition: opacity 260ms var(--ease-out);
+}
+.appbar[data-collapsed] .appbar-bar {
+  clip-path: inset(
+    var(--orb-top) var(--orb-right) calc(100% - var(--orb-top) - var(--orb))
+      calc(100% - var(--orb-right) - var(--orb)) round 999px
+  );
+  transition-duration: 620ms;
+}
+.appbar[data-collapsed] .appbar-content {
+  opacity: 0;
+  pointer-events: none;
+}
 
-  /* The toggle: a cut neon plate over a cold one that shows below it. The
-     plates are layers, so the button's focus ring is never clipped. */
-  [data-theme="dark"] .theme-toggle {
-    isolation: isolate;
-    background: none;
+.appbar-orb {
+  position: absolute;
+  top: var(--orb-top);
+  right: var(--orb-right);
+  display: grid;
+  place-items: center;
+  width: var(--orb);
+  height: var(--orb);
+  border-radius: 999px;
+  perspective: 260px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 0 0 1px var(--color-rule),
+    0 10px 24px -14px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    box-shadow 200ms ease;
+}
+.appbar[data-collapsed] .appbar-orb {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 380ms var(--ease-soft) 260ms,
+    transform 560ms var(--ease-soft) 260ms;
+}
+.appbar-orb:active {
+  transform: scale(0.92);
+}
+/* Small screens: no inline links, so the circle is always the menu. */
+@media (width < 64rem) {
+  .appbar-orb {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    box-shadow: 0 0 0 1px var(--color-rule);
+  }
+  .appbar[data-collapsed] .appbar-orb {
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      0 10px 24px -14px rgb(0 0 0 / 0.45);
+  }
+}
+
+.qcube {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(38deg);
+  animation: qspin 16s linear infinite;
+}
+.qcube-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-oxblood-fill);
+  outline: 1px solid color-mix(in srgb, var(--color-on-fill) 55%, transparent);
+  outline-offset: -1px;
+  backface-visibility: hidden;
+}
+.qcube-face:nth-child(1) { transform: translateZ(0.625rem); }
+.qcube-face:nth-child(2) { transform: rotateY(90deg) translateZ(0.625rem); }
+.qcube-face:nth-child(3) { transform: rotateY(180deg) translateZ(0.625rem); }
+.qcube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(0.625rem); }
+.qcube-face:nth-child(5) { transform: rotateX(90deg) translateZ(0.625rem); }
+.qcube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(0.625rem); }
+@keyframes qspin {
+  from { transform: rotateX(-24deg) rotateY(38deg); }
+  to { transform: rotateX(-24deg) rotateY(398deg); }
+}
+.appbar-orb:hover .qcube,
+.appbar[data-open] .qcube {
+  animation-play-state: paused;
+}
+
+.quick-panel {
+  position: absolute;
+  top: calc(var(--orb-top) + var(--orb) + 0.5rem);
+  right: var(--orb-right);
+  width: 15rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.35);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.97);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    visibility 0s 160ms;
+}
+.appbar[data-open] .quick-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 260ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+.quick-link {
+  transition: background-color 150ms ease;
+}
+.quick-link:hover,
+.quick-link[aria-current="page"] {
+  background: var(--color-plate);
+}
+.quick-panel li {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+.appbar[data-open] .quick-panel li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 360ms var(--ease-soft),
+    transform 480ms var(--ease-soft);
+  transition-delay: calc(60ms + var(--i, 0) * 28ms);
+}
+
+/* ---------- Disclosures ----------
+   components/Disclosure.tsx and the home project rows. The oxblood pill
+   and the plus are the cue to click; opening, the plus loses its upright
+   and becomes a minus, and the content's height eases open. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.disclose-summary {
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.disclose-summary::-webkit-details-marker {
+  display: none;
+}
+.disclose::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 560ms var(--ease-soft),
+    opacity 400ms var(--ease-soft),
+    content-visibility 560ms allow-discrete;
+}
+.disclose[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+.disclose-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+  border: 1px solid var(--color-oxblood);
+  border-radius: 999px;
+  color: var(--color-oxblood);
+  font-size: 0.875rem;
+  line-height: 1;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.disclose-hide,
+.disclose[open] > summary .disclose-show {
+  display: none;
+}
+.disclose[open] > summary .disclose-hide {
+  display: inline;
+}
+.disclose-icon {
+  position: relative;
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--color-oxblood-fill);
+  transition: transform 500ms var(--ease-soft);
+}
+.disclose-icon::before,
+.disclose-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.5625rem;
+  height: 1.5px;
+  margin: -0.75px 0 0 -0.28125rem;
+  background: var(--color-on-fill);
+  transition: transform 500ms var(--ease-soft);
+}
+.disclose-icon::after {
+  transform: rotate(90deg);
+}
+.disclose[open] > summary .disclose-icon {
+  transform: rotate(180deg);
+}
+.disclose[open] > summary .disclose-icon::after {
+  transform: rotate(0deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .disclose-summary:hover .disclose-pill {
+    background: var(--color-oxblood-fill);
     color: var(--color-on-fill);
   }
-  [data-theme="dark"] .theme-toggle::before,
-  [data-theme="dark"] .theme-toggle::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+  .disclose-summary:hover .disclose-pill .disclose-icon {
+    background: var(--color-on-fill);
+  }
+  .disclose-summary:hover .disclose-pill .disclose-icon::before,
+  .disclose-summary:hover .disclose-pill .disclose-icon::after {
     background: var(--color-oxblood-fill);
-    clip-path: polygon(10px 0, 100% 0, 100% 100%, 6px 100%, 6px 82%, 0 76%, 0 10px);
   }
-  [data-theme="dark"] .theme-toggle::before {
-    background: var(--color-ghost);
-    transform: translate(-2px, 4px);
-  }
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  /* Page titles: two copies of the line, seen only as passing slices. */
-  [data-theme="dark"] [data-glitch] {
-    position: relative;
-  }
-  [data-theme="dark"] [data-glitch]::before,
-  [data-theme="dark"] [data-glitch]::after {
-    content: attr(data-glitch);
-    content: attr(data-glitch) / "";
-    position: absolute;
-    inset: 0;
-    padding: inherit;
-    pointer-events: none;
-    opacity: 0;
+  .disclose-summary:hover .row-title {
     color: var(--color-oxblood);
-    background: var(--color-paper);
-    animation: slice 560ms steps(1) 520ms;
-  }
-  [data-theme="dark"] [data-glitch]::after {
-    color: var(--color-ghost);
-    animation-name: slice-cold;
-  }
-  .loading [data-glitch]::before,
-  .loading [data-glitch]::after {
-    animation-play-state: paused !important;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    [data-theme="dark"] .glitch-link:hover,
-    [data-theme="dark"] .row-hover:hover .row-title {
-      animation: split 280ms steps(1);
-    }
-    [data-theme="dark"] :hover > .tag,
-    [data-theme="dark"] .theme-toggle:hover::after {
-      animation: jolt 360ms steps(1);
-    }
   }
 }
-
-@keyframes slice {
-  0% { opacity: 1; clip-path: inset(18% 0 64% 0); transform: translateX(-0.06em); }
-  20% { clip-path: inset(62% 0 14% 0); transform: translateX(0.05em); }
-  40% { opacity: 0; }
-  62% { opacity: 1; clip-path: inset(40% 0 46% 0); transform: translateX(-0.04em); }
-  80%, 100% { opacity: 0; }
+.disclose-bar {
+  background: var(--color-oxblood-fill);
+  color: var(--color-on-fill);
+  transition: background-color 250ms var(--ease-soft);
 }
-@keyframes slice-cold {
-  0% { opacity: 1; clip-path: inset(50% 0 38% 0); transform: translateX(0.07em); }
-  20% { clip-path: inset(26% 0 62% 0); transform: translateX(-0.05em); }
-  40% { opacity: 0; }
-  62% { opacity: 1; clip-path: inset(70% 0 16% 0); transform: translateX(0.05em); }
-  80%, 100% { opacity: 0; }
+.disclose-bar .disclose-icon {
+  background: var(--color-on-fill);
 }
-@keyframes split {
-  0% { text-shadow: -2px 0 var(--color-ghost), 2px 0 var(--color-oxblood); }
-  35% { text-shadow: 2px 0 var(--color-ghost), -2px 0 var(--color-oxblood); }
-  70%, 100% { text-shadow: none; }
+.disclose-bar .disclose-icon::before,
+.disclose-bar .disclose-icon::after {
+  background: var(--color-oxblood-fill);
 }
-/* `translate` is its own property, so it adds to an element's transform. */
-@keyframes jolt {
-  0% { translate: -3px 0; }
-  25% { translate: 3px 0; }
-  50% { translate: -2px 0; }
-  75%, 100% { translate: none; }
+@media (hover: hover) and (pointer: fine) {
+  .disclose-bar:hover {
+    background: var(--color-oxblood-deep);
+  }
+}
+.more-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 620ms var(--ease-soft),
+    opacity 420ms var(--ease-soft);
+}
+.more[data-open] .more-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.more[data-open] .disclose-icon {
+  transform: rotate(180deg);
+}
+.more[data-open] .disclose-icon::after {
+  transform: rotate(0deg);
+}
+.disclose-summary:focus-visible {
+  outline-offset: 4px;
 }
 
 /* ---------- Loading ---------- */
@@ -539,7 +853,7 @@ body::after {
   50% { transform: rotate(45deg) rotateX(-385deg) rotateY(25deg); }
   100% { transform: rotate(45deg) rotateX(-385deg) rotateY(385deg); }
 }
-.loading :is(.enter, .fig-contours, .fig-draw path, .fig-arrows) {
+.loading :is(.enter, .parallax, .fig-contours, .fig-draw path, .fig-arrows, .fig-glint path) {
   animation-play-state: paused;
 }
 
@@ -575,22 +889,42 @@ body::after {
   .enter {
     animation-name: fade-in;
   }
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js .plate-reveal img,
+  .group:hover .field-plate img {
     transform: none;
+  }
+  .skeleton::after {
+    display: none;
+  }
+  .loading .cube,
+  .qcube,
+  .pulse-dot {
+    animation: none;
   }
   .fig-draw path {
     animation: none;
     stroke-dasharray: none;
   }
-  .fig-arrows {
-    animation-delay: 0s;
-  }
-  .pulse-dot,
-  .loading .cube {
-    animation: none;
-  }
-  .skeleton::after {
+  .fig-glint {
     display: none;
+  }
+  .disclose::details-content,
+  .more-body,
+  .disclose-icon,
+  .disclose-icon::before,
+  .disclose-icon::after {
+    transition: none;
+  }
+  .appbar-bar,
+  .appbar-orb,
+  .quick-panel,
+  .quick-panel li,
+  .appbar[data-open] .quick-panel,
+  .appbar[data-open] .quick-panel li,
+  .appbar[data-collapsed] .appbar-orb {
+    transform: none;
+    transition-property: opacity, visibility;
   }
   .theme-toggle,
   .theme-disc,

@@ -16,12 +16,18 @@ export default async function TimelinePage() {
     images: e.images.map((img) => ({ ...img, exists: publicFileExists(img.src) })),
   }));
 
+  const first = Math.min(...timeline.map((e) => Number(e.start.slice(0, 4))));
   return (
     <PageShell>
       <PageHeader
         eyebrow="Work, research and milestones"
         title="Timeline"
         intro={intro}
+        aside={
+          <p>
+            {entries.length} entries, from {first} to now: Chennai and Vellore.
+          </p>
+        }
       />
       <TimelineList entries={entries} />
     </PageShell>

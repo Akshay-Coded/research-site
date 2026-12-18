@@ -38,7 +38,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
       <article className="page-width">
         {/* Notes read in a 38rem column. */}
         <div className="mx-auto max-w-[38rem] pb-16 pt-14 lg:pb-24 lg:pt-20">
-          <p className="enter mono-caps text-oxblood">
+          <p className="enter text-[0.9375rem] text-graphite">
             <Link href="/notes" className="hover:underline">
               Writing
             </Link>

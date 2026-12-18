@@ -1,17 +1,16 @@
 {
   "photo": "/images/photo.jpg",
   "photoAlt": "Portrait of Akshay Rajinikanth",
-  "intro": "I'm a software engineer at PwC and an early-career researcher interested in the intersection of machine learning and the natural sciences. My work spans backend engineering, applied AI, and scientific computing, driven by a broader curiosity about how we can build intelligent systems that not only learn from data but also capture the underlying principles of the world around us.",
+  "intro": "I'm a software engineer at PwC in Chennai, and I build machine learning models for scientific data: single-cell RNA counts, molecules, reaction–diffusion patterns and railway sensor readings.",
   "paragraphs": [
-    "When I started my Computer Science and Engineering degree at VIT in 2022, I was stepping into a field I had little prior experience with. My schooling had been rooted in the sciences, but programming and computing were entirely new to me. The initial learning curve was steep, but it also gave me the opportunity to build my foundations from scratch and discover the breadth of problems that computer science could help solve, particularly in the field of science.",
-    "During my undergraduate years, I developed a strong interest in machine learning and began exploring its applications beyond conventional software problems. Coursework, independent projects, and research gradually drew me towards scientific computing, healthcare, and computational biology. I became particularly interested in how incorporating domain knowledge, mathematical structure, and uncertainty could make machine learning models more reliable.",
-    "My first research experiences helped turn that curiosity into a clearer direction. Working on medical imaging, molecular machine learning, and single-cell genomics introduced me to different kinds of scientific data and modelling challenges. An internship at IIT Madras, where I worked on predicting railway wheel wear using sensor data and physical knowledge of wheel–rail interactions, further strengthened my interest in combining data-driven methods with scientific principles.",
-    "I graduated from VIT in 2026 and began my professional journey at PwC, where I transitioned from a software engineering internship into a full-time role. It marked the beginning of a new chapter, allowing me to take the foundations I had built during university into real-world engineering."
+    "I came to VIT in 2022 from a science background, having written almost no code. The first year was catching up: learning to program, then noticing how much of science now runs on it.",
+    "Machine learning took over from there. The problems I kept picking had one thing in common: data with known physics or biology behind it, where a model that ignores that knowledge does worse. That is how I ended up with count likelihoods for single-cell data, graph networks for molecules, and physics-informed priors.",
+    "The research followed: medical imaging, molecular property prediction and single-cell genomics, and a summer at IIT Madras predicting railway wheel wear from noisy sensors, with wheel–rail contact physics as a Gaussian-process prior.",
+    "In February 2026 I joined PwC as a Python backend intern, stayed on as an Associate in August, and graduated that September. The research carries on in my own time, and each project is written up on this site."
   ],
   "now": [
-    "Building backend systems and AI-enabled solutions at PwC.",
-    "Exploring Scientific Machine Learning and its applications in computational biology and healthcare.",
-    "Working on independent research projects in scientific computing and machine learning.",
-    "Continuously learning, experimenting, and exploring ideas across emerging areas of AI."
+    "At PwC: backend services in Python, FastAPI and MySQL.",
+    "Reading: probabilistic single-cell models and differentiable physics.",
+    "Writing: a note on each project, under Writing."
   ]
 }

@@ -1,54 +1,31 @@
 import Link from "next/link";
+import MoreProjects from "./MoreProjects";
+import ProjectRows from "./ProjectRows";
 import { getSite } from "@/lib/site";
 
-const cols = "lg:grid-cols-[4.5rem_minmax(0,1fr)_10rem_15rem_7rem]";
+const SHOWN = 2;
 
-// The rest of the work as an index: one row per project, read across.
+// Below the featured project: the two most recent projects in full, then
+// the rest folded under an oxblood bar that opens them in place.
 export default async function WorkIndex() {
   const { projects } = await getSite();
+  const recent = projects.slice(0, SHOWN);
+  const rest = projects.slice(SHOWN);
   return (
-    <section aria-label="More projects" className="page-width">
-      <div className="pb-16 lg:pb-24">
-        <div className={`mono-meta hidden gap-x-6 border-b border-ink px-4 pb-2 lg:grid ${cols}`} aria-hidden="true">
-          <span>No.</span>
-          <span>Project</span>
-          <span>Type</span>
-          <span>Result</span>
-          <span>Links</span>
-        </div>
-        <ul>
-          {projects.map((p) => (
-            <li key={p.id} className={`row-hover grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-2 border-b border-rule px-3 py-6 transition-colors sm:px-4 duration-150 hover:bg-plate/60 ${cols}`}>
-              <p className="mono-meta pt-[6px] text-oxblood">
-                {p.id}
-                <span className="block text-graphite">{p.year}</span>
-              </p>
-              <div>
-                <h3 className="font-serif text-[1.5rem] leading-tight">
-                  <Link href={`/work/${p.slug}`} className="row-title inline-block">
-                    {p.title} <span className="row-arrow text-[1.1rem]">→</span>
-                  </Link>
-                </h3>
-                <p className="mt-1 max-w-[34rem] text-[0.9875rem] leading-[1.6]">{p.summary}</p>
-                <p className="mono-meta mt-2">{p.stack}</p>
-              </div>
-              <p className="mono-meta col-start-2 pt-[6px] text-ink lg:col-start-auto">{p.kind}</p>
-              <p className="col-start-2 pt-[3px] font-serif text-[1.15rem] leading-snug lg:col-start-auto">{p.result}</p>
-              <ul className="col-start-2 flex gap-x-5 pt-[4px] text-[0.9375rem] lg:col-start-auto lg:block">
-                {p.links.map((l) => (
-                  <li key={l.label}>
-                    <Link href={l.href} className="link">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-        <Link href="/work" className="link mt-6 inline-block text-[0.9375rem]">
-          All projects
-        </Link>
+    <section aria-labelledby="recent-title" className="page-width">
+      <div className="pb-24 lg:pb-32">
+        <h2 id="recent-title" className="mb-6 text-[0.9375rem] text-graphite">
+          Recent projects
+        </h2>
+        <ProjectRows projects={recent} />
+        {rest.length > 0 && (
+          <MoreProjects count={rest.length}>
+            <ProjectRows projects={rest} continues />
+            <Link href="/work" className="link mt-8 inline-block text-[0.9375rem]">
+              All projects, with case studies
+            </Link>
+          </MoreProjects>
+        )}
       </div>
     </section>
   );

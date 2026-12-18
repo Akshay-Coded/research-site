@@ -60,8 +60,8 @@ export default function PipelineFigure({ number }: { number: number }) {
           </defs>
 
           <g fontFamily="var(--font-mono)" fontSize="10" fill="var(--color-graphite)">
-            <text x={W} y="14" textAnchor="end">FORWARD</text>
-            <text x={W} y={ROWS[1] - 20} textAnchor="end">INVERSE</text>
+            <text x={W} y="14" textAnchor="end">forward</text>
+            <text x={W} y={ROWS[1] - 20} textAnchor="end">inverse</text>
           </g>
 
           {forward.map((a) => (
@@ -110,7 +110,7 @@ export default function PipelineFigure({ number }: { number: number }) {
         </svg>
       </div>
       <figcaption className="mono-meta mt-3 max-w-[26rem]">
-        <span className="text-oxblood">Fig. {number}</span> Running the surrogate backwards. The solver trains it; gradients
+        Fig. {number}. Running the surrogate backwards. The solver trains it; gradients
         from a target pattern recover F and k; the solver checks every answer.
       </figcaption>
     </figure>

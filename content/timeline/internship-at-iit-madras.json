@@ -1,16 +1,16 @@
 {
-  "title": "Internship at IIT Madras",
+  "title": "Research internship at IIT Madras",
   "kind": "Work",
   "start": "2025-05",
   "end": "2025-08",
   "org": "IIT Madras (CNDE)",
   "location": "Chennai, India",
   "description": [
-    "Joined the Centre for Non-Destructive Evaluation (CNDE) at IIT Madras as a research intern. My work focused on modelling brake-induced railway wheel wear using noisy sensor measurements. I explored Gaussian Process models informed by wheel–rail contact dynamics, incorporating physical knowledge into the learning process. The resulting approach achieved approximately a 15% reduction in mean absolute error, giving me practical experience with uncertainty-aware modelling and scientific machine learning."
+    "At the Centre for Non-Destructive Evaluation (CNDE) I modelled railway wheel wear caused by braking, from noisy sensor measurements. I used Gaussian-process models with wheel–rail contact dynamics built into the prior. The physics-informed version cut mean absolute error by about 15%, and it was where I learned to report an uncertainty with every prediction."
   ],
   "images": [
     {
-      "image": "/images/timeline/internship-at-iit-madras/images/0/image.png",
+      "image": "/images/timeline/internship-at-iit-madras/images/0/image.jpg",
       "alt": "Picture of IIT Madras Front Gate",
       "caption": "My First Major Experience"
     }

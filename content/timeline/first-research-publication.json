@@ -1,10 +1,10 @@
 {
-  "title": "First Research Publication",
+  "title": "First research paper",
   "kind": "Research",
   "start": "2023-09",
-  "location": "Vellore, TamilNadu",
+  "location": "Vellore, India",
   "description": [
-    "Published my first research paper exploring the application of artificial intelligence in disease diagnosis. This early experience introduced me to academic research, literature review, and the process of translating a technical problem into a structured investigation. It also sparked my interest in exploring how machine learning could contribute to problems beyond conventional software applications, particularly in healthcare and scientific domains."
+    "A review of how AI is used in disease diagnosis, published in Cureus. It was my first time doing a literature review properly, and the first time I saw machine learning pointed at something other than a software problem. Most of what I have worked on since is in healthcare and science."
   ],
   "images": [],
   "links": [

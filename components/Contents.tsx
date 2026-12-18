@@ -28,7 +28,7 @@ export default async function Contents() {
   return (
     <section id="contents" aria-labelledby="latest-title" className="page-width">
       <div className="border-t border-rule lg:flex lg:min-h-[620px]">
-        <article className="flex flex-1 flex-col py-14 lg:py-16 lg:pr-12">
+        <article data-reveal className="flex flex-1 flex-col py-14 lg:py-16 lg:pr-12">
           <p className="text-[0.9375rem] text-graphite">
             Latest writing, <time dateTime={latest.date}>{formatDate(latest.date)}</time>
           </p>

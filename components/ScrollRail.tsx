@@ -69,10 +69,10 @@ export default function ScrollRail() {
   return (
     <nav
       aria-label="Page sections"
-      className="fixed left-6 top-1/2 z-40 hidden h-[56vh] -translate-y-1/2 min-[1560px]:block"
+      className="fixed left-4 top-1/2 z-40 hidden h-[56vh] -translate-y-1/2 xl:block min-[1560px]:left-6"
     >
       <div className="relative h-full w-px bg-rule">
-        <div ref={fillRef} className="absolute inset-y-0 left-0 w-px origin-top bg-oxblood" style={{ transform: "scaleY(0)" }} />
+        <div ref={fillRef} className="absolute inset-y-0 left-0 w-px origin-top bg-teal" style={{ transform: "scaleY(0)" }} />
         {/* Fine ruler ticks, like a notebook margin. */}
         {Array.from({ length: 21 }, (_, i) => (
           <span key={i} className="absolute -left-[2px] h-px w-[5px] bg-rule" style={{ top: `${i * 5}%` }} />
@@ -89,12 +89,12 @@ export default function ScrollRail() {
             >
               <span
                 className={`block h-[11px] w-[11px] rounded-full border transition-colors duration-150 ${
-                  reached ? "border-oxblood bg-oxblood" : "border-ink/40 bg-paper"
+                  reached ? "border-teal bg-teal" : "border-ink/40 bg-paper"
                 }`}
               />
               <span
-                className={`mono-meta whitespace-nowrap transition-opacity duration-150 ${
-                  on ? "text-oxblood opacity-100" : "opacity-0 group-hover:opacity-100"
+                className={`mono-meta whitespace-nowrap rounded-sm bg-paper/90 px-1 transition-opacity duration-300 ${
+                  on ? "text-teal opacity-0 group-hover:opacity-100 min-[1560px]:opacity-100" : "opacity-0 group-hover:opacity-100"
                 }`}
               >
                 {String(i + 1).padStart(2, "0")} {m.label}
