@@ -3,8 +3,8 @@ import GrayScottFigure from "./GrayScottFigure";
 import PipelineFigure from "./PipelineFigure";
 import { getSite, splitTitle } from "@/lib/site";
 
-// The featured project takes Fig. 1 and Fig. 2 when it has figures.
-const FIG = 1;
+// The hero is Fig. 1; the featured project takes Fig. 2 and Fig. 3.
+const FIG = 2;
 
 export default async function FeaturedWork() {
   const { featured: f } = await getSite();

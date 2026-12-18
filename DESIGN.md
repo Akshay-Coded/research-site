@@ -2,17 +2,17 @@
 
 A research notebook: ink on paper, written by one person. Content leads; nothing on the page is there only to look busy.
 
-## Colour: cream and coffee, two accents
+## Colour: one gray and one coffee, swapped between themes, plus two accents
 
 | Token | Light | Dark | Job |
 | --- | --- | --- | --- |
-| `paper` | `#f1ebe0` cream | `#2b2a29` soft gray | Ground (dark is never black) |
-| `plate` | `#e7dfd1` | `#343331` | Ground behind figures |
-| `ink` | `#2a211b` espresso | `#dcc6aa` coffee | All text, rules, line work |
-| `graphite` | `#6c6056` | `#a8998a` | Secondary text, dates |
+| `paper` | `#efe6d8` cream | `#2b2a29` soft gray | Ground (dark is never black) |
+| `plate` | `#e5d9c6` | `#343331` | Ground behind figures |
+| `ink` | `#2b2a29` gray | `#dcc6aa` coffee | All text, rules, line work |
+| `graphite` | `#6e655c` | `#a8998a` | Secondary text, dates |
 | `rule` | ink at 18% | ink at 17% | Hairlines |
-| `oxblood` | `#7a2b20` | `#e39a83` | First accent: the mark, link underlines, labels, the CV spine |
-| `teal` | `#2e6a66` | `#8cc4ba` | Second accent: what is live or moving (the clock's dot, the scroll rail, the current page in quick access, half the cube) |
+| `oxblood` | `#7a2b20` | `#e39a83` | First accent: the mark, link underlines, labels, the CV spine, and every "open me" cue (disclosure pills and plus icons) |
+| `teal` | `#2e6a66` | `#8cc4ba` | Second accent: what is live or moving (the clock's dot, the scroll rail, the current page in quick access, half the cube, the hero's glints) |
 
 Neither accent is used for body text, headings or large areas.
 
@@ -31,7 +31,9 @@ Neither accent is used for body text, headings or large areas.
 
 ## Images
 
-- Lead with AI/ML and computing history: the Mark I Perceptron (hero) and ENIAC (section break). Fields get small squares: Cajal's neurons (computational biology), a NASA vortex street (SciML), Galton's quincunx (reliable ML).
+- The hero is Fig. 1, a loss surface drawn from code (`components/LossLandscape.tsx`), not a stock image. The section break is Ada Lovelace's Note G (1843), the first published program. Fields get small squares: Cajal's neurons (computational biology), a NASA vortex street (SciML), Galton's quincunx (reliable ML).
+- No military imagery.
+- Images never end on a hard edge: `.feather` fades all four sides into the paper (set `--f` for the depth), and `.feather-b` fades only the bottom.
 - Every image goes through `.duotone` (in `app/globals.css`): black maps to one tone and white to the other, so every image belongs to the palette in both themes. Add `.duotone-flip` only to line art on white that should invert in dark.
 - Every image that is not the author's carries a credit, kept in `lib/credits.ts`.
 - Sources are at most 1920px wide, JPEG with mozjpeg at q≈75–80, served through `next/image` (AVIF/WebP). Renaming a file refreshes the optimizer's cache.
@@ -41,9 +43,10 @@ Neither accent is used for body text, headings or large areas.
 
 Slow and soft, never bouncy. Reveals use `--ease-soft` over 0.9–1.1s, with a 90ms stagger (`--i`).
 - **Loader:** a cube with the mark on each face, on the first visit per tab only. It never shows for fast loads.
-- **Entrance:** each page's opening block (`.enter`). The hero plate has a parallax of at most 40px.
+- **Entrance:** each page's opening block (`.enter`). In the hero figure the contours fade in and the descent paths draw once; then every ~5.5s one short teal glint slides down a path into its minimum. That is all; anything more starts to look like a template. The figure has a parallax of at most 40px.
 - **Reveal:** blocks settle in as they scroll into view (`data-reveal`), plates settle from a slight zoom (`.plate-reveal`), and the field squares lean in under the pointer.
 - **Scroll rail:** on the left from 1280px, filled in teal as you read.
-- **Quick access:** a small cube turning once every 16s in the bottom-left margin. It opens every page, copy email and back to top.
+- **App bar:** sticky. Past 72px of scroll it is clipped down into a circle in the top-right corner, a morph of the bar itself. Inside, a small cube turns once every 16s, and a press opens quick access (every page, copy email, back to top). On phones the circle is always shown, in place of the inline links.
+- **Disclosures:** the home project rows (except Selected work), the reading list and currently learning open in place. The height eases open, and an oxblood plus turns into a minus.
 - **Clock:** a live clock in the contact section, with a breathing teal dot.
 - **Reduced motion:** the cubes, pulse, parallax and every translate stop, and fades stay.

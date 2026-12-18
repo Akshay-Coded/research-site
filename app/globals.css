@@ -9,8 +9,9 @@
 
 /*
   Identity tokens
-  paper     cream notebook paper
-  ink       espresso ink, used for all text and line work
+  paper     cream, the light end of the dark theme's coffee
+  ink       the dark theme's gray, used for all text and line work
+            (the two themes are one pair of colours, swapped)
   graphite  secondary text, axis labels
   plate     the slightly darker ground behind figures
   oxblood   the first accent: the mark, link underlines, labels, numbers
@@ -23,17 +24,17 @@
   *-fill is the accent as a ground, with on-fill for what sits on it.
 */
 @theme {
-  --color-paper: #f1ebe0;
-  --color-plate: #e7dfd1;
-  --color-ink: #2a211b;
-  --color-graphite: #6c6056;
-  --color-rule: rgb(42 33 27 / 0.18);
+  --color-paper: #efe6d8;
+  --color-plate: #e5d9c6;
+  --color-ink: #2b2a29;
+  --color-graphite: #6e655c;
+  --color-rule: rgb(43 42 41 / 0.18);
   --color-oxblood: #7a2b20;
   --color-oxblood-fill: #7a2b20;
   --color-oxblood-deep: #5f2018;
   --color-teal: #2e6a66;
   --color-teal-fill: #2e6a66;
-  --color-on-fill: #f1ebe0;
+  --color-on-fill: #efe6d8;
   --color-live: #2e6a66;
 
   --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
@@ -158,6 +159,23 @@ body::after {
   }
 }
 
+/* Feathered edges: images fade into the paper instead of ending on a hard
+   line. --f is how far in the fade reaches. */
+.feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--f, 14%), #000 calc(100% - var(--f, 14%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--f, 14%), #000 calc(100% - var(--f, 14%)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--f, 14%), #000 calc(100% - var(--f, 14%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--f, 14%), #000 calc(100% - var(--f, 14%)), transparent);
+  mask-composite: intersect;
+}
+.feather-b {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+
 /* The hero plate drifts a little slower than the page. Scroll-driven, so
    no script runs; browsers without it, and reduced motion, keep it still. */
 @media (prefers-reduced-motion: no-preference) {
@@ -240,7 +258,6 @@ body::after {
   .theme-toggle,
   .skeleton-page,
   .site-loader,
-  .quick-menu,
   body > header,
   body header:has(nav[aria-label="Primary"]),
   footer {
@@ -315,6 +332,39 @@ body::after {
 
 @keyframes fade-in {
   from { opacity: 0; }
+}
+
+/* Fig. 1: contours fade in, then descent paths draw themselves once. */
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.fig-contours {
+  animation: fade-in 1.8s var(--ease-soft) both;
+}
+.fig-draw path {
+  stroke-dasharray: 1;
+  animation: draw 2.8s var(--ease-in-out) both;
+  animation-delay: calc(0.5s + var(--i, 0) * 70ms);
+}
+.fig-arrows {
+  animation: fade-in 1s var(--ease-soft) 2.6s both;
+}
+/* Then, every few seconds, a short teal glint runs down one path. Each
+   glint is a 3.5% dash travelling the length of its path; the three take
+   turns, so at most one moves at a time. */
+@keyframes glint {
+  0% { stroke-dashoffset: 0.035; opacity: 0; }
+  6% { opacity: 0.85; }
+  48% { opacity: 0.85; }
+  56%, 100% { stroke-dashoffset: -0.965; opacity: 0; }
+}
+.fig-glint path {
+  stroke-dasharray: 0.035 1;
+  stroke-dashoffset: 0.035;
+  opacity: 0;
+  animation: glint 16.5s var(--ease-in-out) infinite;
+  animation-delay: calc(4s + var(--g, 0) * 5.5s);
 }
 
 /* Fig. 2: the reaction-diffusion pattern grows out from the centre once
@@ -441,38 +491,92 @@ body::after {
   mix-blend-mode: normal;
 }
 
-/* ---------- Quick access ----------
-   The cube in the bottom-left corner (components/QuickMenu.tsx). It turns
-   once every 16 seconds, stops under the pointer or while the menu is
-   open, and the menu unfolds from the corner it sits in. */
-.quick-menu {
-  position: fixed;
-  left: 0.5rem;
-  bottom: 0.75rem;
-  z-index: 41;
+/* ---------- App bar ----------
+   components/AppBar.tsx. The bar is sticky. When the page scrolls it is
+   clipped down to a circle at its right end, so the bar itself becomes the
+   circle; the cube inside turns once every 16 seconds and stops under the
+   pointer or while the menu is open. The menu unfolds from the circle. */
+.appbar {
+  --orb: 3rem;
+  --orb-top: 1rem;
+  --orb-right: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 42;
 }
-/* Sized to sit inside the page margin, on a small paper disc so it stays
-   clean where it does cross text on phones. */
-.quick-button {
+.appbar-bar {
+  background: var(--color-paper);
+  clip-path: inset(0 0 0 0 round 0);
+  transition: clip-path 700ms var(--ease-soft);
+}
+.appbar-content {
+  transition: opacity 260ms var(--ease-out);
+}
+.appbar[data-collapsed] .appbar-bar {
+  clip-path: inset(
+    var(--orb-top) var(--orb-right) calc(100% - var(--orb-top) - var(--orb))
+      calc(100% - var(--orb-right) - var(--orb)) round 999px
+  );
+  transition-duration: 620ms;
+}
+.appbar[data-collapsed] .appbar-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.appbar-orb {
+  position: absolute;
+  top: var(--orb-top);
+  right: var(--orb-right);
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--orb);
+  height: var(--orb);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-paper) 88%, transparent);
-  box-shadow: 0 0 0 1px var(--color-rule);
-  perspective: 240px;
+  perspective: 260px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 200ms var(--ease-out);
+  box-shadow:
+    0 0 0 1px var(--color-rule),
+    0 10px 24px -14px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    box-shadow 200ms ease;
 }
-.quick-button:active {
+.appbar[data-collapsed] .appbar-orb {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 380ms var(--ease-soft) 260ms,
+    transform 560ms var(--ease-soft) 260ms;
+}
+.appbar-orb:active {
   transform: scale(0.92);
 }
+/* Small screens: no inline links, so the circle is always the menu. */
+@media (width < 64rem) {
+  .appbar-orb {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    box-shadow: 0 0 0 1px var(--color-rule);
+  }
+  .appbar[data-collapsed] .appbar-orb {
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      0 10px 24px -14px rgb(0 0 0 / 0.45);
+  }
+}
+
 .qcube {
   position: relative;
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 1rem;
+  height: 1rem;
   transform-style: preserve-3d;
   transform: rotateX(-24deg) rotateY(38deg);
   animation: qspin 16s linear infinite;
@@ -482,44 +586,43 @@ body::after {
   inset: 0;
   background: var(--color-oxblood-fill);
   border: 1px solid var(--color-on-fill);
-  opacity: 0.94;
 }
 .qcube-face:nth-child(even) {
   background: var(--color-teal-fill);
 }
-.qcube-face:nth-child(1) { transform: translateZ(0.4375rem); }
-.qcube-face:nth-child(2) { transform: rotateY(90deg) translateZ(0.4375rem); }
-.qcube-face:nth-child(3) { transform: rotateY(180deg) translateZ(0.4375rem); }
-.qcube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(0.4375rem); }
-.qcube-face:nth-child(5) { transform: rotateX(90deg) translateZ(0.4375rem); }
-.qcube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(0.4375rem); }
+.qcube-face:nth-child(1) { transform: translateZ(0.5rem); }
+.qcube-face:nth-child(2) { transform: rotateY(90deg) translateZ(0.5rem); }
+.qcube-face:nth-child(3) { transform: rotateY(180deg) translateZ(0.5rem); }
+.qcube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(0.5rem); }
+.qcube-face:nth-child(5) { transform: rotateX(90deg) translateZ(0.5rem); }
+.qcube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(0.5rem); }
 @keyframes qspin {
   from { transform: rotateX(-24deg) rotateY(38deg); }
   to { transform: rotateX(-24deg) rotateY(398deg); }
 }
-.quick-button:hover .qcube,
-.quick-menu[data-open] .qcube {
+.appbar-orb:hover .qcube,
+.appbar[data-open] .qcube {
   animation-play-state: paused;
 }
 
 .quick-panel {
   position: absolute;
-  left: 0;
-  bottom: calc(100% + 0.5rem);
+  top: calc(var(--orb-top) + var(--orb) + 0.5rem);
+  right: var(--orb-right);
   width: 15rem;
   background: var(--color-paper);
   border: 1px solid var(--color-rule);
   box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.35);
-  transform-origin: bottom left;
+  transform-origin: top right;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(6px) scale(0.97);
+  transform: translateY(-6px) scale(0.97);
   transition:
     opacity 160ms var(--ease-out),
     transform 160ms var(--ease-out),
     visibility 0s 160ms;
 }
-.quick-menu[data-open] .quick-panel {
+.appbar[data-open] .quick-panel {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -528,7 +631,7 @@ body::after {
     transform 420ms var(--ease-soft);
 }
 .quick-link {
-  transition: color 150ms ease, background-color 150ms ease;
+  transition: background-color 150ms ease;
 }
 .quick-link:hover,
 .quick-link[aria-current="page"] {
@@ -536,16 +639,115 @@ body::after {
 }
 .quick-panel li {
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(-4px);
   transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
 }
-.quick-menu[data-open] .quick-panel li {
+.appbar[data-open] .quick-panel li {
   opacity: 1;
   transform: none;
   transition:
     opacity 360ms var(--ease-soft),
     transform 480ms var(--ease-soft);
   transition-delay: calc(60ms + var(--i, 0) * 28ms);
+}
+
+/* ---------- Disclosures ----------
+   components/Disclosure.tsx and the home project rows. The oxblood pill
+   and the plus are the cue to click; opening, the plus loses its upright
+   and becomes a minus, and the content's height eases open. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.disclose-summary {
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.disclose-summary::-webkit-details-marker {
+  display: none;
+}
+.disclose::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 560ms var(--ease-soft),
+    opacity 400ms var(--ease-soft),
+    content-visibility 560ms allow-discrete;
+}
+.disclose[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+.disclose-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+  border: 1px solid var(--color-oxblood);
+  border-radius: 999px;
+  color: var(--color-oxblood);
+  font-size: 0.875rem;
+  line-height: 1;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.disclose-hide,
+.disclose[open] > summary .disclose-show {
+  display: none;
+}
+.disclose[open] > summary .disclose-hide {
+  display: inline;
+}
+.disclose-icon {
+  position: relative;
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--color-oxblood-fill);
+  transition: transform 500ms var(--ease-soft);
+}
+.disclose-icon::before,
+.disclose-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.5625rem;
+  height: 1.5px;
+  margin: -0.75px 0 0 -0.28125rem;
+  background: var(--color-on-fill);
+  transition: transform 500ms var(--ease-soft);
+}
+.disclose-icon::after {
+  transform: rotate(90deg);
+}
+.disclose[open] > summary .disclose-icon {
+  transform: rotate(180deg);
+}
+.disclose[open] > summary .disclose-icon::after {
+  transform: rotate(0deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .disclose-summary:hover .disclose-pill {
+    background: var(--color-oxblood-fill);
+    color: var(--color-on-fill);
+  }
+  .disclose-summary:hover .disclose-pill .disclose-icon {
+    background: var(--color-on-fill);
+  }
+  .disclose-summary:hover .disclose-pill .disclose-icon::before,
+  .disclose-summary:hover .disclose-pill .disclose-icon::after {
+    background: var(--color-oxblood-fill);
+  }
+  .disclose-summary:hover .row-title {
+    color: var(--color-oxblood);
+  }
+}
+.disclose-summary:focus-visible {
+  outline-offset: 4px;
 }
 
 /* ---------- Loading ---------- */
@@ -618,7 +820,7 @@ body::after {
   50% { transform: rotate(45deg) rotateX(-385deg) rotateY(25deg); }
   100% { transform: rotate(45deg) rotateX(-385deg) rotateY(385deg); }
 }
-.loading :is(.enter, .parallax) {
+.loading :is(.enter, .parallax, .fig-contours, .fig-draw path, .fig-arrows, .fig-glint path) {
   animation-play-state: paused;
 }
 
@@ -667,10 +869,26 @@ body::after {
   .pulse-dot {
     animation: none;
   }
+  .fig-draw path {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .fig-glint {
+    display: none;
+  }
+  .disclose::details-content,
+  .disclose-icon,
+  .disclose-icon::before,
+  .disclose-icon::after {
+    transition: none;
+  }
+  .appbar-bar,
+  .appbar-orb,
   .quick-panel,
   .quick-panel li,
-  .quick-menu[data-open] .quick-panel,
-  .quick-menu[data-open] .quick-panel li {
+  .appbar[data-open] .quick-panel,
+  .appbar[data-open] .quick-panel li,
+  .appbar[data-collapsed] .appbar-orb {
     transform: none;
     transition-property: opacity, visibility;
   }
@@ -689,8 +907,7 @@ body::after {
 
 /* The Keystatic editor at /keystatic: no paper grain, plain background. */
 body:has(.editor-root)::after,
-body:has(.editor-root) .theme-toggle,
-body:has(.editor-root) .quick-menu {
+body:has(.editor-root) .theme-toggle {
   display: none;
 }
 html:has(.editor-root) {

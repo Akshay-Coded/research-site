@@ -1,4 +1,4 @@
-// Fig. 2: how GrayDiff runs backwards. Forward (ink): the solver trains the
+// Fig. 3: how GrayDiff runs backwards. Forward (ink): the solver trains the
 // surrogate. Backward (oxblood): gradients flow from a target pattern to
 // F and k, and every answer is checked again by the solver.
 const W = 450;

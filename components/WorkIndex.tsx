@@ -8,7 +8,10 @@ export default async function WorkIndex() {
   return (
     <section aria-label="More projects" className="page-width">
       <div className="pb-24 lg:pb-32">
-        <ProjectRows projects={projects} />
+        <div className="mb-6 flex items-baseline justify-between gap-6">
+          <h2 className="text-[0.9375rem] text-graphite">More projects, newest first. Open one for the details.</h2>
+        </div>
+        <ProjectRows projects={projects} collapsible />
         <Link href="/work" className="link mt-8 inline-block text-[0.9375rem]">
           All projects
         </Link>

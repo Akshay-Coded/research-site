@@ -1,46 +1,27 @@
-import Image from "next/image";
+import LossLandscape from "./LossLandscape";
 import { getSite } from "@/lib/site";
-import { plates } from "@/lib/credits";
 
-const plate = plates.perceptron;
-
-function Plate({ className = "" }: { className?: string }) {
-  return (
-    <div className={`duotone ${className}`}>
-      {/* Taller than its frame, so the parallax never shows an edge. */}
-      <div className="parallax absolute inset-x-0 -top-10 h-[calc(100%+40px)]">
-        <Image
-          src={plate.src}
-          alt={plate.alt}
-          fill
-          preload
-          sizes="(min-width: 64rem) 42vw, 100vw"
-          className="object-cover object-center"
-        />
-      </div>
-    </div>
-  );
-}
+const CAPTION =
+  "A loss surface over two parameters, drawn from code. Gradient descent from every start settles into a flat or a sharp minimum.";
 
 export default async function Hero() {
   const { person, spec } = await getSite();
   // Stack is listed in full further down; here only what someone scans first.
   const facts = spec.filter((row) => row.key !== "Stack");
   return (
-    <section className="relative" aria-labelledby="name">
-      {/* On wide screens the plate fills the right of the hero, off the edge. */}
-      <figure className="absolute right-0 top-12 hidden w-[42vw] max-w-[860px] lg:block">
-        <Plate className="aspect-[1166/930] max-h-[74vh]" />
-        <figcaption className="mono-meta mt-3 max-w-[30rem] pr-10">{plate.credit}</figcaption>
+    <section className="relative overflow-hidden" aria-labelledby="name">
+      {/* On wide screens the figure fills the right of the hero and runs off
+          the edge, fading out at the bottom so it never ends on a hard line. */}
+      <figure className="pointer-events-none absolute -top-8 right-[-4vw] hidden w-[min(54vw,940px)] lg:block">
+        <div className="parallax feather-b">
+          <LossLandscape className="w-full" />
+        </div>
       </figure>
 
-      <div className="page-width pb-24 pt-16 lg:pb-32 lg:pt-24">
+      <div className="relative page-width pb-24 pt-16 lg:pb-32 lg:pt-24">
         <div className="grid grid-cols-12 gap-x-6">
           <div className="col-span-12 lg:col-span-6">
-            <h1
-              id="name"
-              className="enter display text-[clamp(3.25rem,9vw,7.25rem)] leading-[0.95]"
-            >
+            <h1 id="name" className="enter display text-[clamp(3.25rem,9vw,7.25rem)] leading-[0.95]">
               {person.firstName}
               <br />
               {person.lastName}
@@ -80,13 +61,24 @@ export default async function Hero() {
               </ul>
             </div>
           </div>
+
+          <p
+            style={{ ["--delay" as string]: "160ms" }}
+            className="enter mono-meta col-span-4 col-start-9 hidden self-end lg:block"
+          >
+            <span className="text-oxblood">Fig. 1</span> {CAPTION}
+          </p>
         </div>
       </div>
 
-      {/* On small screens the plate follows the text, edge to edge. */}
-      <figure className="pb-16 lg:hidden">
-        <Plate className="aspect-[4/3] w-full" />
-        <figcaption className="page-width mono-meta mt-3">{plate.credit}</figcaption>
+      {/* On small screens the figure follows the text, cropped on the right. */}
+      <figure className="pb-16 lg:hidden" aria-hidden="true">
+        <div className="feather-b -mr-[30%] h-[320px] overflow-hidden">
+          <LossLandscape decorative className="-mt-[16%] w-full" />
+        </div>
+        <figcaption className="page-width mono-meta mt-3">
+          <span className="text-oxblood">Fig. 1</span> {CAPTION}
+        </figcaption>
       </figure>
     </section>
   );

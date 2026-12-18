@@ -36,7 +36,7 @@ export default async function Home() {
         <WorkIndex />
         <Research />
         <Experience />
-        <PlateBreak plate={plates.eniac} />
+        <PlateBreak plate={plates.noteG} flip />
         <Contents />
         <Contact />
       </main>

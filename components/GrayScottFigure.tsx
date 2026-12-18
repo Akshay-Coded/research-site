@@ -1,6 +1,6 @@
 import { grayScott } from "@/lib/figures";
 
-// Fig. 1: a Gray–Scott pattern from the reference solver, traced as
+// Fig. 2: a Gray–Scott pattern from the reference solver, traced as
 // contours of the v concentration. Engraved line work, like the plates.
 export default function GrayScottFigure({ label }: { label: string }) {
   const { width, height, outer, inner, F, k, steps } = grayScott();
