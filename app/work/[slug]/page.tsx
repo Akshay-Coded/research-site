@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section className="grid grid-cols-12 gap-x-6 border-t border-rule py-10">
-      <h2 className="mono-meta col-span-12 pb-3 pt-[4px] lg:col-span-2">{label}</h2>
+      <h2 className="col-span-12 pb-4 font-serif text-[1.35rem] leading-tight lg:col-span-3">{label}</h2>
       <div className="col-span-12 lg:col-span-7">{children}</div>
     </section>
   );
@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="enter col-span-12 text-[0.9375rem] text-graphite">
             <Link href="/work" className="hover:underline">
               Work
-            </Link>{" "}
+            </Link>
             , {p.year}
           </p>
           <h1 style={{ ["--delay" as string]: "50ms" }} className="enter col-span-12 lg:col-span-10">
@@ -92,30 +92,27 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="leading-[1.7]">{cs.problem}</p>
         </Section>
 
-        <Section label="Approach">
-          <ol className="space-y-4">
+        <Section label="What I did">
+          <ul className="list-disc space-y-3 pl-5 leading-[1.7] marker:text-graphite">
             {cs.approach.map((step, i) => (
-              <li key={i} className="grid grid-cols-[2rem_1fr] leading-[1.7]">
-                <span className="mono-meta pt-[5px] text-oxblood">{String(i + 1).padStart(2, "0")}</span>
-                <span>{step}</span>
-              </li>
+              <li key={i}>{step}</li>
             ))}
-          </ol>
+          </ul>
         </Section>
 
-        <Section label="Outcome">
-          {p.highlights.length > 0 ? (
+        <Section label="What came of it">
+          {/* The headline numbers, when there are any. The one-line result is
+              not repeated here: the paragraph below already says it. */}
+          {p.highlights.length > 0 && (
             <dl className="mb-6 grid max-w-[33rem] grid-cols-2 gap-x-8">
               {p.highlights.map((r) => (
                 <div key={r.label}>
                   <dt className="sr-only">{r.label}</dt>
                   <dd className="display text-[2.1rem] leading-none">{r.value}</dd>
-                  <dd className="mono-meta mt-2">{r.label}</dd>
+                  <dd className="mt-2 text-[0.875rem] leading-snug text-graphite">{r.label}</dd>
                 </div>
               ))}
             </dl>
-          ) : (
-            <p className="display mb-4 text-[1.8rem] leading-tight">{p.result}</p>
           )}
           <p className="leading-[1.7]">{cs.outcome}</p>
         </Section>
@@ -147,7 +144,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         )}
 
         <nav aria-label="Next project" className="border-t border-ink py-10 pb-16 lg:pb-24">
-          <p className="mono-meta">Next project</p>
+          <p className="text-[0.9375rem] text-graphite">Next project</p>
           <Link href={`/work/${nextProject.slug}`} className="display mt-2 inline-block text-[2rem] hover:text-oxblood">
             {nextProject.title} →
           </Link>

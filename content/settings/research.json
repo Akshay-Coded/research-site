@@ -3,17 +3,17 @@
     {
       "glyph": "compbio",
       "name": "Computational biology",
-      "text": "Exploring computational genomics, protein modelling, and bioinformatics approaches to understanding infectious diseases."
+      "text": "Models for biological data: single-cell counts, molecules and proteins. scVAE and Litmus are my projects here, and I want to bring the same methods to genomics and infectious disease."
     },
     {
       "glyph": "sciml",
       "name": "Scientific machine learning",
-      "text": "Exploring Physics-Informed Neural Networks (PINNs), inverse problems, surrogate modelling, and automated equation discovery, with a focus on integrating physical principles into machine learning."
+      "text": "Machine learning that respects known physics: physics-informed networks, surrogates, inverse problems and equation discovery. GrayDiff, a surrogate that runs backwards to find its own parameters, is where I have gone furthest."
     },
     {
       "glyph": "reliable",
       "name": "Reliable ML",
-      "text": "Exploring uncertainty quantification, robust inference, and model calibration to build reliable machine learning systems that perform well under noisy, sparse, and incomplete data."
+      "text": "Models that say how sure they are. Uncertainty estimates, calibration, and metrics that show failure rather than hide it, for data that is noisy, sparse or incomplete. It runs through the brake-wear Gaussian process and the Litmus assays."
     }
   ],
   "learning": [

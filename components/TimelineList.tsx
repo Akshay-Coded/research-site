@@ -23,7 +23,7 @@ function span(e: Entry) {
 }
 
 // Node shape per kind: filled for work, ring for education, diamond for
-// milestones, square for research. A legend explains them.
+// milestones, square for research. The filter row doubles as the legend.
 function Node({ kind, className = "" }: { kind: TimelineKind; className?: string }) {
   const common = "block h-[13px] w-[13px] border-[1.5px] border-oxblood";
   if (kind === "Work") return <span className={`${common} rounded-full bg-oxblood ${className}`} />;
@@ -51,7 +51,7 @@ function Photo({ img }: { img: Entry["images"][number] }) {
           </div>
         )}
       </div>
-      {img.caption && <figcaption className="mono-meta mt-2">{img.caption}</figcaption>}
+      {img.caption && <figcaption className="mt-2 text-[0.875rem] text-graphite">{img.caption}</figcaption>}
     </figure>
   );
 }
@@ -94,34 +94,32 @@ export default function TimelineList({ entries }: { entries: Entry[] }) {
 
   return (
     <section aria-label="Timeline" className="page-width">
-      {/* Filters and legend */}
-      <div className="flex flex-wrap items-center justify-between gap-6 border-t border-ink py-5">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter the timeline">
-          {(["All", ...KINDS] as const).map((k) => {
-            const on = filter === k;
-            const count = k === "All" ? entries.length : entries.filter((e) => e.kind === k).length;
-            return (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setFilter(k)}
-                className={`mono-caps cursor-pointer border px-3 py-1 transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 ${
-                  on ? "border-ink bg-ink text-paper" : "border-rule text-ink hover:border-ink"
-                }`}
-              >
-                {k} <span className={on ? "text-paper/60" : "text-graphite"}>{count}</span>
-              </button>
-            );
-          })}
+      {/* One quiet row that is both the filter and the legend: each kind
+          shows the marker it uses on the spine. Kinds with no entries are
+          left out. */}
+      <div className="border-t border-ink py-5">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.9375rem]" role="group" aria-label="Filter the timeline">
+          <span className="text-graphite">Show</span>
+          {(["All", ...KINDS] as const)
+            .filter((k) => k === "All" || entries.some((e) => e.kind === k))
+            .map((k) => {
+              const on = filter === k;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setFilter(k)}
+                  className={`inline-flex cursor-pointer items-center gap-2 underline-offset-[6px] transition-colors duration-150 ${
+                    on ? "text-ink underline decoration-oxblood decoration-1" : "text-graphite hover:text-ink"
+                  }`}
+                >
+                  {k !== "All" && <Node kind={k} className="scale-[0.8]" />}
+                  {k}
+                </button>
+              );
+            })}
         </div>
-        <ul className="mono-meta flex flex-wrap gap-x-5 gap-y-2">
-          {KINDS.map((k) => (
-            <li key={k} className="flex items-center gap-2">
-              <Node kind={k} /> {k}
-            </li>
-          ))}
-        </ul>
       </div>
 
       <ol ref={listRef} className="relative pb-20 pt-10 lg:pb-28">
