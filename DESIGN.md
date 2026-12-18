@@ -6,13 +6,13 @@ A research notebook: ink on paper, written by one person. Content leads; nothing
 
 | Token | Light | Dark | Job |
 | --- | --- | --- | --- |
-| `paper` | `#efe6d8` cream | `#2b2a29` soft gray | Ground (dark is never black) |
-| `plate` | `#e5d9c6` | `#343331` | Ground behind figures |
+| `paper` | `#dcc6aa` coffee | `#2b2a29` soft gray | Ground (the same two colours trade places; dark is never black) |
+| `plate` | `#d2ba9c` | `#343331` | Ground behind figures |
 | `ink` | `#2b2a29` gray | `#dcc6aa` coffee | All text, rules, line work |
-| `graphite` | `#6e655c` | `#a8998a` | Secondary text, dates |
-| `rule` | ink at 18% | ink at 17% | Hairlines |
+| `graphite` | `#574d43` | `#a8998a` | Secondary text, dates |
+| `rule` | ink at 20% | ink at 17% | Hairlines |
 | `oxblood` | `#7a2b20` | `#e39a83` | First accent: the mark, link underlines, labels, the CV spine, and every "open me" cue (disclosure pills and plus icons) |
-| `teal` | `#2e6a66` | `#8cc4ba` | Second accent: what is live or moving (the clock's dot, the scroll rail, the current page in quick access, the hero's glints) |
+| `teal` | `#22524e` | `#8cc4ba` | Second accent: what is live or moving (the clock's dot, the scroll rail, the current page in quick access, the hero's glints) |
 
 Neither accent is used for body text, headings or large areas.
 

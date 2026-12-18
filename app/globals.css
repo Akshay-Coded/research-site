@@ -24,18 +24,18 @@
   *-fill is the accent as a ground, with on-fill for what sits on it.
 */
 @theme {
-  --color-paper: #efe6d8;
-  --color-plate: #e5d9c6;
+  --color-paper: #dcc6aa;
+  --color-plate: #d2ba9c;
   --color-ink: #2b2a29;
-  --color-graphite: #6e655c;
-  --color-rule: rgb(43 42 41 / 0.18);
+  --color-graphite: #574d43;
+  --color-rule: rgb(43 42 41 / 0.2);
   --color-oxblood: #7a2b20;
   --color-oxblood-fill: #7a2b20;
   --color-oxblood-deep: #5f2018;
-  --color-teal: #2e6a66;
-  --color-teal-fill: #2e6a66;
-  --color-on-fill: #efe6d8;
-  --color-live: #2e6a66;
+  --color-teal: #22524e;
+  --color-teal-fill: #22524e;
+  --color-on-fill: #efe3d1;
+  --color-live: #22524e;
 
   --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;

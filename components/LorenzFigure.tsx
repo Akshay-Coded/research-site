@@ -65,13 +65,6 @@ export default function LorenzFigure({
           <text x={mx - 12} y={my - 14} textAnchor="end">C⁻</text>
           <text x={px + 12} y={py - 14}>C⁺</text>
         </g>
-        <g fill="var(--color-graphite)" fontFamily="var(--font-mono)" fontSize="11">
-          <text x={width * 0.2} y={height * 0.9}>dx/dt = σ(y − x)</text>
-          <text x={width * 0.2} y={height * 0.9 + 18}>dy/dt = x(ρ − z) − y</text>
-          <text x={width * 0.2} y={height * 0.9 + 36}>dz/dt = xy − βz</text>
-          <text x={width * 0.72} y={height * 0.9}>x →</text>
-          <text x={width * 0.2} y={height * 0.18}>z ↑</text>
-        </g>
       </g>
     </svg>
   );
