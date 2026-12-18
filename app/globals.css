@@ -533,27 +533,26 @@ body::after {
   width: var(--orb);
   height: var(--orb);
   border-radius: 999px;
-  perspective: 260px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   box-shadow:
     0 0 0 1px var(--color-rule),
     0 10px 24px -14px rgb(0 0 0 / 0.45);
+  /* Fades in at its final size: a scale-up read as the circle growing
+     while the page scrolled. */
   opacity: 0;
-  transform: scale(0.6);
   pointer-events: none;
   transition:
     opacity 200ms var(--ease-out),
-    transform 200ms var(--ease-out),
+    transform 160ms var(--ease-out),
     box-shadow 200ms ease;
 }
 .appbar[data-collapsed] .appbar-orb {
   opacity: 1;
-  transform: none;
   pointer-events: auto;
   transition:
     opacity 380ms var(--ease-soft) 260ms,
-    transform 560ms var(--ease-soft) 260ms;
+    transform 160ms var(--ease-out);
 }
 .appbar-orb:active {
   transform: scale(0.92);
@@ -562,7 +561,6 @@ body::after {
 @media (width < 64rem) {
   .appbar-orb {
     opacity: 1;
-    transform: none;
     pointer-events: auto;
     box-shadow: 0 0 0 1px var(--color-rule);
   }
